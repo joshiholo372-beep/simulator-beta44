@@ -572,7 +572,7 @@
           <span id="top-username" style="font-weight:800; font-size:14px;">Player</span>
           <span id="top-badge" class="badge-admin" style="display:none;">ADMIN</span>
         </div>
-        <div id="top-id" style="font-size:10px; color:#94a3b8;">Admin1</div>
+        <div id="top-id" style="font-size:10px; color:#94a3b8; display:none;">Admin1</div>
       </div>
     </div>
 
@@ -921,7 +921,6 @@ const STORAGE_SESSION = 'simbeta_session_v2';
 const STORAGE_BANS = 'simbeta_bans_v1';
 const STORAGE_TRADES = 'simbeta_trades_v1';
 const STORAGE_FRIENDS = 'simbeta_friends_v1';
-const STORAGE_PURGE_FLAG = 'simbeta_purge_non_admin_v2';
 
 const MAX_GIF_BYTES = 700 * 1024;
 
@@ -1000,42 +999,6 @@ async function syncUserToFirebase(user) {
     console.warn('Firebase sync error:', e);
     document.getElementById('status-bar-text').textContent = 'BETA v1.0 | OFFLINE';
     return false;
-  }
-}
-
-/* ---------- Complete Non-Admin & Ban Purge ---------- */
-async function purgeNonAdminAccountsOnce() {
-  if (localStorage.getItem(STORAGE_PURGE_FLAG) === 'done') return;
-  localStorage.setItem(STORAGE_PURGE_FLAG, 'done');
-
-  const isAdminAccount = (u) => u && (u.role === 'admin' || u.id === 'Admin1');
-
-  const localUsers = getUsers().filter(isAdminAccount);
-  saveUsers(localUsers);
-  localStorage.removeItem(STORAGE_BANS);
-  localStorage.removeItem(STORAGE_FRIENDS);
-
-  const sessionEmail = normalizeEmail(localStorage.getItem(STORAGE_SESSION));
-  if (sessionEmail && !localUsers.some(u => normalizeEmail(u.email) === sessionEmail)) {
-    localStorage.removeItem(STORAGE_SESSION);
-  }
-
-  try {
-    const remoteUsers = (await dbGet('users')) || {};
-    const keptRemote = {};
-    for (const [key, u] of Object.entries(remoteUsers)) {
-      if (isAdminAccount(u)) {
-        keptRemote[key] = u;
-      } else {
-        await dbDelete(`users/${key}`).catch(() => {});
-      }
-    }
-    remoteUsersCache = keptRemote;
-    await dbDelete('bans').catch(() => {});
-    await dbDelete('trades').catch(() => {});
-    await dbDelete('chat').catch(() => {});
-  } catch (e) {
-    console.warn('Remote purge skipped:', e);
   }
 }
 
@@ -1286,10 +1249,12 @@ async function bootApp() {
 
   applyAvatar(document.getElementById('top-avatar'), user);
   renderRichText(document.getElementById('top-username'), user.username);
-  document.getElementById('top-id').textContent = user.id;
+  const isAdmin = user.role === 'admin';
+  const topIdEl = document.getElementById('top-id');
+  topIdEl.textContent = user.id;
+  topIdEl.style.display = isAdmin ? 'block' : 'none';
   document.getElementById('top-coins').textContent = (user.coins || 0).toLocaleString('en-US');
 
-  const isAdmin = user.role === 'admin';
   document.getElementById('top-badge').style.display = isAdmin ? 'inline-block' : 'none';
   document.getElementById('admin-tool-btn').style.display = isAdmin ? 'flex' : 'none';
   document.getElementById('admin-power-btn').style.display = isAdmin ? 'flex' : 'none';
@@ -2136,8 +2101,7 @@ async function cashoutCrash() {
   document.getElementById('crash-cashout-btn').disabled = true;
 }
 
-window.addEventListener('load', async () => {
-  await purgeNonAdminAccountsOnce();
+window.addEventListener('load', () => {
   if (getCurrentUser()) bootApp();
 });
 </script>
