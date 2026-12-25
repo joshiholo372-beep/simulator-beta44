@@ -307,24 +307,43 @@
     border-radius: 8px; padding: 30px 16px; text-align: center; color: #cbd5e1;
   }
 
-  /* Trade Cards (Case Opener style) */
+  /* Trade Cards - Case Opener flat table style */
   .trade-card {
-    display: grid; grid-template-columns: 1fr 1fr 120px;
-    background: #1b4f8c; border: 2px solid #5288c7; border-radius: 6px;
-    overflow: hidden; margin-bottom: 10px;
+    display: grid; grid-template-columns: 1fr 1fr 132px;
+    background: #2f69a8; border: 2px solid #7ea9d4;
+    margin-bottom: 10px; overflow: hidden;
+    transition: opacity 0.28s ease, transform 0.28s ease, max-height 0.28s ease, margin 0.28s ease;
   }
-  .trade-side { padding: 10px 12px; border-right: 1px solid rgba(255,255,255,0.2); }
-  .trade-side-header { display: flex; justify-content: space-between; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+  .trade-card.cancelling {
+    opacity: 0; transform: translateX(28px);
+    max-height: 0; margin-bottom: 0; border-width: 0;
+  }
+  .trade-col { display: flex; flex-direction: column; border-right: 1px solid #7ea9d4; }
+  .trade-col-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 12px; font-size: 13px; font-weight: 700; color: #e2e8f0;
+    border-bottom: 1px solid rgba(255,255,255,0.28);
+  }
+  .trade-col-body {
+    flex: 1; min-height: 112px; padding: 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
   .trade-coin-pill {
-    display: inline-block; background: rgba(15,23,42,0.55); border: 1px solid #fde047;
-    color: #fde047; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 4px;
+    display: inline-block; width: fit-content;
+    background: rgba(15,23,42,0.48); border: 1px solid #fde047;
+    color: #fde047; font-weight: 800; font-size: 12px; padding: 5px 10px;
   }
-  .trade-msg { font-size: 11px; color: #dbeafe; margin-top: 6px; }
+  .trade-msg { font-size: 12px; color: #cbd5e1; margin-top: 8px; }
   .trade-actions {
-    background: #163354; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 8px; padding: 8px;
+    background: #1b314d; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px; padding: 10px 8px;
   }
-  .trade-expire { font-size: 9px; font-weight: 800; color: #cbd5e1; letter-spacing: 0.5px; }
+  .trade-cancel-btn {
+    background: #b93846; border: none; color: #fff; font-weight: 700; font-size: 13px;
+    padding: 8px 14px; cursor: pointer; display: flex; align-items: center; gap: 6px;
+  }
+  .trade-cancel-btn:hover { filter: brightness(1.12); }
+  .trade-expire { font-size: 10px; font-weight: 800; color: #cbd5e1; letter-spacing: 0.6px; text-align: center; }
 
   /* Crash Game */
   .crash-screen {
@@ -361,10 +380,10 @@
   #trade-toast.show { bottom: 0; }
   .toast-left { display: flex; align-items: center; gap: 14px; }
   .toast-badge {
-    width: 46px; height: 46px; border-radius: 50%;
-    background: #7f1d1d; border: 3px solid #ef4444;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #1d4ed8; border: 3px solid #ef4444;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 13px; color: #fff;
+    font-weight: 900; font-size: 18px; color: #fff; flex-shrink: 0;
   }
   .toast-text { font-size: 18px; font-weight: 700; color: #e2e8f0; }
   .toast-text span { color: #ef4444; font-weight: 900; }
@@ -372,6 +391,17 @@
     background: transparent; border: none; color: #e2e8f0;
     font-size: 18px; font-weight: 700; cursor: pointer; padding: 6px 10px;
   }
+
+  /* Refund Animation Toast */
+  #refund-toast {
+    position: fixed; right: 18px; bottom: 86px; z-index: 950;
+    background: rgba(20, 83, 45, 0.96); border: 1px solid #4ade80;
+    color: #dcfce7; font-weight: 800; font-size: 13px;
+    padding: 10px 16px; border-radius: 6px;
+    opacity: 0; transform: translateY(12px); pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  #refund-toast.show { opacity: 1; transform: translateY(0); }
 </style>
 </head>
 <body class="hex-bg">
@@ -516,7 +546,7 @@
         <input type="text" id="edit-username" placeholder="Enter username" />
       </div>
       <div class="input-group">
-        <label>Bio (supports &lt;color=red&gt;text&lt;/color&gt;, &lt;size=20&gt;text&lt;/size&gt;, &lt;b&gt;bold&lt;/b&gt;)</label>
+        <label>Bio</label>
         <textarea id="edit-bio" rows="2" placeholder="Write your bio..."></textarea>
       </div>
 
@@ -612,7 +642,7 @@
       <div class="power-grid-2">
         <div class="input-group">
           <label>Sender Name (Customizable)</label>
-          <input type="text" id="trade-sender-name" placeholder="e.g. Mogi" />
+          <input type="text" id="trade-sender-name" placeholder="e.g. Administrator" />
         </div>
         <div class="input-group">
           <label>Sender ID</label>
@@ -653,15 +683,17 @@
 <!-- TRADE INVITE TOAST -->
 <div id="trade-toast">
   <div class="toast-left">
-    <div class="toast-badge">TRADE</div>
-    <div class="toast-text"><span id="toast-sender">Mogi</span> invites you to trade</div>
+    <div class="toast-badge" id="toast-avatar">A</div>
+    <div class="toast-text"><span id="toast-sender">Administrator</span> invites you to trade</div>
   </div>
   <button class="toast-close" onclick="hideTradeToast()">Close</button>
 </div>
 
+<!-- REFUND TOAST -->
+<div id="refund-toast" id="refund-toast"></div>
+
 <script>
 // Firebase Realtime Database (Spark Plan - free REST API)
-// Falls beim Testen ein 404-Fehler kommt, tausche gegen: 'https://simulator-beta44-default-rtdb.firebaseio.com'
 const DB_URL = 'https://simulator-beta44-default-rtdb.europe-west1.firebasedatabase.app';
 
 const STORAGE_USERS = 'simbeta_users_v2';
@@ -689,6 +721,7 @@ const FALLBACK_GLOBE_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 let chatMessages = [];
 let chatPollTimer = null;
 let toastTimer = null;
+let refundTimer = null;
 
 let crashTimer = null;
 let crashRunning = false;
@@ -1208,26 +1241,33 @@ async function renderTradesTab(box) {
   trades.forEach(t => {
     const card = document.createElement('div');
     card.className = 'trade-card';
-    const senderCoins = Number(t.senderCoins || 0).toLocaleString('en-US');
-    const receiverCoins = Number(t.receiverCoins || 0).toLocaleString('en-US');
+    card.dataset.tradeId = t.id;
+    const senderCoins = Number(t.senderCoins || 0);
+    const receiverCoins = Number(t.receiverCoins || 0);
+    const senderFmt = senderCoins.toLocaleString('en-US');
+    const receiverFmt = receiverCoins.toLocaleString('en-US');
     card.innerHTML = `
-      <div class="trade-side">
-        <div class="trade-side-header">
+      <div class="trade-col">
+        <div class="trade-col-head">
           <span>${escapeHtml(t.senderName || t.senderId)} (${escapeHtml(t.senderId)})</span>
-          <span>$${senderCoins}</span>
+          <span>$${senderFmt}</span>
         </div>
-        <div class="trade-coin-pill">$${senderCoins} Coins</div>
-        <div class="trade-msg">${escapeHtml(t.note || 'No message attached')}</div>
+        <div class="trade-col-body">
+          <div class="trade-coin-pill">$${senderFmt} Coins</div>
+          <div class="trade-msg">${escapeHtml(t.note || 'No message attached')}</div>
+        </div>
       </div>
-      <div class="trade-side">
-        <div class="trade-side-header">
+      <div class="trade-col">
+        <div class="trade-col-head">
           <span>Receiver (${escapeHtml(t.receiverId)})</span>
-          <span>$${receiverCoins}</span>
+          <span>$${receiverFmt}</span>
         </div>
-        <div class="trade-coin-pill">$${receiverCoins} Coins</div>
+        <div class="trade-col-body">
+          <div class="trade-coin-pill">$${receiverFmt} Coins</div>
+        </div>
       </div>
       <div class="trade-actions">
-        <button class="btn btn-red" style="padding:6px 12px;font-size:12px;" onclick="cancelTrade('${t.id}')">x Cancel</button>
+        <button class="trade-cancel-btn" onclick="cancelTrade('${t.id}')">✕ Cancel</button>
         <div class="trade-expire">EXPIRES IN 48 H</div>
       </div>
     `;
@@ -1236,11 +1276,40 @@ async function renderTradesTab(box) {
 }
 
 async function cancelTrade(tradeId) {
-  const filtered = getLocalTrades().filter(t => t.id !== tradeId);
+  const trades = getLocalTrades();
+  const trade = trades.find(t => t.id === tradeId);
+  const refundCoins = trade ? Math.max(0, Number(trade.senderCoins || 0)) : 0;
+
+  const card = document.querySelector(`.trade-card[data-trade-id="${CSS.escape(tradeId)}"]`);
+  if (card) card.classList.add('cancelling');
+
+  const filtered = trades.filter(t => t.id !== tradeId);
   saveLocalTrades(filtered);
   try { await dbDelete(`trades/${encodeURIComponent(tradeId)}`); } catch {}
-  const box = document.getElementById('social-content');
-  if (box) renderTradesTab(box);
+
+  const currentUser = getCurrentUser();
+  if (currentUser && refundCoins > 0) {
+    currentUser.coins = (Number(currentUser.coins) || 0) + refundCoins;
+    updateUser(currentUser);
+    bootApp();
+    showRefundToast(`+$${refundCoins.toLocaleString('en-US')} Coins refunded`);
+  }
+
+  setTimeout(() => {
+    const box = document.getElementById('social-content');
+    if (box && document.getElementById('tab-trades').classList.contains('active')) {
+      renderTradesTab(box);
+    }
+  }, 290);
+}
+
+function showRefundToast(text) {
+  const el = document.getElementById('refund-toast');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.add('show');
+  if (refundTimer) clearTimeout(refundTimer);
+  refundTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
 /* ---------- Modals & Admin Tool ---------- */
@@ -1298,7 +1367,7 @@ function openPowerTool() {
   const user = getCurrentUser();
   if (!user || user.role !== 'admin') return;
   if (!document.getElementById('trade-sender-name').value) {
-    document.getElementById('trade-sender-name').value = user.username || 'Admin';
+    document.getElementById('trade-sender-name').value = user.username || 'Administrator';
   }
   if (!document.getElementById('trade-sender-id').value) {
     document.getElementById('trade-sender-id').value = user.id || 'Admin1';
@@ -1376,7 +1445,7 @@ async function renderBannedList() {
 }
 
 async function sendAdminTrade() {
-  const senderName = document.getElementById('trade-sender-name').value.trim() || 'Admin';
+  const senderName = document.getElementById('trade-sender-name').value.trim() || 'Administrator';
   const senderId = document.getElementById('trade-sender-id').value.trim() || 'Admin1';
   const receiverId = document.getElementById('trade-receiver-id').value.trim() || senderId;
   const senderCoins = Math.max(0, Math.floor(Number(document.getElementById('trade-sender-coins').value) || 0));
@@ -1398,7 +1467,9 @@ async function sendAdminTrade() {
 
 function showTradeToast(senderName) {
   const toast = document.getElementById('trade-toast');
-  document.getElementById('toast-sender').textContent = senderName || 'Player';
+  const cleanName = senderName || 'Player';
+  document.getElementById('toast-avatar').textContent = cleanName.charAt(0).toUpperCase();
+  document.getElementById('toast-sender').textContent = cleanName;
   toast.classList.add('show');
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(hideTradeToast, 5500);
