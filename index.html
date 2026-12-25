@@ -18,12 +18,12 @@
     --text-main: #f1f5f9;
     --text-muted: #94a3b8;
     --border-col: rgba(148, 163, 184, 0.2);
-    --ui-scale: clamp(0.86, calc(0.74 + 0.014vw), 1.04);
+    --ui-scale: clamp(0.84, calc(0.76 + 0.01vw), 1.16);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
   html, body {
-    width: 100vw; height: 100vh; overflow: hidden;
+    width: 100vw; height: 100dvh; overflow: hidden;
     background: var(--bg-dark); color: var(--text-main);
     font-size: calc(14px * var(--ui-scale));
   }
@@ -60,22 +60,22 @@
     background: rgba(9, 14, 22, 0.92); backdrop-filter: blur(6px);
   }
   .auth-card {
-    width: clamp(320px, 42vw, 390px); max-width: 92vw; background: var(--bg-panel);
+    width: clamp(320px, 42vw, 430px); max-width: 92vw; background: var(--bg-panel);
     border: 1px solid var(--border-col); border-radius: 10px;
-    padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
   }
-  .auth-card h1 { font-size: clamp(19px, 2vw, 22px); letter-spacing: 1px; margin-bottom: 4px; color: #fff; }
+  .auth-card h1 { font-size: clamp(20px, 2.1vw, 25px); letter-spacing: 1px; margin-bottom: 4px; color: #fff; }
   .auth-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
   .input-group { margin-bottom: 12px; }
   .input-group label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
   .input-group input, .input-group textarea, .input-group select {
-    width: 100%; padding: 8px 10px; border-radius: 6px;
+    width: 100%; padding: 9px 11px; border-radius: 6px;
     border: 1px solid rgba(255,255,255,0.15); background: #0f1724;
-    color: #fff; font-size: clamp(12px, 1vw, 13px); outline: none;
+    color: #fff; font-size: clamp(12px, 1vw, 14px); outline: none;
   }
   .btn {
     padding: 8px 13px; border: none; border-radius: 6px; font-weight: 700;
-    font-size: clamp(11px, 0.95vw, 13px); cursor: pointer; transition: 0.15s; color: #fff;
+    font-size: clamp(11px, 0.95vw, 13.5px); cursor: pointer; transition: 0.15s; color: #fff;
   }
   .btn:hover { filter: brightness(1.1); }
   .btn-primary { background: var(--accent-blue); }
@@ -90,20 +90,20 @@
 
   /* Top Bar */
   .topbar {
-    height: clamp(48px, 6.5vh, 56px); background: var(--bg-header);
+    min-height: clamp(54px, 7vh, 66px); background: var(--bg-header);
     border-bottom: 2px solid #2b425f;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 clamp(10px, 1.4vw, 18px); flex-shrink: 0; gap: 8px;
+    padding: 6px clamp(12px, 1.8vw, 24px); flex-shrink: 0; gap: 10px;
   }
   .profile-trigger {
-    display: flex; align-items: center; gap: 9px; cursor: pointer;
-    padding: 4px 10px 4px 4px; border-radius: 30px; transition: 0.15s;
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    padding: 4px 10px 4px 4px; border-radius: 30px; transition: 0.15s; flex-shrink: 0;
   }
   .profile-trigger:hover { background: rgba(255,255,255,0.06); }
   .avatar-wrap {
-    width: clamp(34px, 3.8vw, 42px); height: clamp(34px, 3.8vw, 42px); border-radius: 50%;
+    width: clamp(36px, 3.6vw, 46px); height: clamp(36px, 3.6vw, 46px); border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: #1d4ed8; font-weight: 800; font-size: clamp(13px, 1.3vw, 16px); color: #fff;
+    background: #1d4ed8; font-weight: 800; font-size: clamp(13px, 1.25vw, 17px); color: #fff;
     border: 3px solid #475569; overflow: hidden; flex-shrink: 0;
   }
   .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -121,54 +121,56 @@
     display: flex; align-items: center; gap: 10px; font-size: 12px; color: #cbd5e1;
   }
   .xp-bar {
-    width: clamp(120px, 16vw, 180px); height: 16px; background: #0e1622;
+    width: clamp(130px, 18vw, 240px); height: 20px; background: #0e1622;
     border: 1px solid #355070; border-radius: 4px; position: relative; overflow: hidden;
   }
   .xp-fill { width: 65%; height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); }
-  .xp-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+  .xp-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .coins-box {
     display: flex; align-items: center; gap: 6px;
     background: #0f1826; border: 1px solid #334e6f;
-    padding: 5px 11px; border-radius: 6px; font-weight: 800; font-size: clamp(12px, 1.1vw, 14px); color: #fde047;
+    padding: 6px 12px; border-radius: 6px; font-weight: 800; font-size: clamp(12px, 1.15vw, 15px); color: #fde047;
+    white-space: nowrap;
   }
 
   /* Main Workspace */
   .workspace {
     flex: 1; display: flex; flex-direction: column; justify-content: center;
-    padding: clamp(10px, 1.6vh, 18px) clamp(14px, 2.4vw, 32px);
-    overflow: hidden; gap: clamp(10px, 1.8vh, 18px);
-    max-width: 1280px; width: 100%; margin: 0 auto;
+    padding: clamp(12px, 2vh, 26px) clamp(16px, 3vw, 48px);
+    overflow-y: auto; gap: clamp(12px, 2.2vh, 26px);
+    max-width: 1560px; width: 100%; margin: 0 auto;
   }
   .hero-row {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
   .hero-title {
-    font-size: clamp(20px, 2.5vw, 28px); font-weight: 900; letter-spacing: 2px;
+    font-size: clamp(22px, 2.6vw, 34px); font-weight: 900; letter-spacing: 2px;
     color: #dbeafe; text-shadow: 0 2px 10px rgba(0,0,0,0.6);
   }
   .shop-btn {
     background: linear-gradient(135deg, #3b82f6, #6366f1);
-    padding: clamp(7px, 1vh, 10px) clamp(16px, 2.2vw, 26px); border-radius: 8px; font-weight: 800; font-size: clamp(12px, 1.2vw, 15px);
+    padding: clamp(9px, 1.2vh, 13px) clamp(18px, 2.4vw, 32px); border-radius: 8px; font-weight: 800; font-size: clamp(12px, 1.2vw, 16px);
     border: 1px solid rgba(255,255,255,0.25); color: #fff; cursor: pointer;
-    box-shadow: 0 4px 15px rgba(59,130,246,0.35);
+    box-shadow: 0 4px 15px rgba(59,130,246,0.35); white-space: nowrap;
   }
 
   .section-label {
-    font-size: clamp(10px, 0.95vw, 11.5px); font-weight: 800; letter-spacing: 1px;
-    color: #93c5fd; margin-bottom: 6px; text-transform: uppercase;
+    font-size: clamp(11px, 1vw, 13px); font-weight: 800; letter-spacing: 1px;
+    color: #93c5fd; margin-bottom: 8px; text-transform: uppercase;
   }
   .card-row {
-    display: grid; grid-template-columns: repeat(5, 1fr) clamp(84px, 9.5vw, 120px); gap: clamp(6px, 0.9vw, 12px);
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) clamp(88px, 9.5vw, 148px); gap: clamp(8px, 1.1vw, 16px);
   }
   .game-card {
-    height: clamp(76px, 14vh, 102px); background: linear-gradient(180deg, #25364d, #192638);
+    height: clamp(86px, 16vh, 136px); background: linear-gradient(180deg, #25364d, #192638);
     border: 1px solid rgba(148,163,184,0.25); border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 6px; position: relative; overflow: hidden;
+    text-align: center; padding: 8px; position: relative; overflow: hidden;
   }
   .game-card .tag {
-    font-size: 9px; font-weight: 800; text-transform: uppercase;
-    padding: 2px 6px; border-radius: 4px; margin-top: 6px;
+    font-size: clamp(9px, 0.8vw, 11px); font-weight: 800; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 4px; margin-top: 7px;
     background: rgba(15,23,42,0.7); color: #cbd5e1;
   }
   .game-card.playable {
@@ -179,62 +181,67 @@
   .game-card.playable:hover { filter: brightness(1.12); transform: translateY(-1px); }
   .game-card.playable .tag { background: #14532d; color: #bbf7d0; }
   .game-card.locked { opacity: 0.65; }
-  .card-title { font-size: clamp(11px, 1vw, 12.5px); font-weight: 800; color: #fff; }
+  .card-title { font-size: clamp(12px, 1.15vw, 15px); font-weight: 800; color: #fff; }
   .view-all-card {
     background: #2c415c; border: 1px solid #4a688c; border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 800; color: #e2e8f0; gap: 4px; opacity: 0.7;
   }
 
-  /* Bottom Bar - evenly aligned with EQ centered */
+  /* Bottom Bar - never clips on wide desktop or narrow landscape */
   .bottombar {
-    height: clamp(50px, 7vh, 58px); background: var(--bg-header);
+    min-height: clamp(54px, 7.5vh, 66px); background: var(--bg-header);
     border-top: 2px solid #2b425f;
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-    padding: 0 clamp(8px, 1.2vw, 16px); gap: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px clamp(8px, 1.4vw, 22px); gap: 8px; flex-shrink: 0; flex-wrap: wrap;
   }
-  .nav-group { display: flex; align-items: center; gap: clamp(2px, 0.5vw, 8px); height: 100%; }
+  .nav-group { display: flex; align-items: center; gap: clamp(2px, 0.5vw, 8px); flex-wrap: wrap; }
   .nav-group.left { justify-content: flex-start; }
   .nav-group.right { justify-content: flex-end; }
   .nav-btn {
     background: transparent; border: none; color: #94a3b8;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 4px clamp(6px, 0.8vw, 11px); cursor: pointer; font-size: clamp(10px, 0.9vw, 11px); font-weight: 700; gap: 2px;
+    padding: 4px clamp(5px, 0.75vw, 11px); cursor: pointer; font-size: clamp(10px, 0.9vw, 12px); font-weight: 700; gap: 2px;
     white-space: nowrap; border-radius: 5px;
   }
   .nav-btn span { font-size: 9px; letter-spacing: 0.4px; }
   .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
   .nav-btn.eq-btn {
     background: linear-gradient(180deg, #334e6f, #1e324a);
-    border: 1px solid #527399; border-radius: 6px; padding: 8px clamp(20px, 2.6vw, 32px);
-    color: #fff; font-size: clamp(12px, 1.15vw, 14px); font-weight: 800;
+    border: 1px solid #527399; border-radius: 6px; padding: 8px clamp(18px, 2.4vw, 34px);
+    color: #fff; font-size: clamp(12px, 1.15vw, 15px); font-weight: 800;
   }
   .chat-launch-btn {
     background: linear-gradient(135deg, #2d8a8a, #1d6464);
     border: 1px solid #5eead4; border-radius: 6px;
-    padding: 8px clamp(12px, 1.4vw, 18px); color: #fff; font-weight: 800; font-size: clamp(11px, 1vw, 12.5px);
+    padding: 8px clamp(11px, 1.3vw, 18px); color: #fff; font-weight: 800; font-size: clamp(11px, 1vw, 13px);
     cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;
   }
 
   /* Modals */
   .modal-backdrop {
     display: none; position: fixed; inset: 0; z-index: 400;
-    background: rgba(8, 13, 22, 0.8); align-items: center; justify-content: center;
+    background: rgba(8, 13, 22, 0.82); align-items: center; justify-content: center;
+    padding: 10px;
   }
   .modal-backdrop.open { display: flex; }
   #inspect-modal { z-index: 600; }
   #inventory-trade-modal { z-index: 700; }
 
   .modal {
-    width: clamp(340px, 72vw, 720px); max-width: 95vw; max-height: 92vh; overflow-y: auto;
+    width: clamp(320px, 74vw, 760px); max-width: 96vw; max-height: 92dvh; overflow-y: auto;
     background: #1f334d; border: 2px solid #416085; border-radius: 8px;
     padding: 18px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.7);
   }
   .modal-close {
-    position: absolute; top: 10px; right: 12px; background: transparent;
-    border: none; color: #cbd5e1; font-size: 22px; font-weight: 800; cursor: pointer;
+    position: sticky; float: right; top: 0; z-index: 10;
+    width: 32px; height: 32px; border-radius: 6px;
+    background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148,163,184,0.35);
+    color: #fff; font-size: 18px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
   }
-  .profile-grid { display: grid; grid-template-columns: clamp(130px, 24vw, 180px) 1fr; gap: 16px; }
+  .modal-close:hover { background: #b93846; }
+  .profile-grid { display: grid; grid-template-columns: clamp(120px, 24vw, 180px) 1fr; gap: 16px; }
   .profile-meta-dates {
     margin-top: 6px; font-size: 10px; color: #94a3b8; text-align: center; line-height: 1.45;
   }
@@ -263,60 +270,61 @@
 
   /* Inspected User Profile Modal (Image 1 Layout, No Block/Report) */
   .inspect-modal {
-    width: clamp(340px, 68vw, 680px); max-width: 95vw;
+    width: clamp(320px, 68vw, 680px); max-width: 96vw; max-height: 92dvh; overflow-y: auto;
     background: linear-gradient(180deg, #274366, #1b314d);
     border: 2px solid #5278a6; border-radius: 8px;
-    padding: 20px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    padding: 16px 18px 18px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
   }
   .inspect-top {
-    display: grid; grid-template-columns: clamp(100px, 18vw, 140px) 1fr; gap: 18px; align-items: start;
+    display: grid; grid-template-columns: clamp(84px, 16vw, 130px) 1fr; gap: 14px; align-items: start;
   }
   .inspect-ring {
-    width: clamp(88px, 13vw, 116px); height: clamp(88px, 13vw, 116px); border-radius: 50%; margin: 0 auto;
+    width: clamp(72px, 12vw, 108px); height: clamp(72px, 12vw, 108px); border-radius: 50%; margin: 0 auto;
     display: flex; align-items: center; justify-content: center;
     background: #14243a; border: 4px solid #38bdf8; overflow: hidden;
     box-shadow: 0 0 18px rgba(56,189,248,0.35);
-    font-size: clamp(28px, 4vw, 42px); font-weight: 900; color: #fff;
+    font-size: clamp(24px, 3.6vw, 40px); font-weight: 900; color: #fff;
   }
   .inspect-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .inspect-bio {
     background: #f8fafc; color: #0f172a; border-radius: 6px;
-    padding: 12px 14px; min-height: 76px; font-size: 13px; margin-top: 8px;
+    padding: 10px 12px; min-height: 60px; max-height: 110px; overflow-y: auto; font-size: 13px; margin-top: 6px;
   }
-  .inspect-stats { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .inspect-stats { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
   .inspect-stat-row {
     display: flex; justify-content: space-between; align-items: center;
     background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(148,163,184,0.2);
-    padding: 9px 14px; border-radius: 4px; font-size: 13px; font-weight: 700;
+    padding: 8px 12px; border-radius: 4px; font-size: 13px; font-weight: 700;
   }
   .inspect-actions {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;
   }
   .inspect-btn-add {
     background: #5ca941; border: 1px solid #86efac; color: #fff;
-    padding: 11px; border-radius: 6px; font-size: clamp(13px, 1.2vw, 15px); font-weight: 800; cursor: pointer;
+    padding: 10px; border-radius: 6px; font-size: clamp(12px, 1.15vw, 15px); font-weight: 800; cursor: pointer;
   }
   .inspect-btn-add.added { background: #334e6f; border-color: #93c5fd; }
   .inspect-btn-trade {
     background: #5ca941; border: 1px solid #86efac; color: #fff;
-    padding: 11px; border-radius: 6px; font-size: clamp(13px, 1.2vw, 15px); font-weight: 800; cursor: pointer;
+    padding: 10px; border-radius: 6px; font-size: clamp(12px, 1.15vw, 15px); font-weight: 800; cursor: pointer;
   }
 
   /* Case-Opener Inventory Trade Overlay */
   .inv-modal {
-    width: clamp(360px, 86vw, 960px); max-width: 96vw; height: 86vh;
+    width: clamp(340px, 88vw, 960px); max-width: 96vw; height: 90dvh; max-height: 92dvh;
     background: #17263a; border: 2px solid #5278a6; border-radius: 8px;
     display: flex; flex-direction: column; overflow: hidden;
     box-shadow: 0 24px 70px rgba(0,0,0,0.85);
   }
   .inv-header {
-    height: 56px; background: linear-gradient(90deg, #1b314d, #2b476b);
+    height: 54px; background: linear-gradient(90deg, #1b314d, #2b476b);
     border-bottom: 2px solid #e5a93c;
-    display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 14px; flex-shrink: 0;
   }
   .inv-header-left { display: flex; align-items: center; gap: 12px; }
   .inv-back-btn {
-    background: transparent; border: none; color: #fff; font-size: 24px; font-weight: 900; cursor: pointer;
+    background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.35); border-radius: 6px;
+    color: #fff; font-size: 20px; font-weight: 900; cursor: pointer; padding: 2px 10px;
   }
   .inv-avatar {
     width: 38px; height: 38px; border-radius: 50%; border: 2px solid #e5a93c;
@@ -324,23 +332,23 @@
     font-weight: 900; color: #fff;
   }
   .inv-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .inv-body { flex: 1; display: grid; grid-template-columns: 1fr clamp(210px, 28vw, 270px); overflow: hidden; }
+  .inv-body { flex: 1; display: grid; grid-template-columns: 1fr clamp(200px, 28vw, 270px); overflow: hidden; }
   .inv-grid-wrap {
-    padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    border-right: 1px solid rgba(148,163,184,0.2);
+    padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-right: 1px solid rgba(148,163,184,0.2); overflow-y: auto;
   }
   .inv-empty-box {
     border: 2px dashed rgba(148,163,184,0.35); border-radius: 8px;
-    padding: 44px 28px; text-align: center; color: #cbd5e1; width: 100%; max-width: 480px;
+    padding: 28px 20px; text-align: center; color: #cbd5e1; width: 100%; max-width: 480px;
   }
   .inv-sidebar {
-    background: #1c2f47; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    background: #1c2f47; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
   }
   .inv-slots {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px;
   }
   .inv-slot {
-    height: 76px; background: #7c5a18; border: 1px solid #d4a038; border-radius: 4px;
+    height: 56px; background: #7c5a18; border: 1px solid #d4a038; border-radius: 4px;
     display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.45); font-size: 11px;
   }
 
@@ -354,7 +362,7 @@
   .chat-layout {
     display: grid; grid-template-columns: 84px 1fr;
     background: #17273b; border: 1px solid #355070; border-radius: 6px; overflow: hidden;
-    min-height: 280px;
+    min-height: 240px;
   }
   .channel-rail {
     background: #122032; border-right: 1px solid #2b425f;
@@ -371,7 +379,7 @@
   .globe-img {
     width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
   }
-  .chat-main { display: flex; flex-direction: column; justify-content: space-between; max-height: 300px; }
+  .chat-main { display: flex; flex-direction: column; justify-content: space-between; max-height: 55dvh; }
   .chat-messages { padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; flex: 1; }
   .msg-row { display: flex; align-items: flex-start; gap: 10px; }
   .msg-avatar {
@@ -527,6 +535,14 @@
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
   #refund-toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .top-center { display: none; }
+    .profile-grid { grid-template-columns: 1fr; }
+    .inspect-top { grid-template-columns: 76px 1fr; gap: 10px; }
+    .inv-body { grid-template-columns: 1fr 195px; }
+    .trade-card { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body class="hex-bg">
@@ -579,9 +595,9 @@
       </div>
     </div>
 
-    <div style="display:flex; align-items:center; gap:10px;">
+    <div class="top-right">
       <div class="coins-box">$ <span id="top-coins">10000</span></div>
-      <button class="btn btn-dark" style="padding:5px 10px; font-size:11px;" onclick="logout()">Logout</button>
+      <button class="btn btn-dark" style="padding:6px 11px; font-size:11px;" onclick="logout()">Logout</button>
     </div>
   </div>
 
@@ -712,8 +728,8 @@
         <div id="inspect-role" style="margin-top:8px; font-size:11px; color:#93c5fd; font-weight:700;">Player</div>
       </div>
       <div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div id="inspect-username" style="font-size:24px; font-weight:900; color:#fff;">Player</div>
+        <div style="display:flex; align-items:center; gap:8px; padding-right:36px;">
+          <div id="inspect-username" style="font-size:22px; font-weight:900; color:#fff;">Player</div>
           <span id="inspect-badge" class="badge-admin" style="display:none;">ADMIN</span>
         </div>
         <div class="inspect-bio" id="inspect-bio">Welcome on my profile!</div>
@@ -737,7 +753,7 @@
       <div class="inv-header-left">
         <button class="inv-back-btn" onclick="closeModal('inventory-trade-modal')">←</button>
         <div class="inv-avatar" id="inv-avatar">U</div>
-        <div id="inv-title" style="font-size:18px; font-weight:900; color:#fff;">Player's inventory</div>
+        <div id="inv-title" style="font-size:17px; font-weight:900; color:#fff;">Player's inventory</div>
       </div>
       <div style="display:flex; gap:8px; font-size:12px; color:#e2e8f0;">
         <span style="background:rgba(15,23,42,0.45); padding:5px 10px; border-radius:4px;">Filters</span>
@@ -763,7 +779,7 @@
             <div class="inv-slot">Empty</div>
             <div class="inv-slot">Empty</div>
           </div>
-          <div class="input-group" style="margin-top:12px;">
+          <div class="input-group" style="margin-top:10px;">
             <label>Coins Offer</label>
             <input type="number" id="inv-trade-coins" value="500" min="0" />
           </div>
