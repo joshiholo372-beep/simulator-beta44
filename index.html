@@ -251,6 +251,48 @@
     width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
     border: 2px solid #38bdf8; background: #0f1724; display: none;
   }
+  .upload-status { font-size: 11px; color: #93c5fd; margin-bottom: 10px; min-height: 16px; }
+
+  /* Inspected User Profile Modal (Image 1 style, without Block/Report) */
+  .inspect-modal {
+    width: 680px; max-width: 95vw;
+    background: linear-gradient(180deg, #274366, #1b314d);
+    border: 2px solid #5278a6; border-radius: 8px;
+    padding: 20px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+  }
+  .inspect-top {
+    display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start;
+  }
+  .inspect-ring {
+    width: 132px; height: 132px; border-radius: 50%; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    background: #14243a; border: 4px solid #38bdf8; overflow: hidden;
+    box-shadow: 0 0 18px rgba(56,189,248,0.35);
+    font-size: 46px; font-weight: 900; color: #fff;
+  }
+  .inspect-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .inspect-bio {
+    background: #f8fafc; color: #0f172a; border-radius: 6px;
+    padding: 12px 14px; min-height: 76px; font-size: 13px; margin-top: 8px;
+  }
+  .inspect-stats { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .inspect-stat-row {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(148,163,184,0.2);
+    padding: 9px 14px; border-radius: 4px; font-size: 13px; font-weight: 700;
+  }
+  .inspect-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px;
+  }
+  .inspect-btn-add {
+    background: #5ca941; border: 1px solid #86efac; color: #fff;
+    padding: 12px; border-radius: 6px; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  .inspect-btn-add.added { background: #334e6f; border-color: #93c5fd; }
+  .inspect-btn-trade {
+    background: #5ca941; border: 1px solid #86efac; color: #fff;
+    padding: 12px; border-radius: 6px; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
 
   /* Social Drawer */
   .social-tabs { display: flex; border-bottom: 2px solid #355070; margin-bottom: 10px; }
@@ -287,16 +329,19 @@
   .chat-messages { padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; flex: 1; }
   .msg-row { display: flex; align-items: flex-start; gap: 10px; }
   .msg-avatar {
-    width: 38px; height: 38px; border-radius: 50%;
+    width: 42px; height: 42px; border-radius: 50%;
     border: 2px solid #38bdf8; background: #1d4ed8;
     color: #fde047; font-weight: 900; font-size: 16px;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; overflow: hidden; cursor: pointer;
   }
+  .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .msg-bubble {
     flex: 1; background: #f8fafc; color: #0f172a; border-radius: 6px;
     padding: 8px 12px; display: flex; justify-content: space-between; gap: 12px;
   }
-  .msg-author { font-weight: 800; font-size: 13px; margin-bottom: 2px; }
+  .msg-author { font-weight: 800; font-size: 13px; margin-bottom: 2px; cursor: pointer; }
+  .msg-author:hover { text-decoration: underline; }
   .msg-text { font-size: 12px; color: #334155; word-break: break-word; }
   .msg-time { font-size: 11px; color: #64748b; white-space: nowrap; }
   .chat-input-bar {
@@ -311,6 +356,35 @@
   .placeholder-box {
     background: rgba(15,23,42,0.45); border: 1px dashed #475569;
     border-radius: 8px; padding: 30px 16px; text-align: center; color: #cbd5e1;
+  }
+
+  /* Friends Grid (Image 3 style) */
+  .friends-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 16px; padding: 10px 4px;
+  }
+  .friend-card {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 8px; padding: 12px 8px; cursor: pointer; position: relative;
+  }
+  .friend-card:hover { background: rgba(46, 109, 164, 0.25); }
+  .friend-ring {
+    width: 92px; height: 92px; border-radius: 50%;
+    border: 3px solid #f5b942; background: #1d4ed8;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; font-size: 32px; font-weight: 900; color: #fff;
+    box-shadow: 0 0 12px rgba(245,185,66,0.35);
+  }
+  .friend-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .friend-name {
+    font-size: 15px; font-weight: 800; color: #e2e8f0; text-align: center;
+    word-break: break-word;
+  }
+  .friend-remove {
+    position: absolute; top: 6px; right: 6px; background: rgba(15,23,42,0.75);
+    border: none; color: #fca5a5; font-size: 11px; font-weight: 800;
+    border-radius: 4px; padding: 2px 5px; cursor: pointer;
   }
 
   /* Trade Cards - Case Opener flat table style */
@@ -537,7 +611,7 @@
             <span id="prof-badge" class="badge-admin" style="display:none;">ADMIN</span>
           </div>
           <div class="bio-box" id="prof-bio"></div>
-          <div class="stat-row"><span>USER ID</span><span id="prof-id"></span></div>
+          <div class="stat-row" id="prof-id-row"><span>USER ID</span><span id="prof-id"></span></div>
           <div class="stat-row"><span>COINS</span><span id="prof-coins" style="color:#fde047;"></span></div>
           <div class="stat-row"><span>EQ VALUE</span><span>0.00 EUR (No skins yet)</span></div>
           <button class="btn btn-green" style="margin-top:10px; width:100%;" onclick="toggleEditProfile(true)">Edit Profile</button>
@@ -563,6 +637,7 @@
         <button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="document.getElementById('avatar-file-input').click()">Choose from Gallery</button>
         <button type="button" class="btn btn-dark" style="padding:6px 12px; font-size:12px;" onclick="clearCustomAvatar()">Use Letter Avatar</button>
       </div>
+      <div class="upload-status" id="avatar-upload-status"></div>
 
       <div id="admin-cosmetics" style="display:none;">
         <div class="section-label">Edit Avatar (Admin Only)</div>
@@ -575,10 +650,55 @@
       </div>
 
       <div style="display:flex; gap:8px;">
-        <button class="btn btn-green" style="flex:1;" onclick="saveProfile()">Save</button>
+        <button class="btn btn-green" id="save-profile-btn" style="flex:1;" onclick="saveProfile()">Save</button>
         <button class="btn btn-dark" onclick="toggleEditProfile(false)">Cancel</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- INSPECTED USER PROFILE MODAL (Image 1 Layout, No Block/Report) -->
+<div class="modal-backdrop" id="inspect-modal">
+  <div class="inspect-modal">
+    <button class="modal-close" onclick="closeModal('inspect-modal')">x</button>
+    <div class="inspect-top">
+      <div style="text-align:center;">
+        <div class="inspect-ring" id="inspect-avatar">U</div>
+        <div id="inspect-role" style="margin-top:8px; font-size:11px; color:#93c5fd; font-weight:700;">Player</div>
+      </div>
+      <div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div id="inspect-username" style="font-size:24px; font-weight:900; color:#fff;">Player</div>
+          <span id="inspect-badge" class="badge-admin" style="display:none;">ADMIN</span>
+        </div>
+        <div class="inspect-bio" id="inspect-bio">Welcome on my profile!</div>
+      </div>
+    </div>
+    <div class="inspect-stats">
+      <div class="inspect-stat-row"><span>COINS</span><span id="inspect-coins" style="color:#fde047;">0</span></div>
+      <div class="inspect-stat-row"><span>EQ VALUE</span><span>0.00 EUR</span></div>
+    </div>
+    <div class="inspect-actions">
+      <button class="inspect-btn-add" id="inspect-add-btn" onclick="addInspectedFriend()">+ Add</button>
+      <button class="inspect-btn-trade" onclick="openDirectTradeModal()">Trade</button>
+    </div>
+  </div>
+</div>
+
+<!-- DIRECT TRADE MODAL -->
+<div class="modal-backdrop" id="direct-trade-modal">
+  <div class="modal" style="width:420px;">
+    <button class="modal-close" onclick="closeModal('direct-trade-modal')">x</button>
+    <h3 style="margin-bottom:10px;">Send Coin Trade to <span id="direct-trade-target">Player</span></h3>
+    <div class="input-group">
+      <label>Your Coins to Offer</label>
+      <input type="number" id="direct-trade-coins" value="500" min="0" />
+    </div>
+    <div class="input-group">
+      <label>Message (optional)</label>
+      <input type="text" id="direct-trade-note" placeholder="No message attached" />
+    </div>
+    <button class="btn btn-green" style="width:100%;" onclick="submitDirectTrade()">Send Trade</button>
   </div>
 </div>
 
@@ -714,6 +834,9 @@ const STORAGE_USERS = 'simbeta_users_v2';
 const STORAGE_SESSION = 'simbeta_session_v2';
 const STORAGE_BANS = 'simbeta_bans_v1';
 const STORAGE_TRADES = 'simbeta_trades_v1';
+const STORAGE_FRIENDS = 'simbeta_friends_v1';
+
+const MAX_GIF_BYTES = 700 * 1024; // ~700KB safe limit for Firebase RTDB & LocalStorage
 
 const AVATAR_OPTIONS = ['LETTER', 'ADM', 'PRO', 'VIP', 'ACE', 'TOP'];
 const FRAME_OPTIONS = [
@@ -733,9 +856,11 @@ const FALLBACK_GLOBE_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 );
 
 let chatMessages = [];
+let remoteUsersCache = {};
 let chatPollTimer = null;
 let toastTimer = null;
 let refundTimer = null;
+let inspectedUserData = null;
 
 let crashTimer = null;
 let crashRunning = false;
@@ -779,13 +904,15 @@ function safeKey(str) {
   return encodeURIComponent(normalizeEmail(str).replace(/[.#$[\]/]/g, '_'));
 }
 async function syncUserToFirebase(user) {
+  const clean = { ...user, email: normalizeEmail(user.email) };
   try {
-    const clean = { ...user, email: normalizeEmail(user.email) };
     await dbPut(`users/${safeKey(clean.email)}`, clean);
     document.getElementById('status-bar-text').textContent = 'BETA v1.0 | ONLINE';
+    return true;
   } catch (e) {
     console.warn('Firebase sync error:', e);
     document.getElementById('status-bar-text').textContent = 'BETA v1.0 | OFFLINE';
+    return false;
   }
 }
 
@@ -805,7 +932,8 @@ function getUsers() {
   catch { return []; }
 }
 function saveUsers(users) {
-  localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+  try { localStorage.setItem(STORAGE_USERS, JSON.stringify(users)); }
+  catch (e) { console.warn('LocalStorage quota exceeded:', e); }
 }
 function getCurrentUser() {
   const email = normalizeEmail(localStorage.getItem(STORAGE_SESSION));
@@ -821,9 +949,9 @@ function upsertLocalUser(user) {
   saveUsers(users);
   return clean;
 }
-function updateUser(updated) {
+async function updateUser(updated) {
   const clean = upsertLocalUser(updated);
-  syncUserToFirebase(clean);
+  return await syncUserToFirebase(clean);
 }
 
 function getLocalBans() {
@@ -839,6 +967,23 @@ function getLocalTrades() {
 }
 function saveLocalTrades(trades) {
   localStorage.setItem(STORAGE_TRADES, JSON.stringify(trades));
+}
+function getLocalFriends() {
+  const me = getCurrentUser();
+  const key = me ? safeKey(me.email) : 'guest';
+  try {
+    const all = JSON.parse(localStorage.getItem(STORAGE_FRIENDS)) || {};
+    return all[key] || [];
+  } catch { return []; }
+}
+function saveLocalFriends(list) {
+  const me = getCurrentUser();
+  const key = me ? safeKey(me.email) : 'guest';
+  try {
+    const all = JSON.parse(localStorage.getItem(STORAGE_FRIENDS)) || {};
+    all[key] = list;
+    localStorage.setItem(STORAGE_FRIENDS, JSON.stringify(all));
+  } catch {}
 }
 
 /* ---------- Rich Text ---------- */
@@ -908,6 +1053,7 @@ async function handleAuth(mode) {
 
   try {
     allRemoteUsers = (await dbGet('users')) || {};
+    remoteUsersCache = allRemoteUsers;
     const entries = Object.values(allRemoteUsers);
     remoteUser = allRemoteUsers[safeKey(email)] || entries.find(u => normalizeEmail(u && u.email) === email) || null;
   } catch (e) {
@@ -933,7 +1079,6 @@ async function handleAuth(mode) {
     return;
   }
 
-  // Register / Enter
   const existing = remoteUser || localUser;
   if (existing) {
     if (String(existing.pass) !== String(pass)) {
@@ -983,21 +1128,22 @@ function logout() {
 }
 
 function applyAvatar(el, user) {
-  el.className = 'avatar-wrap ' + (user.role === 'admin' ? (user.frame || 'frame-none') : 'frame-none');
-  if (user.customAvatar) {
+  const u = user || {};
+  el.className = 'avatar-wrap ' + (u.role === 'admin' ? (u.frame || 'frame-none') : 'frame-none');
+  if (u.customAvatar) {
     el.innerHTML = '';
     const img = document.createElement('img');
-    img.src = user.customAvatar;
-    img.alt = user.username || 'Avatar';
+    img.src = u.customAvatar;
+    img.alt = u.username || 'Avatar';
     el.appendChild(img);
     el.style.background = '#0f1724';
     return;
   }
-  if (user.role === 'admin' && user.avatar && user.avatar !== 'LETTER') {
-    el.textContent = user.avatar;
+  if (u.role === 'admin' && u.avatar && u.avatar !== 'LETTER') {
+    el.textContent = u.avatar;
     el.style.background = '#1e293b';
   } else {
-    el.textContent = (user.username || 'P').charAt(0).toUpperCase();
+    el.textContent = (u.username || 'P').charAt(0).toUpperCase();
     el.style.background = '#1d4ed8';
   }
 }
@@ -1038,6 +1184,7 @@ function openProfile() {
   renderRichText(document.getElementById('prof-username'), user.username);
   renderRichText(document.getElementById('prof-bio'), user.bio || '');
   document.getElementById('prof-id').textContent = user.id;
+  document.getElementById('prof-id-row').style.display = user.role === 'admin' ? 'flex' : 'none';
   document.getElementById('prof-coins').textContent = '$ ' + (user.coins || 0).toLocaleString('en-US');
   document.getElementById('prof-role-label').textContent = user.role === 'admin' ? 'Admin Account' : 'Standard User';
   document.getElementById('prof-badge').style.display = user.role === 'admin' ? 'inline-block' : 'none';
@@ -1059,6 +1206,7 @@ function toggleEditProfile(editing) {
   const note = document.getElementById('name-lock-note');
   nameInput.value = user.username;
   document.getElementById('edit-bio').value = user.bio || '';
+  document.getElementById('avatar-upload-status').textContent = '';
 
   tempCustomAvatar = user.customAvatar || '';
   updateGalleryPreview();
@@ -1096,14 +1244,31 @@ function updateGalleryPreview() {
 
 function handleAvatarFileChange(event) {
   const file = event.target.files && event.target.files[0];
+  const statusEl = document.getElementById('avatar-upload-status');
   if (!file) return;
+
+  const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
+  if (isGif && file.size > MAX_GIF_BYTES) {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'GIF is too large (max ~700 KB for sync). Choose a smaller GIF.';
+    return;
+  }
+
+  statusEl.style.color = '#93c5fd';
+  statusEl.textContent = 'Loading image...';
+
   const reader = new FileReader();
+  reader.onerror = () => {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'Failed to read file.';
+  };
   reader.onload = function(e) {
     const dataUrl = String(e.target.result || '');
-    // Keep animated GIFs intact without flattening them through canvas
-    if (file.type === 'image/gif' || dataUrl.startsWith('data:image/gif')) {
+    if (isGif || dataUrl.startsWith('data:image/gif')) {
       tempCustomAvatar = dataUrl;
       updateGalleryPreview();
+      statusEl.style.color = '#4ade80';
+      statusEl.textContent = 'GIF ready. Click Save.';
       return;
     }
     const img = new Image();
@@ -1119,6 +1284,8 @@ function handleAvatarFileChange(event) {
       ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
       tempCustomAvatar = canvas.toDataURL('image/jpeg', 0.78);
       updateGalleryPreview();
+      statusEl.style.color = '#4ade80';
+      statusEl.textContent = 'Image ready. Click Save.';
     };
     img.src = dataUrl;
   };
@@ -1129,6 +1296,7 @@ function clearCustomAvatar() {
   tempCustomAvatar = '';
   const input = document.getElementById('avatar-file-input');
   if (input) input.value = '';
+  document.getElementById('avatar-upload-status').textContent = '';
   updateGalleryPreview();
 }
 
@@ -1159,30 +1327,49 @@ function buildCosmeticPickers(user) {
   });
 }
 
-function saveProfile() {
+async function saveProfile() {
   const user = getCurrentUser();
   if (!user) return;
-  const newName = document.getElementById('edit-username').value.trim();
-  const newBio = document.getElementById('edit-bio').value;
+  const saveBtn = document.getElementById('save-profile-btn');
+  const statusEl = document.getElementById('avatar-upload-status');
+  saveBtn.disabled = true;
+  statusEl.style.color = '#93c5fd';
+  statusEl.textContent = 'Saving...';
 
-  if (newName && (user.role === 'admin' || !user.usernameLocked)) {
-    if (user.role !== 'admin' && newName !== user.username) {
-      user.usernameLocked = true;
+  try {
+    const newName = document.getElementById('edit-username').value.trim();
+    const newBio = document.getElementById('edit-bio').value;
+
+    if (newName && (user.role === 'admin' || !user.usernameLocked)) {
+      if (user.role !== 'admin' && newName !== user.username) {
+        user.usernameLocked = true;
+      }
+      user.username = newName;
     }
-    user.username = newName;
+    user.bio = newBio;
+    user.customAvatar = tempCustomAvatar;
+    if (user.role === 'admin') {
+      user.avatar = tempAvatar;
+      user.frame = tempFrame;
+    }
+    upsertLocalUser(user);
+    const synced = await syncUserToFirebase(user);
+    remoteUsersCache[safeKey(user.email)] = { ...user };
+    bootApp();
+    openProfile();
+    if (!synced) {
+      showRefundToast('Saved locally (GIF too large for cloud sync)');
+    }
+  } catch (e) {
+    console.warn('Save profile error:', e);
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'Error saving profile.';
+  } finally {
+    saveBtn.disabled = false;
   }
-  user.bio = newBio;
-  user.customAvatar = tempCustomAvatar;
-  if (user.role === 'admin') {
-    user.avatar = tempAvatar;
-    user.frame = tempFrame;
-  }
-  updateUser(user);
-  bootApp();
-  openProfile();
 }
 
-/* ---------- Live Chat (Firebase) ---------- */
+/* ---------- Live Chat + Live User Avatars (Firebase) ---------- */
 function openSocial() {
   switchSocialTab('chat');
   document.getElementById('social-modal').classList.add('open');
@@ -1197,11 +1384,38 @@ function stopChatPolling() {
   if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
 }
 
+function resolveUserProfile(msg) {
+  const email = normalizeEmail(msg.authorEmail);
+  const allUsers = Object.values(remoteUsersCache || {});
+  const localUsers = getUsers();
+  const foundRemote = email
+    ? (remoteUsersCache[safeKey(email)] || allUsers.find(u => normalizeEmail(u && u.email) === email))
+    : allUsers.find(u => u && (u.id === msg.authorId || u.username === msg.author));
+  const foundLocal = email
+    ? localUsers.find(u => normalizeEmail(u.email) === email)
+    : localUsers.find(u => u.id === msg.authorId || u.username === msg.author);
+  return {
+    email: email || (foundRemote && foundRemote.email) || '',
+    id: (foundRemote && foundRemote.id) || (foundLocal && foundLocal.id) || msg.authorId || '',
+    username: (foundRemote && foundRemote.username) || (foundLocal && foundLocal.username) || msg.author || 'Player',
+    role: (foundRemote && foundRemote.role) || (foundLocal && foundLocal.role) || (msg.isAdmin ? 'admin' : 'user'),
+    bio: (foundRemote && foundRemote.bio) || (foundLocal && foundLocal.bio) || 'Welcome on my profile!',
+    coins: Number((foundRemote && foundRemote.coins) ?? (foundLocal && foundLocal.coins) ?? 0),
+    avatar: (foundRemote && foundRemote.avatar) || (foundLocal && foundLocal.avatar) || 'LETTER',
+    customAvatar: (foundRemote && foundRemote.customAvatar) || (foundLocal && foundLocal.customAvatar) || '',
+    frame: (foundRemote && foundRemote.frame) || (foundLocal && foundLocal.frame) || 'frame-none'
+  };
+}
+
 async function fetchAndRenderChat() {
   try {
-    const data = await dbGet('chat');
-    if (data) {
-      chatMessages = Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0)).slice(-50);
+    const [usersData, chatData] = await Promise.all([
+      dbGet('users').catch(() => null),
+      dbGet('chat').catch(() => null)
+    ]);
+    if (usersData) remoteUsersCache = usersData;
+    if (chatData) {
+      chatMessages = Object.values(chatData).sort((a, b) => (a.ts || 0) - (b.ts || 0)).slice(-50);
     } else {
       chatMessages = [];
     }
@@ -1220,12 +1434,14 @@ function renderChatMessages() {
     return;
   }
   chatMessages.forEach(m => {
+    const profile = resolveUserProfile(m);
     const row = document.createElement('div');
     row.className = 'msg-row';
 
     const av = document.createElement('div');
     av.className = 'msg-avatar';
-    av.textContent = (m.author || 'U').charAt(0).toUpperCase();
+    applyAvatar(av, profile);
+    av.onclick = () => openInspectUser(profile);
 
     const bubble = document.createElement('div');
     bubble.className = 'msg-bubble';
@@ -1233,7 +1449,8 @@ function renderChatMessages() {
     const left = document.createElement('div');
     const author = document.createElement('div');
     author.className = 'msg-author';
-    author.textContent = m.author + (m.isAdmin ? ' [ADMIN]' : '');
+    author.textContent = profile.username + (profile.role === 'admin' ? ' [ADMIN]' : '');
+    author.onclick = () => openInspectUser(profile);
     const text = document.createElement('div');
     text.className = 'msg-text';
     text.textContent = m.text;
@@ -1264,6 +1481,8 @@ async function sendLiveChat() {
   const mm = String(now.getMinutes()).padStart(2, '0');
   const msg = {
     author: user ? user.username : 'Player',
+    authorEmail: user ? normalizeEmail(user.email) : '',
+    authorId: user ? user.id : '',
     isAdmin: user ? user.role === 'admin' : false,
     text: val,
     time: hh + ':' + mm,
@@ -1280,6 +1499,151 @@ async function sendLiveChat() {
   }
 }
 
+/* ---------- Inspect User Modal (Image 1 Layout, No Block/Report) ---------- */
+function openInspectUser(profile) {
+  inspectedUserData = profile;
+  const ring = document.getElementById('inspect-avatar');
+  ring.className = 'inspect-ring ' + (profile.role === 'admin' ? (profile.frame || 'frame-none') : 'frame-none');
+  if (profile.customAvatar) {
+    ring.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = profile.customAvatar;
+    img.alt = profile.username || 'Avatar';
+    ring.appendChild(img);
+  } else {
+    ring.textContent = (profile.username || 'P').charAt(0).toUpperCase();
+  }
+
+  renderRichText(document.getElementById('inspect-username'), profile.username);
+  renderRichText(document.getElementById('inspect-bio'), profile.bio || 'Welcome on my profile!');
+  document.getElementById('inspect-role').textContent = profile.role === 'admin' ? 'Admin Account' : 'Player';
+  document.getElementById('inspect-badge').style.display = profile.role === 'admin' ? 'inline-block' : 'none';
+  document.getElementById('inspect-coins').textContent = '$ ' + Number(profile.coins || 0).toLocaleString('en-US');
+
+  const friends = getLocalFriends();
+  const isFriend = friends.some(f =>
+    (profile.email && normalizeEmail(f.email) === normalizeEmail(profile.email)) ||
+    (profile.id && f.id === profile.id) ||
+    f.username === profile.username
+  );
+  const addBtn = document.getElementById('inspect-add-btn');
+  addBtn.textContent = isFriend ? '✓ Friends' : '+ Add';
+  addBtn.classList.toggle('added', isFriend);
+
+  document.getElementById('inspect-modal').classList.add('open');
+}
+
+function addInspectedFriend() {
+  if (!inspectedUserData) return;
+  const friends = getLocalFriends();
+  const exists = friends.some(f =>
+    (inspectedUserData.email && normalizeEmail(f.email) === normalizeEmail(inspectedUserData.email)) ||
+    (inspectedUserData.id && f.id === inspectedUserData.id) ||
+    f.username === inspectedUserData.username
+  );
+  if (!exists) {
+    friends.push({
+      email: inspectedUserData.email || '',
+      id: inspectedUserData.id || '',
+      username: inspectedUserData.username || 'Player',
+      role: inspectedUserData.role || 'user',
+      bio: inspectedUserData.bio || '',
+      coins: inspectedUserData.coins || 0,
+      avatar: inspectedUserData.avatar || 'LETTER',
+      customAvatar: inspectedUserData.customAvatar || '',
+      frame: inspectedUserData.frame || 'frame-none'
+    });
+    saveLocalFriends(friends);
+    showRefundToast(`${inspectedUserData.username} added to Friends`);
+  }
+  openInspectUser(inspectedUserData);
+  if (document.getElementById('tab-friends').classList.contains('active')) {
+    renderFriendsTab(document.getElementById('social-content'));
+  }
+}
+
+function openDirectTradeModal() {
+  if (!inspectedUserData) return;
+  document.getElementById('direct-trade-target').textContent = inspectedUserData.username || 'Player';
+  document.getElementById('direct-trade-note').value = '';
+  document.getElementById('direct-trade-modal').classList.add('open');
+}
+
+async function submitDirectTrade() {
+  const me = getCurrentUser();
+  if (!me || !inspectedUserData) return;
+  const coins = Math.max(0, Math.floor(Number(document.getElementById('direct-trade-coins').value) || 0));
+  const note = document.getElementById('direct-trade-note').value.trim() || 'No message attached';
+  const id = 'tr_' + Date.now();
+  const trade = {
+    id,
+    senderName: me.username,
+    senderId: me.id,
+    receiverId: inspectedUserData.id || inspectedUserData.username,
+    senderCoins: coins,
+    receiverCoins: 0,
+    note,
+    createdAt: Date.now()
+  };
+  const trades = getLocalTrades();
+  trades.unshift(trade);
+  saveLocalTrades(trades);
+  try { await dbPut(`trades/${id}`, trade); } catch {}
+  closeModal('direct-trade-modal');
+  closeModal('inspect-modal');
+  showRefundToast(`Trade sent to ${inspectedUserData.username}`);
+}
+
+/* ---------- Friends Tab (Image 3 Layout) ---------- */
+function renderFriendsTab(box) {
+  const friends = getLocalFriends();
+  if (!friends.length) {
+    box.innerHTML = '<div class="placeholder-box"><h3>No Friends Yet</h3><p style="font-size:12px;margin-top:6px;">Click a player in Chat and press + Add.</p></div>';
+    return;
+  }
+  box.innerHTML = '<div class="friends-grid" id="friends-grid"></div>';
+  const grid = document.getElementById('friends-grid');
+
+  friends.forEach((f, idx) => {
+    const live = resolveUserProfile({ authorEmail: f.email, authorId: f.id, author: f.username, isAdmin: f.role === 'admin' });
+    const merged = { ...f, ...live };
+
+    const card = document.createElement('div');
+    card.className = 'friend-card';
+    card.onclick = () => openInspectUser(merged);
+
+    const rm = document.createElement('button');
+    rm.className = 'friend-remove';
+    rm.textContent = '✕';
+    rm.onclick = (ev) => {
+      ev.stopPropagation();
+      const next = getLocalFriends().filter((_, i) => i !== idx);
+      saveLocalFriends(next);
+      renderFriendsTab(box);
+    };
+
+    const ring = document.createElement('div');
+    ring.className = 'friend-ring ' + (merged.role === 'admin' ? (merged.frame || 'frame-gold') : 'frame-gold');
+    if (merged.customAvatar) {
+      const img = document.createElement('img');
+      img.src = merged.customAvatar;
+      img.alt = merged.username;
+      ring.appendChild(img);
+    } else {
+      ring.textContent = (merged.username || 'P').charAt(0).toUpperCase();
+    }
+
+    const name = document.createElement('div');
+    name.className = 'friend-name';
+    name.textContent = merged.username;
+
+    card.appendChild(rm);
+    card.appendChild(ring);
+    card.appendChild(name);
+    grid.appendChild(card);
+  });
+}
+
 function switchSocialTab(tab) {
   ['chat', 'friends', 'trades'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('active', t === tab);
@@ -1287,7 +1651,7 @@ function switchSocialTab(tab) {
   const box = document.getElementById('social-content');
   if (tab === 'chat') {
     box.innerHTML = `
-      <div class="chat-banner">Live Global Chat connected to Firebase Realtime Database.</div>
+      <div class="chat-banner">Live Global Chat connected to Firebase Realtime Database. Click any avatar to view profile.</div>
       <div class="chat-layout">
         <div class="channel-rail">
           <div class="channel-label">Channel:</div>
@@ -1313,7 +1677,7 @@ function switchSocialTab(tab) {
     startChatPolling();
   } else if (tab === 'friends') {
     stopChatPolling();
-    box.innerHTML = '<div class="placeholder-box"><h3>Friends List - In Progress</h3><p style="font-size:12px;margin-top:6px;">Online friends sync is coming in a future update.</p></div>';
+    renderFriendsTab(box);
   } else {
     stopChatPolling();
     renderTradesTab(box);
@@ -1391,7 +1755,7 @@ async function cancelTrade(tradeId) {
   const currentUser = getCurrentUser();
   if (currentUser && refundCoins > 0) {
     currentUser.coins = (Number(currentUser.coins) || 0) + refundCoins;
-    updateUser(currentUser);
+    await updateUser(currentUser);
     bootApp();
     showRefundToast(`+$${refundCoins.toLocaleString('en-US')} Coins refunded`);
   }
@@ -1441,6 +1805,7 @@ async function loadAndRenderAdminUsers() {
   let users = [];
   try {
     const data = await dbGet('users');
+    if (data) remoteUsersCache = data;
     users = data ? Object.values(data) : getUsers();
   } catch (e) {
     console.warn('Admin fetch error, falling back to local:', e);
@@ -1583,7 +1948,7 @@ function hideTradeToast() {
 function openCrash() {
   document.getElementById('crash-modal').classList.add('open');
 }
-function startCrash() {
+async function startCrash() {
   if (crashRunning) return;
   const user = getCurrentUser();
   const bet = Math.floor(Number(document.getElementById('crash-bet').value));
@@ -1592,7 +1957,7 @@ function startCrash() {
     return;
   }
   user.coins -= bet;
-  updateUser(user);
+  await updateUser(user);
   bootApp();
 
   crashBet = bet;
@@ -1619,14 +1984,14 @@ function startCrash() {
     }
   }, 60);
 }
-function cashoutCrash() {
+async function cashoutCrash() {
   if (!crashRunning) return;
   clearInterval(crashTimer);
   crashRunning = false;
   const win = Math.floor(crashBet * crashMult);
   const user = getCurrentUser();
   user.coins += win;
-  updateUser(user);
+  await updateUser(user);
   bootApp();
   document.getElementById('crash-status').textContent = 'Cashed out at ' + crashMult.toFixed(2) + 'x! Won $' + win;
   document.getElementById('crash-start-btn').disabled = false;
