@@ -956,7 +956,8 @@ let crashBet = 0;
 
 /* ---------- Firebase REST Helpers ---------- */
 async function dbGet(path) {
-  const res = await fetch(`${DB_URL}/${path}.json`);
+  const sep = path.includes('?') ? '&' : '?';
+  const res = await fetch(`${DB_URL}/${path}.json${sep}_t=${Date.now()}`, { cache: 'no-store' });
   if (!res.ok) throw new Error(`Firebase GET ${path}: ${res.status}`);
   return res.json();
 }
@@ -1476,12 +1477,19 @@ function resolveUserProfile(msg) {
   const email = normalizeEmail(msg.authorEmail);
   const allUsers = Object.values(remoteUsersCache || {});
   const localUsers = getUsers();
-  const foundRemote = email
+
+  const byEmailRemote = email
     ? (remoteUsersCache[safeKey(email)] || allUsers.find(u => normalizeEmail(u && u.email) === email))
-    : allUsers.find(u => u && (u.id === msg.authorId || u.username === msg.author));
+    : null;
+  const byIdRemote = (!byEmailRemote && (msg.authorId || msg.isAdmin))
+    ? allUsers.find(u => u && (u.id === msg.authorId || (msg.isAdmin && u.role === 'admin')))
+    : null;
+  const foundRemote = byEmailRemote || byIdRemote;
+
   const foundLocal = email
     ? localUsers.find(u => normalizeEmail(u.email) === email)
-    : localUsers.find(u => u.id === msg.authorId || u.username === msg.author);
+    : localUsers.find(u => u.id === msg.authorId || (msg.isAdmin && u.role === 'admin'));
+
   return {
     email: email || (foundRemote && foundRemote.email) || '',
     id: (foundRemote && foundRemote.id) || (foundLocal && foundLocal.id) || msg.authorId || '',
@@ -1490,7 +1498,7 @@ function resolveUserProfile(msg) {
     bio: (foundRemote && foundRemote.bio) || (foundLocal && foundLocal.bio) || 'Welcome on my profile!',
     coins: Number((foundRemote && foundRemote.coins) ?? (foundLocal && foundLocal.coins) ?? 0),
     avatar: (foundRemote && foundRemote.avatar) || (foundLocal && foundLocal.avatar) || 'LETTER',
-    customAvatar: (foundRemote && foundRemote.customAvatar) || (foundLocal && foundLocal.customAvatar) || '',
+    customAvatar: (foundRemote && foundRemote.customAvatar) ?? (foundLocal && foundLocal.customAvatar) ?? '',
     frame: (foundRemote && foundRemote.frame) || (foundLocal && foundLocal.frame) || 'frame-none'
   };
 }
