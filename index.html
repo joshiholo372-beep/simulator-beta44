@@ -101,10 +101,9 @@
   .avatar-wrap {
     width: 42px; height: 42px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: #1d4ed8; font-weight: 800; font-size: 18px; color: #fff;
+    background: #1d4ed8; font-weight: 800; font-size: 16px; color: #fff;
     border: 3px solid #475569; overflow: hidden; flex-shrink: 0;
   }
-  .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
   .frame-none { border-color: #475569; }
   .frame-gold { border-color: #f5b942; box-shadow: 0 0 8px rgba(245,185,66,0.7); }
   .frame-neon { border-color: #e879f9; box-shadow: 0 0 10px rgba(232,121,249,0.8); }
@@ -215,7 +214,7 @@
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    width: 660px; max-width: 94vw; max-height: 90vh; overflow-y: auto;
+    width: 720px; max-width: 95vw; max-height: 92vh; overflow-y: auto;
     background: #1f334d; border: 2px solid #416085; border-radius: 8px;
     padding: 18px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.7);
   }
@@ -237,17 +236,66 @@
   .pick-item {
     width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
     border: 2px solid transparent; display: flex; align-items: center; justify-content: center;
-    background: #0f172a; font-size: 18px;
+    background: #0f172a; font-size: 12px; font-weight: 800;
   }
   .pick-item.selected { border-color: #fde047; }
 
-  /* Social Drawer */
-  .social-tabs { display: flex; border-bottom: 2px solid #355070; margin-bottom: 12px; }
+  /* Social Drawer (Screenshot Layout) */
+  .social-tabs { display: flex; border-bottom: 2px solid #355070; margin-bottom: 10px; }
   .social-tab {
-    flex: 1; text-align: center; padding: 8px; font-weight: 800; font-size: 13px;
+    flex: 1; text-align: center; padding: 9px; font-weight: 800; font-size: 13px;
     cursor: pointer; color: #94a3b8; background: rgba(15,23,42,0.3);
   }
   .social-tab.active { color: #fff; background: #2e4a6e; border-bottom: 2px solid #38bdf8; }
+  .chat-banner {
+    background: #4a3b14; color: #fde68a; border: 1px solid #85681d;
+    border-radius: 4px; padding: 6px 10px; font-size: 11px; margin-bottom: 10px;
+  }
+  .chat-layout {
+    display: grid; grid-template-columns: 84px 1fr;
+    background: #17273b; border: 1px solid #355070; border-radius: 6px; overflow: hidden;
+    min-height: 280px;
+  }
+  .channel-rail {
+    background: #122032; border-right: 1px solid #2b425f;
+    padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .channel-label { font-size: 10px; color: #94a3b8; font-weight: 700; }
+  .globe-btn {
+    width: 52px; height: 52px; border-radius: 50%; padding: 3px;
+    background: #1a2d44; border: 3px solid #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56,189,248,0.35);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    cursor: pointer;
+  }
+  .globe-img {
+    width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+  }
+  .chat-main { display: flex; flex-direction: column; justify-content: space-between; }
+  .chat-messages { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .msg-row { display: flex; align-items: flex-start; gap: 10px; }
+  .msg-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 2px solid #38bdf8; background: #1d4ed8;
+    color: #fde047; font-weight: 900; font-size: 16px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .msg-bubble {
+    flex: 1; background: #f8fafc; color: #0f172a; border-radius: 6px;
+    padding: 8px 12px; display: flex; justify-content: space-between; gap: 12px;
+  }
+  .msg-author { font-weight: 800; font-size: 13px; margin-bottom: 2px; }
+  .msg-text { font-size: 12px; color: #334155; }
+  .msg-time { font-size: 11px; color: #64748b; }
+  .chat-input-bar {
+    display: flex; background: #ffffff; border-top: 1px solid #cbd5e1;
+  }
+  .chat-input-bar input {
+    flex: 1; border: none; padding: 10px 12px; font-size: 13px; color: #0f172a; outline: none;
+  }
+  .chat-send-btn {
+    width: 56px; border: none; background: #2d4c73; color: #fff; font-weight: 900; cursor: pointer;
+  }
   .placeholder-box {
     background: rgba(15,23,42,0.45); border: 1px dashed #475569;
     border-radius: 8px; padding: 30px 16px; text-align: center; color: #cbd5e1;
@@ -319,7 +367,7 @@
     <div class="top-center">
       <div class="xp-bar">
         <div class="xp-fill"></div>
-        <div class="xp-text">BETA v1.0 • OFFLINE MODE</div>
+        <div class="xp-text">BETA v1.0 | OFFLINE</div>
       </div>
     </div>
 
@@ -333,7 +381,7 @@
   <div class="workspace">
     <div class="hero-row">
       <div class="hero-title">CASE OPENER</div>
-      <button class="shop-btn" onclick="openInfoModal('Shop', 'Shop is currently in progress.')">SHOP ►</button>
+      <button class="shop-btn" onclick="openInfoModal('Shop', 'Shop is currently in progress.')">SHOP &gt;</button>
     </div>
 
     <div>
@@ -355,7 +403,7 @@
         <div class="game-card locked"><div class="card-title">Upgrader</div><div class="tag">In Progress</div></div>
         <div class="game-card locked"><div class="card-title">Bomb Defuse</div><div class="tag">In Progress</div></div>
         <div class="game-card locked"><div class="card-title">Double</div><div class="tag">In Progress</div></div>
-        <div class="game-card playable" onclick="openCrash()"><div class="card-title">CRASH</div><div class="tag">PLAY NOW ►</div></div>
+        <div class="game-card playable" onclick="openCrash()"><div class="card-title">CRASH</div><div class="tag">PLAY NOW &gt;</div></div>
         <div class="view-all-card">VIEW ALL<br><span style="font-size:9px;color:#94a3b8;">In Progress</span></div>
       </div>
     </div>
@@ -364,21 +412,21 @@
   <!-- Bottom Bar -->
   <div class="bottombar">
     <div class="nav-group">
-      <button class="nav-btn" onclick="openInfoModal('Statistics', 'Statistics are currently in progress.')"><span>📊</span>Statistics</button>
-      <button class="nav-btn" onclick="openInfoModal('Challenges', 'Challenges are currently in progress.')"><span>🎯</span>Challenges</button>
+      <button class="nav-btn" onclick="openInfoModal('Statistics', 'Statistics are currently in progress.')"><span>STATS</span>Statistics</button>
+      <button class="nav-btn" onclick="openInfoModal('Challenges', 'Challenges are currently in progress.')"><span>TASKS</span>Challenges</button>
       <button class="nav-btn eq-btn" onclick="openEQ()">EQ</button>
-      <button class="nav-btn" onclick="openInfoModal('Leaderboards', 'Leaderboards are currently in progress.')"><span>🏆</span>Leaderboards</button>
-      <button class="nav-btn" onclick="openInfoModal('Options', 'Options are currently in progress.')"><span>⚙️</span>Options</button>
-      <button class="nav-btn" id="admin-tool-btn" style="display:none; color:#f5b942;" onclick="openAdminTool()"><span>🛡️</span>Latest Logins</button>
+      <button class="nav-btn" onclick="openInfoModal('Leaderboards', 'Leaderboards are currently in progress.')"><span>RANKS</span>Leaderboards</button>
+      <button class="nav-btn" onclick="openInfoModal('Options', 'Options are currently in progress.')"><span>SETUP</span>Options</button>
+      <button class="nav-btn" id="admin-tool-btn" style="display:none; color:#f5b942;" onclick="openAdminTool()"><span>ADMIN</span>Latest Logins</button>
     </div>
-    <button class="chat-launch-btn" onclick="openSocial()">💬 Chat & Friends</button>
+    <button class="chat-launch-btn" onclick="openSocial()">Chat &amp; Friends</button>
   </div>
 </div>
 
 <!-- PROFILE MODAL -->
 <div class="modal-backdrop" id="profile-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('profile-modal')">×</button>
+    <button class="modal-close" onclick="closeModal('profile-modal')">x</button>
     <div id="profile-view-mode">
       <div class="profile-grid">
         <div style="display:flex; flex-direction:column; align-items:center;">
@@ -393,7 +441,7 @@
           <div class="bio-box" id="prof-bio"></div>
           <div class="stat-row"><span>USER ID</span><span id="prof-id"></span></div>
           <div class="stat-row"><span>COINS</span><span id="prof-coins" style="color:#fde047;"></span></div>
-          <div class="stat-row"><span>EQ VALUE</span><span>0.00€ (No skins yet)</span></div>
+          <div class="stat-row"><span>EQ VALUE</span><span>0.00 EUR (No skins yet)</span></div>
           <button class="btn btn-green" style="margin-top:10px; width:100%;" onclick="toggleEditProfile(true)">Edit Profile</button>
         </div>
       </div>
@@ -431,23 +479,20 @@
 <!-- SOCIAL DRAWER -->
 <div class="modal-backdrop" id="social-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('social-modal')">×</button>
+    <button class="modal-close" onclick="closeModal('social-modal')">x</button>
     <div class="social-tabs">
       <div class="social-tab active" id="tab-chat" onclick="switchSocialTab('chat')">Chat</div>
       <div class="social-tab" id="tab-friends" onclick="switchSocialTab('friends')">Friends</div>
       <div class="social-tab" id="tab-trades" onclick="switchSocialTab('trades')">Trades</div>
     </div>
-    <div id="social-content" class="placeholder-box">
-      <h3>Public Chat — In Progress</h3>
-      <p style="font-size:12px; margin-top:6px;">Real-time chat requires Firebase connection and is currently offline.</p>
-    </div>
+    <div id="social-content"></div>
   </div>
 </div>
 
 <!-- CRASH MINIGAME -->
 <div class="modal-backdrop" id="crash-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('crash-modal')">×</button>
+    <button class="modal-close" onclick="closeModal('crash-modal')">x</button>
     <h3 style="margin-bottom:10px;">CRASH</h3>
     <div class="crash-screen">
       <div class="crash-mult" id="crash-mult">1.00x</div>
@@ -464,9 +509,9 @@
 <!-- ADMIN TOOL MODAL -->
 <div class="modal-backdrop" id="admin-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('admin-modal')">×</button>
+    <button class="modal-close" onclick="closeModal('admin-modal')">x</button>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-right:24px;">
-      <h3>Latest Logins & Members (Admin)</h3>
+      <h3>Latest Logins &amp; Members (Admin)</h3>
       <button class="btn btn-primary" style="padding:5px 10px; font-size:11px;" onclick="renderAdminList()">Refresh</button>
     </div>
     <div class="member-list" id="admin-member-list"></div>
@@ -476,29 +521,35 @@
 <!-- EQ & INFO MODAL -->
 <div class="modal-backdrop" id="info-modal">
   <div class="modal" style="width:420px; text-align:center;">
-    <button class="modal-close" onclick="closeModal('info-modal')">×</button>
+    <button class="modal-close" onclick="closeModal('info-modal')">x</button>
     <h3 id="info-title" style="margin-bottom:8px;">Info</h3>
     <p id="info-body" style="font-size:13px; color:#cbd5e1;"></p>
   </div>
 </div>
 
 <script>
-// Einmaliger Reset - nach erfolgreichem Test wieder entfernen!
-if (!localStorage.getItem('reset_v2')) {
-  localStorage.clear();
-  sessionStorage.clear();
-  localStorage.setItem('reset_v2', 'done');
-}
-
 const STORAGE_USERS = 'simbeta_users_v2';
 const STORAGE_SESSION = 'simbeta_session_v2';
 
-const AVATAR_OPTIONS = ['LETTER', '👑', '🔥', '💀', '🎯', '🐺'];
+const AVATAR_OPTIONS = ['LETTER', 'ADM', 'PRO', 'VIP', 'ACE', 'TOP'];
 const FRAME_OPTIONS = [
   { id: 'frame-none', label: 'None', color: '#475569' },
   { id: 'frame-gold', label: 'Gold', color: '#f5b942' },
   { id: 'frame-neon', label: 'Neon', color: '#e879f9' },
   { id: 'frame-cyan', label: 'Cyan', color: '#38bdf8' }
+];
+
+const FALLBACK_GLOBE_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+  '<circle cx="60" cy="60" r="56" fill="#1d8fe1"/>' +
+  '<path fill="#5bb33a" d="M58 14c-8 4-12 10-8 17 4 6 14 4 16 11 2 7-10 10-16 16-7 7-4 19 6 24 8 4 14 14 10 23 14-4 26-14 33-28 4-14-1-34-13-46-8-8-18-13-28-11z"/>' +
+  '<path fill="#7ec850" d="M26 32c-5 9-6 21-2 32 5 1 11-4 12-12 1-8-4-15-10-20z"/>' +
+  '<circle cx="60" cy="60" r="56" fill="none" stroke="#93c5fd" stroke-width="3"/>' +
+  '</svg>'
+);
+
+let chatMessages = [
+  { author: 'Admin1', badge: 'ADMIN', text: 'Welcome to Simulator Beta global chat!', time: '12:00' }
 ];
 
 let crashTimer = null;
@@ -528,7 +579,6 @@ function updateUser(updated) {
   }
 }
 
-/* Safe Rich Text Parser (XSS-safe: uses DOM nodes, no raw innerHTML) */
 function renderRichText(container, text) {
   container.innerHTML = '';
   const regex = /(<color=([a-zA-Z0-9#]+)>|<\/color>|<size=(\d+)>|<\/size>|<b>|<\/b>|<i>|<\/i>)/gi;
@@ -690,7 +740,7 @@ function toggleEditProfile(editing) {
     document.getElementById('user-cosmetics-locked').style.display = 'block';
     if (user.usernameLocked) {
       nameInput.disabled = true;
-      note.textContent = '(Locked — already changed once)';
+      note.textContent = '(Locked - already changed once)';
     } else {
       nameInput.disabled = false;
       note.textContent = '(Can only be changed ONCE)';
@@ -754,17 +804,96 @@ function openSocial() {
   switchSocialTab('chat');
   document.getElementById('social-modal').classList.add('open');
 }
+
+function renderChatMessages() {
+  const container = document.getElementById('chat-messages');
+  if (!container) return;
+  container.innerHTML = '';
+  chatMessages.forEach(m => {
+    const row = document.createElement('div');
+    row.className = 'msg-row';
+
+    const av = document.createElement('div');
+    av.className = 'msg-avatar';
+    av.textContent = (m.author || 'U').charAt(0).toUpperCase();
+
+    const bubble = document.createElement('div');
+    bubble.className = 'msg-bubble';
+
+    const left = document.createElement('div');
+    const author = document.createElement('div');
+    author.className = 'msg-author';
+    author.textContent = m.author;
+    const text = document.createElement('div');
+    text.className = 'msg-text';
+    text.textContent = m.text;
+    left.appendChild(author);
+    left.appendChild(text);
+
+    const time = document.createElement('div');
+    time.className = 'msg-time';
+    time.textContent = m.time;
+
+    bubble.appendChild(left);
+    bubble.appendChild(time);
+    row.appendChild(av);
+    row.appendChild(bubble);
+    container.appendChild(row);
+  });
+}
+
+function sendLocalChat() {
+  const input = document.getElementById('chat-input');
+  if (!input) return;
+  const val = input.value.trim();
+  if (!val) return;
+  const user = getCurrentUser();
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  chatMessages.push({
+    author: user ? user.username : 'Player',
+    text: val,
+    time: hh + ':' + mm
+  });
+  input.value = '';
+  renderChatMessages();
+}
+
 function switchSocialTab(tab) {
   ['chat', 'friends', 'trades'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('active', t === tab);
   });
   const box = document.getElementById('social-content');
   if (tab === 'chat') {
-    box.innerHTML = '<h3>Public Chat — In Progress</h3><p style="font-size:12px;margin-top:6px;">Real-time chat requires Firebase connection and is currently offline.</p>';
+    box.innerHTML = `
+      <div class="chat-banner">Real-time Chat - In Work (Offline Mode / Firebase required). Local preview messages below.</div>
+      <div class="chat-layout">
+        <div class="channel-rail">
+          <div class="channel-label">Channel:</div>
+          <button class="globe-btn" title="Global Chat" onclick="renderChatMessages()">
+            <img class="globe-img" src="./globe.png" alt="Global" onerror="this.onerror=null;this.src=FALLBACK_GLOBE_SVG;" />
+          </button>
+        </div>
+        <div class="chat-main">
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-bar">
+            <input type="text" id="chat-input" placeholder="Type message... (local preview)" onkeydown="if(event.key==='Enter')sendLocalChat()" />
+            <button class="chat-send-btn" onclick="sendLocalChat()">&gt;</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.querySelector('.globe-img').src = './globe.png';
+    document.querySelector('.globe-img').onerror = function() {
+      this.onerror = null;
+      this.src = FALLBACK_GLOBE_SVG;
+    };
+    renderChatMessages();
   } else if (tab === 'friends') {
-    box.innerHTML = '<h3>Friends List — In Progress</h3><p style="font-size:12px;margin-top:6px;">Online friends sync is coming in a future update.</p>';
+    box.innerHTML = '<div class="placeholder-box"><h3>Friends List - In Progress</h3><p style="font-size:12px;margin-top:6px;">Online friends sync is coming in a future update.</p></div>';
   } else {
-    box.innerHTML = '<h3>Trades — In Progress</h3><p style="font-size:12px;margin-top:6px;">Trading will be enabled once skins and multiplayer are added.</p>';
+    box.innerHTML = '<div class="placeholder-box"><h3>Trades - In Progress</h3><p style="font-size:12px;margin-top:6px;">Trading will be enabled once skins and multiplayer are added.</p></div>';
   }
 }
 
@@ -792,7 +921,7 @@ function renderAdminList() {
     const row = document.createElement('div');
     row.className = 'member-item';
     const dt = new Date(u.lastLogin || u.createdAt).toLocaleString();
-    row.innerHTML = `<span><strong>${u.id}</strong> — ${u.username.replace(/</g,'&lt;')}</span><span style="color:#94a3b8;">${dt}</span>`;
+    row.innerHTML = `<span><strong>${u.id}</strong> - ${u.username.replace(/</g,'&lt;')}</span><span style="color:#94a3b8;">${dt}</span>`;
     list.appendChild(row);
   });
 }
