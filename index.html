@@ -217,6 +217,9 @@
     background: rgba(8, 13, 22, 0.8); align-items: center; justify-content: center;
   }
   .modal-backdrop.open { display: flex; }
+  #inspect-modal { z-index: 600; }
+  #inventory-trade-modal { z-index: 700; }
+
   .modal {
     width: 720px; max-width: 95vw; max-height: 92vh; overflow-y: auto;
     background: #1f334d; border: 2px solid #416085; border-radius: 8px;
@@ -253,7 +256,7 @@
   }
   .upload-status { font-size: 11px; color: #93c5fd; margin-bottom: 10px; min-height: 16px; }
 
-  /* Inspected User Profile Modal (Image 1 style, without Block/Report) */
+  /* Inspected User Profile Modal (Image 1 Layout, No Block/Report) */
   .inspect-modal {
     width: 680px; max-width: 95vw;
     background: linear-gradient(180deg, #274366, #1b314d);
@@ -261,14 +264,14 @@
     padding: 20px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
   }
   .inspect-top {
-    display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start;
+    display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: start;
   }
   .inspect-ring {
-    width: 132px; height: 132px; border-radius: 50%; margin: 0 auto;
+    width: 116px; height: 116px; border-radius: 50%; margin: 0 auto;
     display: flex; align-items: center; justify-content: center;
     background: #14243a; border: 4px solid #38bdf8; overflow: hidden;
     box-shadow: 0 0 18px rgba(56,189,248,0.35);
-    font-size: 46px; font-weight: 900; color: #fff;
+    font-size: 42px; font-weight: 900; color: #fff;
   }
   .inspect-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .inspect-bio {
@@ -292,6 +295,48 @@
   .inspect-btn-trade {
     background: #5ca941; border: 1px solid #86efac; color: #fff;
     padding: 12px; border-radius: 6px; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+
+  /* Case-Opener Inventory Trade Overlay */
+  .inv-modal {
+    width: 960px; max-width: 96vw; height: 86vh;
+    background: #17263a; border: 2px solid #5278a6; border-radius: 8px;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.85);
+  }
+  .inv-header {
+    height: 56px; background: linear-gradient(90deg, #1b314d, #2b476b);
+    border-bottom: 2px solid #e5a93c;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+  }
+  .inv-header-left { display: flex; align-items: center; gap: 12px; }
+  .inv-back-btn {
+    background: transparent; border: none; color: #fff; font-size: 24px; font-weight: 900; cursor: pointer;
+  }
+  .inv-avatar {
+    width: 38px; height: 38px; border-radius: 50%; border: 2px solid #e5a93c;
+    overflow: hidden; background: #1d4ed8; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; color: #fff;
+  }
+  .inv-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .inv-body { flex: 1; display: grid; grid-template-columns: 1fr 270px; overflow: hidden; }
+  .inv-grid-wrap {
+    padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-right: 1px solid rgba(148,163,184,0.2);
+  }
+  .inv-empty-box {
+    border: 2px dashed rgba(148,163,184,0.35); border-radius: 8px;
+    padding: 44px 28px; text-align: center; color: #cbd5e1; width: 100%; max-width: 480px;
+  }
+  .inv-sidebar {
+    background: #1c2f47; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .inv-slots {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
+  }
+  .inv-slot {
+    height: 76px; background: #7c5a18; border: 1px solid #d4a038; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.45); font-size: 11px;
   }
 
   /* Social Drawer */
@@ -358,33 +403,32 @@
     border-radius: 8px; padding: 30px 16px; text-align: center; color: #cbd5e1;
   }
 
-  /* Friends Grid (Image 3 style) */
+  /* Compact Friends Grid (Case-Opener small avatar + name below) */
   .friends-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-    gap: 16px; padding: 10px 4px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 10px; padding: 6px 2px;
   }
   .friend-card {
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
     background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(148,163,184,0.2);
-    border-radius: 8px; padding: 12px 8px; cursor: pointer; position: relative;
+    border-radius: 6px; padding: 8px 4px; cursor: pointer; position: relative;
   }
   .friend-card:hover { background: rgba(46, 109, 164, 0.25); }
   .friend-ring {
-    width: 92px; height: 92px; border-radius: 50%;
-    border: 3px solid #f5b942; background: #1d4ed8;
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 2px solid #f5b942; background: #1d4ed8;
     display: flex; align-items: center; justify-content: center;
-    overflow: hidden; font-size: 32px; font-weight: 900; color: #fff;
-    box-shadow: 0 0 12px rgba(245,185,66,0.35);
+    overflow: hidden; font-size: 18px; font-weight: 900; color: #fff;
   }
   .friend-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .friend-name {
-    font-size: 15px; font-weight: 800; color: #e2e8f0; text-align: center;
-    word-break: break-word;
+    font-size: 11px; font-weight: 700; color: #e2e8f0; text-align: center;
+    max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .friend-remove {
-    position: absolute; top: 6px; right: 6px; background: rgba(15,23,42,0.75);
-    border: none; color: #fca5a5; font-size: 11px; font-weight: 800;
-    border-radius: 4px; padding: 2px 5px; cursor: pointer;
+    position: absolute; top: 3px; right: 3px; background: rgba(15,23,42,0.75);
+    border: none; color: #fca5a5; font-size: 9px; font-weight: 800;
+    border-radius: 3px; padding: 1px 4px; cursor: pointer;
   }
 
   /* Trade Cards - Case Opener flat table style */
@@ -630,7 +674,7 @@
         <textarea id="edit-bio" rows="2" placeholder="Write your bio..."></textarea>
       </div>
 
-      <div class="section-label">Gallery Avatar (JPG, PNG, WebP, GIF)</div>
+      <div class="section-label">Gallery Avatar (JPG, PNG, WebP, GIF - auto-optimized)</div>
       <div class="gallery-row">
         <input type="file" id="avatar-file-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)" />
         <img id="gallery-preview" class="gallery-preview" alt="Preview" />
@@ -680,25 +724,62 @@
     </div>
     <div class="inspect-actions">
       <button class="inspect-btn-add" id="inspect-add-btn" onclick="addInspectedFriend()">+ Add</button>
-      <button class="inspect-btn-trade" onclick="openDirectTradeModal()">Trade</button>
+      <button class="inspect-btn-trade" onclick="openInventoryTradeModal()">Trade</button>
     </div>
   </div>
 </div>
 
-<!-- DIRECT TRADE MODAL -->
-<div class="modal-backdrop" id="direct-trade-modal">
-  <div class="modal" style="width:420px;">
-    <button class="modal-close" onclick="closeModal('direct-trade-modal')">x</button>
-    <h3 style="margin-bottom:10px;">Send Coin Trade to <span id="direct-trade-target">Player</span></h3>
-    <div class="input-group">
-      <label>Your Coins to Offer</label>
-      <input type="number" id="direct-trade-coins" value="500" min="0" />
+<!-- CASE-OPENER INVENTORY TRADE MODAL -->
+<div class="modal-backdrop" id="inventory-trade-modal">
+  <div class="inv-modal">
+    <div class="inv-header">
+      <div class="inv-header-left">
+        <button class="inv-back-btn" onclick="closeModal('inventory-trade-modal')">←</button>
+        <div class="inv-avatar" id="inv-avatar">U</div>
+        <div id="inv-title" style="font-size:18px; font-weight:900; color:#fff;">Player's inventory</div>
+      </div>
+      <div style="display:flex; gap:8px; font-size:12px; color:#e2e8f0;">
+        <span style="background:rgba(15,23,42,0.45); padding:5px 10px; border-radius:4px;">Filters</span>
+        <span style="background:rgba(15,23,42,0.45); padding:5px 10px; border-radius:4px;">Sort</span>
+      </div>
     </div>
-    <div class="input-group">
-      <label>Message (optional)</label>
-      <input type="text" id="direct-trade-note" placeholder="No message attached" />
+    <div class="inv-body">
+      <div class="inv-grid-wrap">
+        <div class="inv-empty-box">
+          <div style="font-size:18px; font-weight:800; margin-bottom:6px;">Inventory is empty</div>
+          <div style="font-size:12px; color:#94a3b8;">0 skins available right now.</div>
+        </div>
+      </div>
+      <div class="inv-sidebar">
+        <div>
+          <div style="text-align:center; font-weight:900; color:#fde047; font-size:15px;">New trade offer</div>
+          <div style="text-align:center; font-size:11px; color:#cbd5e1; margin-top:2px;">I want to receive</div>
+          <div class="inv-slots">
+            <div class="inv-slot">Empty</div>
+            <div class="inv-slot">Empty</div>
+            <div class="inv-slot">Empty</div>
+            <div class="inv-slot">Empty</div>
+            <div class="inv-slot">Empty</div>
+            <div class="inv-slot">Empty</div>
+          </div>
+          <div class="input-group" style="margin-top:12px;">
+            <label>Coins Offer</label>
+            <input type="number" id="inv-trade-coins" value="500" min="0" />
+          </div>
+          <div class="input-group">
+            <label>Message</label>
+            <input type="text" id="inv-trade-note" placeholder="No message attached" />
+          </div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:8px; color:#fde047;">
+            <span>~0€</span>
+            <span>0/6</span>
+          </div>
+          <button class="btn btn-green" style="width:100%;" onclick="submitInventoryTrade()">Add to trade</button>
+        </div>
+      </div>
     </div>
-    <button class="btn btn-green" style="width:100%;" onclick="submitDirectTrade()">Send Trade</button>
   </div>
 </div>
 
@@ -836,7 +917,7 @@ const STORAGE_BANS = 'simbeta_bans_v1';
 const STORAGE_TRADES = 'simbeta_trades_v1';
 const STORAGE_FRIENDS = 'simbeta_friends_v1';
 
-const MAX_GIF_BYTES = 700 * 1024; // ~700KB safe limit for Firebase RTDB & LocalStorage
+const MAX_GIF_BYTES = 520 * 1024;
 
 const AVATAR_OPTIONS = ['LETTER', 'ADM', 'PRO', 'VIP', 'ACE', 'TOP'];
 const FRAME_OPTIONS = [
@@ -1172,7 +1253,7 @@ async function bootApp() {
   document.getElementById('admin-power-btn').style.display = isAdmin ? 'flex' : 'none';
 }
 
-/* ---------- Profile & Gallery Avatar (including GIFs) ---------- */
+/* ---------- Profile & Auto-Optimized Gallery Avatar (including GIFs) ---------- */
 let tempAvatar = 'LETTER';
 let tempFrame = 'frame-none';
 let tempCustomAvatar = '';
@@ -1242,38 +1323,10 @@ function updateGalleryPreview() {
   }
 }
 
-function handleAvatarFileChange(event) {
-  const file = event.target.files && event.target.files[0];
-  const statusEl = document.getElementById('avatar-upload-status');
-  if (!file) return;
-
-  const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
-  if (isGif && file.size > MAX_GIF_BYTES) {
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'GIF is too large (max ~700 KB for sync). Choose a smaller GIF.';
-    return;
-  }
-
-  statusEl.style.color = '#93c5fd';
-  statusEl.textContent = 'Loading image...';
-
-  const reader = new FileReader();
-  reader.onerror = () => {
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'Failed to read file.';
-  };
-  reader.onload = function(e) {
-    const dataUrl = String(e.target.result || '');
-    if (isGif || dataUrl.startsWith('data:image/gif')) {
-      tempCustomAvatar = dataUrl;
-      updateGalleryPreview();
-      statusEl.style.color = '#4ade80';
-      statusEl.textContent = 'GIF ready. Click Save.';
-      return;
-    }
+function optimizeStillImageDataUrl(dataUrl, size = 128, quality = 0.72) {
+  return new Promise((resolve) => {
     const img = new Image();
-    img.onload = function() {
-      const size = 160;
+    img.onload = () => {
       const canvas = document.createElement('canvas');
       canvas.width = size;
       canvas.height = size;
@@ -1282,12 +1335,50 @@ function handleAvatarFileChange(event) {
       const sx = (img.width - minSide) / 2;
       const sy = (img.height - minSide) / 2;
       ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-      tempCustomAvatar = canvas.toDataURL('image/jpeg', 0.78);
-      updateGalleryPreview();
-      statusEl.style.color = '#4ade80';
-      statusEl.textContent = 'Image ready. Click Save.';
+      resolve(canvas.toDataURL('image/jpeg', quality));
     };
+    img.onerror = () => resolve(dataUrl);
     img.src = dataUrl;
+  });
+}
+
+async function handleAvatarFileChange(event) {
+  const file = event.target.files && event.target.files[0];
+  const statusEl = document.getElementById('avatar-upload-status');
+  if (!file) return;
+
+  const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
+  statusEl.style.color = '#93c5fd';
+  statusEl.textContent = 'Processing image...';
+
+  const reader = new FileReader();
+  reader.onerror = () => {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'Failed to read file.';
+  };
+  reader.onload = async function(e) {
+    const dataUrl = String(e.target.result || '');
+    if (isGif || dataUrl.startsWith('data:image/gif')) {
+      if (file.size <= MAX_GIF_BYTES) {
+        tempCustomAvatar = dataUrl;
+        updateGalleryPreview();
+        statusEl.style.color = '#4ade80';
+        statusEl.textContent = 'GIF ready. Click Save.';
+        return;
+      }
+      // Auto-optimize oversized GIF into compact avatar
+      statusEl.textContent = 'Large GIF detected — auto-optimizing...';
+      const optimized = await optimizeStillImageDataUrl(dataUrl, 128, 0.65);
+      tempCustomAvatar = optimized;
+      updateGalleryPreview();
+      statusEl.style.color = '#fde047';
+      statusEl.textContent = 'GIF auto-optimized to fit sync limit. Click Save.';
+      return;
+    }
+    tempCustomAvatar = await optimizeStillImageDataUrl(dataUrl, 160, 0.78);
+    updateGalleryPreview();
+    statusEl.style.color = '#4ade80';
+    statusEl.textContent = 'Image ready. Click Save.';
   };
   reader.readAsDataURL(file);
 }
@@ -1353,13 +1444,16 @@ async function saveProfile() {
       user.frame = tempFrame;
     }
     upsertLocalUser(user);
-    const synced = await syncUserToFirebase(user);
+    let synced = await syncUserToFirebase(user);
+    if (!synced && user.customAvatar) {
+      user.customAvatar = await optimizeStillImageDataUrl(user.customAvatar, 96, 0.55);
+      upsertLocalUser(user);
+      synced = await syncUserToFirebase(user);
+    }
     remoteUsersCache[safeKey(user.email)] = { ...user };
     bootApp();
     openProfile();
-    if (!synced) {
-      showRefundToast('Saved locally (GIF too large for cloud sync)');
-    }
+    if (!synced) showRefundToast('Saved locally');
   } catch (e) {
     console.warn('Save profile error:', e);
     statusEl.style.color = '#f87171';
@@ -1562,18 +1656,28 @@ function addInspectedFriend() {
   }
 }
 
-function openDirectTradeModal() {
+function openInventoryTradeModal() {
   if (!inspectedUserData) return;
-  document.getElementById('direct-trade-target').textContent = inspectedUserData.username || 'Player';
-  document.getElementById('direct-trade-note').value = '';
-  document.getElementById('direct-trade-modal').classList.add('open');
+  const av = document.getElementById('inv-avatar');
+  if (inspectedUserData.customAvatar) {
+    av.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = inspectedUserData.customAvatar;
+    img.alt = inspectedUserData.username || 'Avatar';
+    av.appendChild(img);
+  } else {
+    av.textContent = (inspectedUserData.username || 'P').charAt(0).toUpperCase();
+  }
+  document.getElementById('inv-title').textContent = `${inspectedUserData.username || 'Player'}'s inventory`;
+  document.getElementById('inv-trade-note').value = '';
+  document.getElementById('inventory-trade-modal').classList.add('open');
 }
 
-async function submitDirectTrade() {
+async function submitInventoryTrade() {
   const me = getCurrentUser();
   if (!me || !inspectedUserData) return;
-  const coins = Math.max(0, Math.floor(Number(document.getElementById('direct-trade-coins').value) || 0));
-  const note = document.getElementById('direct-trade-note').value.trim() || 'No message attached';
+  const coins = Math.max(0, Math.floor(Number(document.getElementById('inv-trade-coins').value) || 0));
+  const note = document.getElementById('inv-trade-note').value.trim() || 'No message attached';
   const id = 'tr_' + Date.now();
   const trade = {
     id,
@@ -1589,12 +1693,12 @@ async function submitDirectTrade() {
   trades.unshift(trade);
   saveLocalTrades(trades);
   try { await dbPut(`trades/${id}`, trade); } catch {}
-  closeModal('direct-trade-modal');
+  closeModal('inventory-trade-modal');
   closeModal('inspect-modal');
   showRefundToast(`Trade sent to ${inspectedUserData.username}`);
 }
 
-/* ---------- Friends Tab (Image 3 Layout) ---------- */
+/* ---------- Friends Tab (Compact Case-Opener Grid) ---------- */
 function renderFriendsTab(box) {
   const friends = getLocalFriends();
   if (!friends.length) {
