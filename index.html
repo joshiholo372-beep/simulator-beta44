@@ -18,12 +18,14 @@
     --text-main: #f1f5f9;
     --text-muted: #94a3b8;
     --border-col: rgba(148, 163, 184, 0.2);
+    --ui-scale: clamp(0.86, calc(0.74 + 0.014vw), 1.04);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
   html, body {
     width: 100vw; height: 100vh; overflow: hidden;
     background: var(--bg-dark); color: var(--text-main);
+    font-size: calc(14px * var(--ui-scale));
   }
 
   /* Landscape Hint for Portrait Phones */
@@ -58,22 +60,22 @@
     background: rgba(9, 14, 22, 0.92); backdrop-filter: blur(6px);
   }
   .auth-card {
-    width: 380px; max-width: 92vw; background: var(--bg-panel);
+    width: clamp(320px, 42vw, 390px); max-width: 92vw; background: var(--bg-panel);
     border: 1px solid var(--border-col); border-radius: 10px;
-    padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
   }
-  .auth-card h1 { font-size: 22px; letter-spacing: 1px; margin-bottom: 4px; color: #fff; }
+  .auth-card h1 { font-size: clamp(19px, 2vw, 22px); letter-spacing: 1px; margin-bottom: 4px; color: #fff; }
   .auth-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
   .input-group { margin-bottom: 12px; }
   .input-group label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
   .input-group input, .input-group textarea, .input-group select {
-    width: 100%; padding: 9px 11px; border-radius: 6px;
+    width: 100%; padding: 8px 10px; border-radius: 6px;
     border: 1px solid rgba(255,255,255,0.15); background: #0f1724;
-    color: #fff; font-size: 13px; outline: none;
+    color: #fff; font-size: clamp(12px, 1vw, 13px); outline: none;
   }
   .btn {
-    padding: 9px 14px; border: none; border-radius: 6px; font-weight: 700;
-    font-size: 13px; cursor: pointer; transition: 0.15s; color: #fff;
+    padding: 8px 13px; border: none; border-radius: 6px; font-weight: 700;
+    font-size: clamp(11px, 0.95vw, 13px); cursor: pointer; transition: 0.15s; color: #fff;
   }
   .btn:hover { filter: brightness(1.1); }
   .btn-primary { background: var(--accent-blue); }
@@ -88,20 +90,20 @@
 
   /* Top Bar */
   .topbar {
-    height: 54px; background: var(--bg-header);
+    height: clamp(48px, 6.5vh, 56px); background: var(--bg-header);
     border-bottom: 2px solid #2b425f;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 14px; flex-shrink: 0;
+    padding: 0 clamp(10px, 1.4vw, 18px); flex-shrink: 0; gap: 8px;
   }
   .profile-trigger {
-    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    display: flex; align-items: center; gap: 9px; cursor: pointer;
     padding: 4px 10px 4px 4px; border-radius: 30px; transition: 0.15s;
   }
   .profile-trigger:hover { background: rgba(255,255,255,0.06); }
   .avatar-wrap {
-    width: 42px; height: 42px; border-radius: 50%;
+    width: clamp(34px, 3.8vw, 42px); height: clamp(34px, 3.8vw, 42px); border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: #1d4ed8; font-weight: 800; font-size: 16px; color: #fff;
+    background: #1d4ed8; font-weight: 800; font-size: clamp(13px, 1.3vw, 16px); color: #fff;
     border: 3px solid #475569; overflow: hidden; flex-shrink: 0;
   }
   .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -119,7 +121,7 @@
     display: flex; align-items: center; gap: 10px; font-size: 12px; color: #cbd5e1;
   }
   .xp-bar {
-    width: 170px; height: 16px; background: #0e1622;
+    width: clamp(120px, 16vw, 180px); height: 16px; background: #0e1622;
     border: 1px solid #355070; border-radius: 4px; position: relative; overflow: hidden;
   }
   .xp-fill { width: 65%; height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); }
@@ -127,37 +129,39 @@
   .coins-box {
     display: flex; align-items: center; gap: 6px;
     background: #0f1826; border: 1px solid #334e6f;
-    padding: 5px 12px; border-radius: 6px; font-weight: 800; font-size: 14px; color: #fde047;
+    padding: 5px 11px; border-radius: 6px; font-weight: 800; font-size: clamp(12px, 1.1vw, 14px); color: #fde047;
   }
 
   /* Main Workspace */
   .workspace {
     flex: 1; display: flex; flex-direction: column; justify-content: center;
-    padding: 12px 22px; overflow: hidden; gap: 12px;
+    padding: clamp(10px, 1.6vh, 18px) clamp(14px, 2.4vw, 32px);
+    overflow: hidden; gap: clamp(10px, 1.8vh, 18px);
+    max-width: 1280px; width: 100%; margin: 0 auto;
   }
   .hero-row {
     display: flex; align-items: center; justify-content: space-between;
   }
   .hero-title {
-    font-size: 28px; font-weight: 900; letter-spacing: 2px;
+    font-size: clamp(20px, 2.5vw, 28px); font-weight: 900; letter-spacing: 2px;
     color: #dbeafe; text-shadow: 0 2px 10px rgba(0,0,0,0.6);
   }
   .shop-btn {
     background: linear-gradient(135deg, #3b82f6, #6366f1);
-    padding: 10px 26px; border-radius: 8px; font-weight: 800; font-size: 15px;
+    padding: clamp(7px, 1vh, 10px) clamp(16px, 2.2vw, 26px); border-radius: 8px; font-weight: 800; font-size: clamp(12px, 1.2vw, 15px);
     border: 1px solid rgba(255,255,255,0.25); color: #fff; cursor: pointer;
     box-shadow: 0 4px 15px rgba(59,130,246,0.35);
   }
 
   .section-label {
-    font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    font-size: clamp(10px, 0.95vw, 11.5px); font-weight: 800; letter-spacing: 1px;
     color: #93c5fd; margin-bottom: 6px; text-transform: uppercase;
   }
   .card-row {
-    display: grid; grid-template-columns: repeat(5, 1fr) 120px; gap: 10px;
+    display: grid; grid-template-columns: repeat(5, 1fr) clamp(84px, 9.5vw, 120px); gap: clamp(6px, 0.9vw, 12px);
   }
   .game-card {
-    height: 92px; background: linear-gradient(180deg, #25364d, #192638);
+    height: clamp(76px, 14vh, 102px); background: linear-gradient(180deg, #25364d, #192638);
     border: 1px solid rgba(148,163,184,0.25); border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; padding: 6px; position: relative; overflow: hidden;
@@ -175,7 +179,7 @@
   .game-card.playable:hover { filter: brightness(1.12); transform: translateY(-1px); }
   .game-card.playable .tag { background: #14532d; color: #bbf7d0; }
   .game-card.locked { opacity: 0.65; }
-  .card-title { font-size: 12px; font-weight: 800; color: #fff; }
+  .card-title { font-size: clamp(11px, 1vw, 12.5px); font-weight: 800; color: #fff; }
   .view-all-card {
     background: #2c415c; border: 1px solid #4a688c; border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -184,30 +188,31 @@
 
   /* Bottom Bar - evenly aligned with EQ centered */
   .bottombar {
-    height: 54px; background: var(--bg-header);
+    height: clamp(50px, 7vh, 58px); background: var(--bg-header);
     border-top: 2px solid #2b425f;
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-    padding: 0 12px; gap: 8px; flex-shrink: 0;
+    padding: 0 clamp(8px, 1.2vw, 16px); gap: 8px; flex-shrink: 0;
   }
-  .nav-group { display: flex; align-items: center; gap: 4px; height: 100%; }
+  .nav-group { display: flex; align-items: center; gap: clamp(2px, 0.5vw, 8px); height: 100%; }
   .nav-group.left { justify-content: flex-start; }
   .nav-group.right { justify-content: flex-end; }
   .nav-btn {
     background: transparent; border: none; color: #94a3b8;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 4px 8px; cursor: pointer; font-size: 10px; font-weight: 700; gap: 2px;
-    white-space: nowrap;
+    padding: 4px clamp(6px, 0.8vw, 11px); cursor: pointer; font-size: clamp(10px, 0.9vw, 11px); font-weight: 700; gap: 2px;
+    white-space: nowrap; border-radius: 5px;
   }
-  .nav-btn:hover { color: #fff; }
+  .nav-btn span { font-size: 9px; letter-spacing: 0.4px; }
+  .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
   .nav-btn.eq-btn {
     background: linear-gradient(180deg, #334e6f, #1e324a);
-    border: 1px solid #527399; border-radius: 6px; padding: 8px 28px;
-    color: #fff; font-size: 13px; font-weight: 800;
+    border: 1px solid #527399; border-radius: 6px; padding: 8px clamp(20px, 2.6vw, 32px);
+    color: #fff; font-size: clamp(12px, 1.15vw, 14px); font-weight: 800;
   }
   .chat-launch-btn {
     background: linear-gradient(135deg, #2d8a8a, #1d6464);
     border: 1px solid #5eead4; border-radius: 6px;
-    padding: 8px 16px; color: #fff; font-weight: 800; font-size: 12px;
+    padding: 8px clamp(12px, 1.4vw, 18px); color: #fff; font-weight: 800; font-size: clamp(11px, 1vw, 12.5px);
     cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;
   }
 
@@ -221,7 +226,7 @@
   #inventory-trade-modal { z-index: 700; }
 
   .modal {
-    width: 720px; max-width: 95vw; max-height: 92vh; overflow-y: auto;
+    width: clamp(340px, 72vw, 720px); max-width: 95vw; max-height: 92vh; overflow-y: auto;
     background: #1f334d; border: 2px solid #416085; border-radius: 8px;
     padding: 18px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.7);
   }
@@ -229,7 +234,7 @@
     position: absolute; top: 10px; right: 12px; background: transparent;
     border: none; color: #cbd5e1; font-size: 22px; font-weight: 800; cursor: pointer;
   }
-  .profile-grid { display: grid; grid-template-columns: 180px 1fr; gap: 16px; }
+  .profile-grid { display: grid; grid-template-columns: clamp(130px, 24vw, 180px) 1fr; gap: 16px; }
   .profile-meta-dates {
     margin-top: 6px; font-size: 10px; color: #94a3b8; text-align: center; line-height: 1.45;
   }
@@ -258,20 +263,20 @@
 
   /* Inspected User Profile Modal (Image 1 Layout, No Block/Report) */
   .inspect-modal {
-    width: 680px; max-width: 95vw;
+    width: clamp(340px, 68vw, 680px); max-width: 95vw;
     background: linear-gradient(180deg, #274366, #1b314d);
     border: 2px solid #5278a6; border-radius: 8px;
     padding: 20px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
   }
   .inspect-top {
-    display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: start;
+    display: grid; grid-template-columns: clamp(100px, 18vw, 140px) 1fr; gap: 18px; align-items: start;
   }
   .inspect-ring {
-    width: 116px; height: 116px; border-radius: 50%; margin: 0 auto;
+    width: clamp(88px, 13vw, 116px); height: clamp(88px, 13vw, 116px); border-radius: 50%; margin: 0 auto;
     display: flex; align-items: center; justify-content: center;
     background: #14243a; border: 4px solid #38bdf8; overflow: hidden;
     box-shadow: 0 0 18px rgba(56,189,248,0.35);
-    font-size: 42px; font-weight: 900; color: #fff;
+    font-size: clamp(28px, 4vw, 42px); font-weight: 900; color: #fff;
   }
   .inspect-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .inspect-bio {
@@ -289,17 +294,17 @@
   }
   .inspect-btn-add {
     background: #5ca941; border: 1px solid #86efac; color: #fff;
-    padding: 12px; border-radius: 6px; font-size: 15px; font-weight: 800; cursor: pointer;
+    padding: 11px; border-radius: 6px; font-size: clamp(13px, 1.2vw, 15px); font-weight: 800; cursor: pointer;
   }
   .inspect-btn-add.added { background: #334e6f; border-color: #93c5fd; }
   .inspect-btn-trade {
     background: #5ca941; border: 1px solid #86efac; color: #fff;
-    padding: 12px; border-radius: 6px; font-size: 15px; font-weight: 800; cursor: pointer;
+    padding: 11px; border-radius: 6px; font-size: clamp(13px, 1.2vw, 15px); font-weight: 800; cursor: pointer;
   }
 
   /* Case-Opener Inventory Trade Overlay */
   .inv-modal {
-    width: 960px; max-width: 96vw; height: 86vh;
+    width: clamp(360px, 86vw, 960px); max-width: 96vw; height: 86vh;
     background: #17263a; border: 2px solid #5278a6; border-radius: 8px;
     display: flex; flex-direction: column; overflow: hidden;
     box-shadow: 0 24px 70px rgba(0,0,0,0.85);
@@ -319,7 +324,7 @@
     font-weight: 900; color: #fff;
   }
   .inv-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .inv-body { flex: 1; display: grid; grid-template-columns: 1fr 270px; overflow: hidden; }
+  .inv-body { flex: 1; display: grid; grid-template-columns: 1fr clamp(210px, 28vw, 270px); overflow: hidden; }
   .inv-grid-wrap {
     padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     border-right: 1px solid rgba(148,163,184,0.2);
@@ -916,7 +921,7 @@ const STORAGE_SESSION = 'simbeta_session_v2';
 const STORAGE_BANS = 'simbeta_bans_v1';
 const STORAGE_TRADES = 'simbeta_trades_v1';
 const STORAGE_FRIENDS = 'simbeta_friends_v1';
-const STORAGE_PURGE_FLAG = 'simbeta_purge_non_admin_v1';
+const STORAGE_PURGE_FLAG = 'simbeta_purge_non_admin_v2';
 
 const MAX_GIF_BYTES = 700 * 1024;
 
@@ -998,7 +1003,7 @@ async function syncUserToFirebase(user) {
   }
 }
 
-/* ---------- One-Time Non-Admin Account Purge ---------- */
+/* ---------- Complete Non-Admin & Ban Purge ---------- */
 async function purgeNonAdminAccountsOnce() {
   if (localStorage.getItem(STORAGE_PURGE_FLAG) === 'done') return;
   localStorage.setItem(STORAGE_PURGE_FLAG, 'done');
@@ -1007,6 +1012,8 @@ async function purgeNonAdminAccountsOnce() {
 
   const localUsers = getUsers().filter(isAdminAccount);
   saveUsers(localUsers);
+  localStorage.removeItem(STORAGE_BANS);
+  localStorage.removeItem(STORAGE_FRIENDS);
 
   const sessionEmail = normalizeEmail(localStorage.getItem(STORAGE_SESSION));
   if (sessionEmail && !localUsers.some(u => normalizeEmail(u.email) === sessionEmail)) {
@@ -1015,11 +1022,18 @@ async function purgeNonAdminAccountsOnce() {
 
   try {
     const remoteUsers = (await dbGet('users')) || {};
+    const keptRemote = {};
     for (const [key, u] of Object.entries(remoteUsers)) {
-      if (!isAdminAccount(u)) {
+      if (isAdminAccount(u)) {
+        keptRemote[key] = u;
+      } else {
         await dbDelete(`users/${key}`).catch(() => {});
       }
     }
+    remoteUsersCache = keptRemote;
+    await dbDelete('bans').catch(() => {});
+    await dbDelete('trades').catch(() => {});
+    await dbDelete('chat').catch(() => {});
   } catch (e) {
     console.warn('Remote purge skipped:', e);
   }
