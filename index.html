@@ -104,6 +104,7 @@
     background: #1d4ed8; font-weight: 800; font-size: 16px; color: #fff;
     border: 3px solid #475569; overflow: hidden; flex-shrink: 0;
   }
+  .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .frame-none { border-color: #475569; }
   .frame-gold { border-color: #f5b942; box-shadow: 0 0 8px rgba(245,185,66,0.7); }
   .frame-neon { border-color: #e879f9; box-shadow: 0 0 10px rgba(232,121,249,0.8); }
@@ -245,6 +246,11 @@
     background: #0f172a; font-size: 12px; font-weight: 800;
   }
   .pick-item.selected { border-color: #fde047; }
+  .gallery-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
+  .gallery-preview {
+    width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+    border: 2px solid #38bdf8; background: #0f1724; display: none;
+  }
 
   /* Social Drawer */
   .social-tabs { display: flex; border-bottom: 2px solid #355070; margin-bottom: 10px; }
@@ -418,11 +424,11 @@
     <p>Enter your email</p>
     <div class="input-group">
       <label>Email</label>
-      <input type="email" id="auth-email" placeholder="email" />
+      <input type="email" id="auth-email" placeholder="email" autocomplete="email" />
     </div>
     <div class="input-group">
       <label>Game Password</label>
-      <input type="password" id="auth-pass" placeholder="Create password" />
+      <input type="password" id="auth-pass" placeholder="Create password" autocomplete="current-password" />
     </div>
     <div class="auth-error" id="auth-error"></div>
     <div style="display:flex; gap:8px;">
@@ -550,6 +556,14 @@
         <textarea id="edit-bio" rows="2" placeholder="Write your bio..."></textarea>
       </div>
 
+      <div class="section-label">Gallery Avatar</div>
+      <div class="gallery-row">
+        <input type="file" id="avatar-file-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)" />
+        <img id="gallery-preview" class="gallery-preview" alt="Preview" />
+        <button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="document.getElementById('avatar-file-input').click()">Choose from Gallery</button>
+        <button type="button" class="btn btn-dark" style="padding:6px 12px; font-size:12px;" onclick="clearCustomAvatar()">Use Letter Avatar</button>
+      </div>
+
       <div id="admin-cosmetics" style="display:none;">
         <div class="section-label">Edit Avatar (Admin Only)</div>
         <div class="avatar-picker" id="avatar-picker"></div>
@@ -557,7 +571,7 @@
         <div class="frame-picker" id="frame-picker"></div>
       </div>
       <div id="user-cosmetics-locked" style="font-size:11px; color:#94a3b8; margin-bottom:12px;">
-        Avatars and frames are locked for normal users (Admin only).
+        Frames are locked for normal users (Admin only).
       </div>
 
       <div style="display:flex; gap:8px;">
@@ -690,7 +704,7 @@
 </div>
 
 <!-- REFUND TOAST -->
-<div id="refund-toast" id="refund-toast"></div>
+<div id="refund-toast"></div>
 
 <script>
 // Firebase Realtime Database (Spark Plan - free REST API)
@@ -758,12 +772,16 @@ async function dbDelete(path) {
   if (!res.ok) throw new Error(`Firebase DELETE ${path}: ${res.status}`);
   return res.json();
 }
+function normalizeEmail(email) {
+  return String(email || '').trim().toLowerCase();
+}
 function safeKey(str) {
-  return encodeURIComponent(String(str || 'user').replace(/[.#$[\]/]/g, '_'));
+  return encodeURIComponent(normalizeEmail(str).replace(/[.#$[\]/]/g, '_'));
 }
 async function syncUserToFirebase(user) {
   try {
-    await dbPut(`users/${safeKey(user.email)}`, user);
+    const clean = { ...user, email: normalizeEmail(user.email) };
+    await dbPut(`users/${safeKey(clean.email)}`, clean);
     document.getElementById('status-bar-text').textContent = 'BETA v1.0 | ONLINE';
   } catch (e) {
     console.warn('Firebase sync error:', e);
@@ -790,17 +808,22 @@ function saveUsers(users) {
   localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
 }
 function getCurrentUser() {
-  const email = localStorage.getItem(STORAGE_SESSION);
+  const email = normalizeEmail(localStorage.getItem(STORAGE_SESSION));
   if (!email) return null;
-  return getUsers().find(u => u.email === email) || null;
+  return getUsers().find(u => normalizeEmail(u.email) === email) || null;
+}
+function upsertLocalUser(user) {
+  const clean = { ...user, email: normalizeEmail(user.email) };
+  const users = getUsers();
+  const idx = users.findIndex(u => normalizeEmail(u.email) === clean.email);
+  if (idx !== -1) users[idx] = { ...users[idx], ...clean };
+  else users.push(clean);
+  saveUsers(users);
+  return clean;
 }
 function updateUser(updated) {
-  const users = getUsers();
-  const idx = users.findIndex(u => u.email === updated.email);
-  if (idx !== -1) users[idx] = updated;
-  else users.push(updated);
-  saveUsers(users);
-  syncUserToFirebase(updated);
+  const clean = upsertLocalUser(updated);
+  syncUserToFirebase(clean);
 }
 
 function getLocalBans() {
@@ -871,7 +894,7 @@ async function findBanForUser(user) {
 
 /* ---------- Auth ---------- */
 async function handleAuth(mode) {
-  const email = document.getElementById('auth-email').value.trim().toLowerCase();
+  const email = normalizeEmail(document.getElementById('auth-email').value);
   const pass = document.getElementById('auth-pass').value;
   const err = document.getElementById('auth-error');
   err.textContent = '';
@@ -880,35 +903,49 @@ async function handleAuth(mode) {
   if (!pass || pass.length < 3) { err.textContent = 'Password must be at least 3 characters.'; return; }
 
   let users = getUsers();
-  let remoteUser = null;
   let allRemoteUsers = {};
+  let remoteUser = null;
 
   try {
     allRemoteUsers = (await dbGet('users')) || {};
-    remoteUser = allRemoteUsers[safeKey(email)] || null;
+    const entries = Object.values(allRemoteUsers);
+    remoteUser = allRemoteUsers[safeKey(email)] || entries.find(u => normalizeEmail(u && u.email) === email) || null;
   } catch (e) {
     console.warn('Could not reach Firebase on auth, using local fallback:', e);
   }
 
-  let existing = remoteUser || users.find(u => u.email === email);
+  const localUser = users.find(u => normalizeEmail(u.email) === email) || null;
 
   if (mode === 'login') {
-    if (!existing || existing.pass !== pass) { err.textContent = 'Invalid email or password.'; return; }
-    const ban = await findBanForUser(existing);
+    const candidate = remoteUser || localUser;
+    if (!candidate || String(candidate.pass) !== String(pass)) {
+      err.textContent = 'Invalid email or password.';
+      return;
+    }
+    const merged = { ...(localUser || {}), ...candidate, email, pass };
+    const ban = await findBanForUser(merged);
     if (ban) { err.textContent = `Account banned: ${ban.reason || 'Rule violation'}`; return; }
-    existing.lastLogin = Date.now();
-    updateUser(existing);
+    merged.lastLogin = Date.now();
+    upsertLocalUser(merged);
+    syncUserToFirebase(merged);
     localStorage.setItem(STORAGE_SESSION, email);
     bootApp();
     return;
   }
 
+  // Register / Enter
+  const existing = remoteUser || localUser;
   if (existing) {
-    if (existing.pass !== pass) { err.textContent = 'Email already exists (wrong password).'; return; }
-    const ban = await findBanForUser(existing);
+    if (String(existing.pass) !== String(pass)) {
+      err.textContent = 'Email already exists (wrong password).';
+      return;
+    }
+    const merged = { ...(localUser || {}), ...existing, email, pass };
+    const ban = await findBanForUser(merged);
     if (ban) { err.textContent = `Account banned: ${ban.reason || 'Rule violation'}`; return; }
-    existing.lastLogin = Date.now();
-    updateUser(existing);
+    merged.lastLogin = Date.now();
+    upsertLocalUser(merged);
+    syncUserToFirebase(merged);
     localStorage.setItem(STORAGE_SESSION, email);
     bootApp();
     return;
@@ -926,13 +963,13 @@ async function handleAuth(mode) {
     usernameLocked: false,
     bio: 'Welcome to my profile!',
     avatar: 'LETTER',
+    customAvatar: '',
     frame: 'frame-none',
     coins: 10000,
     createdAt: Date.now(),
     lastLogin: Date.now()
   };
-  users.push(newUser);
-  saveUsers(users);
+  upsertLocalUser(newUser);
   await syncUserToFirebase(newUser);
   localStorage.setItem(STORAGE_SESSION, email);
   bootApp();
@@ -947,6 +984,15 @@ function logout() {
 
 function applyAvatar(el, user) {
   el.className = 'avatar-wrap ' + (user.role === 'admin' ? (user.frame || 'frame-none') : 'frame-none');
+  if (user.customAvatar) {
+    el.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = user.customAvatar;
+    img.alt = user.username || 'Avatar';
+    el.appendChild(img);
+    el.style.background = '#0f1724';
+    return;
+  }
   if (user.role === 'admin' && user.avatar && user.avatar !== 'LETTER') {
     el.textContent = user.avatar;
     el.style.background = '#1e293b';
@@ -980,7 +1026,11 @@ async function bootApp() {
   document.getElementById('admin-power-btn').style.display = isAdmin ? 'flex' : 'none';
 }
 
-/* ---------- Profile ---------- */
+/* ---------- Profile & Gallery Avatar ---------- */
+let tempAvatar = 'LETTER';
+let tempFrame = 'frame-none';
+let tempCustomAvatar = '';
+
 function openProfile() {
   const user = getCurrentUser();
   if (!user) return;
@@ -1010,6 +1060,9 @@ function toggleEditProfile(editing) {
   nameInput.value = user.username;
   document.getElementById('edit-bio').value = user.bio || '';
 
+  tempCustomAvatar = user.customAvatar || '';
+  updateGalleryPreview();
+
   if (user.role === 'admin') {
     nameInput.disabled = false;
     note.textContent = '(Admin: unlimited changes)';
@@ -1029,8 +1082,48 @@ function toggleEditProfile(editing) {
   }
 }
 
-let tempAvatar = 'LETTER';
-let tempFrame = 'frame-none';
+function updateGalleryPreview() {
+  const preview = document.getElementById('gallery-preview');
+  if (!preview) return;
+  if (tempCustomAvatar) {
+    preview.src = tempCustomAvatar;
+    preview.style.display = 'block';
+  } else {
+    preview.style.display = 'none';
+    preview.removeAttribute('src');
+  }
+}
+
+function handleAvatarFileChange(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const size = 160;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      tempCustomAvatar = canvas.toDataURL('image/jpeg', 0.78);
+      updateGalleryPreview();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearCustomAvatar() {
+  tempCustomAvatar = '';
+  const input = document.getElementById('avatar-file-input');
+  if (input) input.value = '';
+  updateGalleryPreview();
+}
 
 function buildCosmeticPickers(user) {
   tempAvatar = user.avatar || 'LETTER';
@@ -1072,6 +1165,7 @@ function saveProfile() {
     user.username = newName;
   }
   user.bio = newBio;
+  user.customAvatar = tempCustomAvatar;
   if (user.role === 'admin') {
     user.avatar = tempAvatar;
     user.frame = tempFrame;
@@ -1233,7 +1327,7 @@ async function renderTradesTab(box) {
 
   trades.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   if (trades.length === 0) {
-    box.innerHTML = '<div class="placeholder-box"><h3>No Coin Trades Yet</h3><p style="font-size:12px;margin-top:6px;">Use Admin Power Tool to send coin trades.</p></div>';
+    box.innerHTML = '<div class="placeholder-box"><h3>Trades are in progress.</h3></div>';
     return;
   }
 
