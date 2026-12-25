@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Simulator Beta</title>
+<style>
+  :root {
+    --bg-dark: #101724;
+    --bg-panel: #192638;
+    --bg-panel-2: #22334b;
+    --bg-header: #162233;
+    --accent-blue: #2e6da4;
+    --accent-cyan: #38bdf8;
+    --accent-gold: #f5b942;
+    --accent-green: #5ca941;
+    --accent-red: #e04f5f;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-col: rgba(148, 163, 184, 0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  html, body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    background: var(--bg-dark); color: var(--text-main);
+  }
+
+  /* Landscape Hint for Portrait Phones */
+  #rotate-overlay {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: #0b111c; color: #fff; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; padding: 24px;
+  }
+  @media (orientation: portrait) and (max-width: 900px) {
+    #rotate-overlay { display: flex; }
+  }
+
+  /* Hexagonal Background */
+  .hex-bg {
+    background-color: #131c2b;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(46, 109, 164, 0.12) 0%, transparent 70%),
+      linear-gradient(30deg, #1b283d 12%, transparent 12.5%, transparent 87%, #1b283d 87.5%, #1b283d),
+      linear-gradient(150deg, #1b283d 12%, transparent 12.5%, transparent 87%, #1b283d 87.5%, #1b283d),
+      linear-gradient(30deg, #1b283d 12%, transparent 12.5%, transparent 87%, #1b283d 87.5%, #1b283d),
+      linear-gradient(150deg, #1b283d 12%, transparent 12.5%, transparent 87%, #1b283d 87.5%, #1b283d),
+      linear-gradient(60deg, #162234 25%, transparent 25.5%, transparent 75%, #162234 75%, #162234),
+      linear-gradient(60deg, #162234 25%, transparent 25.5%, transparent 75%, #162234 75%, #162234);
+    background-size: 40px 70px;
+    background-position: 0 0, 0 0, 0 0, 20px 35px, 20px 35px, 0 0, 20px 35px;
+  }
+
+  /* Auth Screen */
+  #auth-screen {
+    position: fixed; inset: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(9, 14, 22, 0.92); backdrop-filter: blur(6px);
+  }
+  .auth-card {
+    width: 380px; max-width: 92vw; background: var(--bg-panel);
+    border: 1px solid var(--border-col); border-radius: 10px;
+    padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .auth-card h1 { font-size: 22px; letter-spacing: 1px; margin-bottom: 4px; color: #fff; }
+  .auth-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+  .input-group { margin-bottom: 12px; }
+  .input-group label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
+  .input-group input, .input-group textarea {
+    width: 100%; padding: 9px 11px; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.15); background: #0f1724;
+    color: #fff; font-size: 13px; outline: none;
+  }
+  .btn {
+    padding: 9px 14px; border: none; border-radius: 6px; font-weight: 700;
+    font-size: 13px; cursor: pointer; transition: 0.15s; color: #fff;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn-primary { background: var(--accent-blue); }
+  .btn-green { background: var(--accent-green); }
+  .btn-red { background: var(--accent-red); }
+  .btn-dark { background: var(--bg-panel-2); border: 1px solid var(--border-col); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .auth-error { color: #f87171; font-size: 12px; min-height: 16px; margin-bottom: 8px; }
+
+  /* Main App Layout */
+  #app { display: none; width: 100%; height: 100%; flex-direction: column; }
+
+  /* Top Bar */
+  .topbar {
+    height: 54px; background: var(--bg-header);
+    border-bottom: 2px solid #2b425f;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px; flex-shrink: 0;
+  }
+  .profile-trigger {
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    padding: 4px 10px 4px 4px; border-radius: 30px; transition: 0.15s;
+  }
+  .profile-trigger:hover { background: rgba(255,255,255,0.06); }
+  .avatar-wrap {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #1d4ed8; font-weight: 800; font-size: 18px; color: #fff;
+    border: 3px solid #475569; overflow: hidden; flex-shrink: 0;
+  }
+  .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .frame-none { border-color: #475569; }
+  .frame-gold { border-color: #f5b942; box-shadow: 0 0 8px rgba(245,185,66,0.7); }
+  .frame-neon { border-color: #e879f9; box-shadow: 0 0 10px rgba(232,121,249,0.8); }
+  .frame-cyan { border-color: #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,0.8); }
+
+  .badge-admin {
+    font-size: 10px; font-weight: 800; color: var(--accent-gold);
+    background: rgba(245,185,66,0.15); border: 1px solid rgba(245,185,66,0.4);
+    padding: 1px 6px; border-radius: 4px; letter-spacing: 0.5px;
+  }
+  .top-center {
+    display: flex; align-items: center; gap: 10px; font-size: 12px; color: #cbd5e1;
+  }
+  .xp-bar {
+    width: 170px; height: 16px; background: #0e1622;
+    border: 1px solid #355070; border-radius: 4px; position: relative; overflow: hidden;
+  }
+  .xp-fill { width: 65%; height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); }
+  .xp-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+  .coins-box {
+    display: flex; align-items: center; gap: 6px;
+    background: #0f1826; border: 1px solid #334e6f;
+    padding: 5px 12px; border-radius: 6px; font-weight: 800; font-size: 14px; color: #fde047;
+  }
+
+  /* Main Workspace */
+  .workspace {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    padding: 12px 22px; overflow: hidden; gap: 12px;
+  }
+  .hero-row {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .hero-title {
+    font-size: 28px; font-weight: 900; letter-spacing: 2px;
+    color: #dbeafe; text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  }
+  .shop-btn {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    padding: 10px 26px; border-radius: 8px; font-weight: 800; font-size: 15px;
+    border: 1px solid rgba(255,255,255,0.25); color: #fff; cursor: pointer;
+    box-shadow: 0 4px 15px rgba(59,130,246,0.35);
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    color: #93c5fd; margin-bottom: 6px; text-transform: uppercase;
+  }
+  .card-row {
+    display: grid; grid-template-columns: repeat(5, 1fr) 120px; gap: 10px;
+  }
+  .game-card {
+    height: 92px; background: linear-gradient(180deg, #25364d, #192638);
+    border: 1px solid rgba(148,163,184,0.25); border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 6px; position: relative; overflow: hidden;
+  }
+  .game-card .tag {
+    font-size: 9px; font-weight: 800; text-transform: uppercase;
+    padding: 2px 6px; border-radius: 4px; margin-top: 6px;
+    background: rgba(15,23,42,0.7); color: #cbd5e1;
+  }
+  .game-card.playable {
+    background: linear-gradient(135deg, #166534, #15803d);
+    border-color: #4ade80; cursor: pointer;
+    box-shadow: 0 0 12px rgba(34,197,94,0.25);
+  }
+  .game-card.playable:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .game-card.playable .tag { background: #14532d; color: #bbf7d0; }
+  .game-card.locked { opacity: 0.65; }
+  .card-title { font-size: 12px; font-weight: 800; color: #fff; }
+  .view-all-card {
+    background: #2c415c; border: 1px solid #4a688c; border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: #e2e8f0; gap: 4px; opacity: 0.7;
+  }
+
+  /* Bottom Bar */
+  .bottombar {
+    height: 54px; background: var(--bg-header);
+    border-top: 2px solid #2b425f;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 12px; flex-shrink: 0;
+  }
+  .nav-group { display: flex; align-items: center; gap: 8px; height: 100%; }
+  .nav-btn {
+    background: transparent; border: none; color: #94a3b8;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4px 12px; cursor: pointer; font-size: 10px; font-weight: 700; gap: 2px;
+  }
+  .nav-btn:hover { color: #fff; }
+  .nav-btn.eq-btn {
+    background: linear-gradient(180deg, #334e6f, #1e324a);
+    border: 1px solid #527399; border-radius: 6px; padding: 6px 26px;
+    color: #fff; font-size: 13px;
+  }
+  .chat-launch-btn {
+    background: linear-gradient(135deg, #2d8a8a, #1d6464);
+    border: 1px solid #5eead4; border-radius: 6px;
+    padding: 8px 22px; color: #fff; font-weight: 800; font-size: 12px;
+    cursor: pointer; display: flex; align-items: center; gap: 6px;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 400;
+    background: rgba(8, 13, 22, 0.8); align-items: center; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 660px; max-width: 94vw; max-height: 90vh; overflow-y: auto;
+    background: #1f334d; border: 2px solid #416085; border-radius: 8px;
+    padding: 18px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  }
+  .modal-close {
+    position: absolute; top: 10px; right: 12px; background: transparent;
+    border: none; color: #cbd5e1; font-size: 22px; font-weight: 800; cursor: pointer;
+  }
+  .profile-grid { display: grid; grid-template-columns: 180px 1fr; gap: 16px; }
+  .bio-box {
+    background: #ffffff; color: #111827; padding: 10px 12px;
+    border-radius: 6px; min-height: 58px; font-size: 13px; margin: 8px 0;
+    word-break: break-word;
+  }
+  .stat-row {
+    display: flex; justify-content: space-between; font-size: 12px;
+    padding: 5px 8px; background: rgba(15,23,42,0.4); border-radius: 4px; margin-bottom: 4px;
+  }
+  .avatar-picker, .frame-picker { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
+  .pick-item {
+    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent; display: flex; align-items: center; justify-content: center;
+    background: #0f172a; font-size: 18px;
+  }
+  .pick-item.selected { border-color: #fde047; }
+
+  /* Social Drawer */
+  .social-tabs { display: flex; border-bottom: 2px solid #355070; margin-bottom: 12px; }
+  .social-tab {
+    flex: 1; text-align: center; padding: 8px; font-weight: 800; font-size: 13px;
+    cursor: pointer; color: #94a3b8; background: rgba(15,23,42,0.3);
+  }
+  .social-tab.active { color: #fff; background: #2e4a6e; border-bottom: 2px solid #38bdf8; }
+  .placeholder-box {
+    background: rgba(15,23,42,0.45); border: 1px dashed #475569;
+    border-radius: 8px; padding: 30px 16px; text-align: center; color: #cbd5e1;
+  }
+
+  /* Crash Game */
+  .crash-screen {
+    background: #0d1624; border: 1px solid #355070; border-radius: 8px;
+    height: 170px; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; margin-bottom: 12px; position: relative;
+  }
+  .crash-mult { font-size: 46px; font-weight: 900; color: #4ade80; }
+  .crash-mult.crashed { color: #f87171; }
+  .crash-controls { display: flex; gap: 10px; align-items: center; }
+  .crash-controls input {
+    width: 130px; padding: 8px 10px; border-radius: 6px; border: 1px solid #475569;
+    background: #0f1724; color: #fff; font-weight: 700;
+  }
+  .member-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .member-item {
+    display: flex; justify-content: space-between; padding: 8px 10px;
+    background: rgba(15,23,42,0.5); border-radius: 6px; font-size: 12px;
+  }
+</style>
+</head>
+<body class="hex-bg">
+
+<div id="rotate-overlay">
+  <h2 style="margin-bottom:8px;">Rotate your device</h2>
+  <p style="font-size:13px; color:#94a3b8;">Simulator Beta is designed for landscape mode.</p>
+</div>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <h1>SIMULATOR BETA</h1>
+    <p>Enter your email and create a game password (do not use your real email password).</p>
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="auth-email" placeholder="name@example.com" />
+    </div>
+    <div class="input-group">
+      <label>Game Password</label>
+      <input type="password" id="auth-pass" placeholder="Create password" />
+    </div>
+    <div class="auth-error" id="auth-error"></div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-green" style="flex:1;" onclick="handleAuth('register')">Register / Enter</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="handleAuth('login')">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="profile-trigger" onclick="openProfile()">
+      <div class="avatar-wrap frame-none" id="top-avatar">A</div>
+      <div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span id="top-username" style="font-weight:800; font-size:14px;">Player</span>
+          <span id="top-badge" class="badge-admin" style="display:none;">ADMIN</span>
+        </div>
+        <div id="top-id" style="font-size:10px; color:#94a3b8;">Admin1</div>
+      </div>
+    </div>
+
+    <div class="top-center">
+      <div class="xp-bar">
+        <div class="xp-fill"></div>
+        <div class="xp-text">BETA v1.0 • OFFLINE MODE</div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="coins-box">$ <span id="top-coins">10000</span></div>
+      <button class="btn btn-dark" style="padding:5px 10px; font-size:11px;" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <div class="hero-row">
+      <div class="hero-title">CASE OPENER</div>
+      <button class="shop-btn" onclick="openInfoModal('Shop', 'Shop is currently in progress.')">SHOP ►</button>
+    </div>
+
+    <div>
+      <div class="section-label">Cases</div>
+      <div class="card-row">
+        <div class="game-card locked"><div class="card-title">Fade Case</div><div class="tag">In Progress</div></div>
+        <div class="game-card locked"><div class="card-title">Mystery Case</div><div class="tag">In Progress</div></div>
+        <div class="game-card locked"><div class="card-title">Wildfire Case</div><div class="tag">In Progress</div></div>
+        <div class="game-card locked"><div class="card-title">Fever Case</div><div class="tag">In Progress</div></div>
+        <div class="game-card locked"><div class="card-title">Nostalgia Case</div><div class="tag">In Progress</div></div>
+        <div class="view-all-card">VIEW ALL<br><span style="font-size:9px;color:#94a3b8;">In Progress</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Minigames</div>
+      <div class="card-row">
+        <div class="game-card locked"><div class="card-title">Prize Pool</div><div class="tag">In Progress</div></div>
+        <div class="game-card locked"><div class="card-title">Upgrader</div><div class="tag">In Progress</div></div>
+        <div class="game-card locked"><div class="card-title">Bomb Defuse</div><div class="tag">In Progress</div></div>
+        <div class="game-card locked"><div class="card-title">Double</div><div class="tag">In Progress</div></div>
+        <div class="game-card playable" onclick="openCrash()"><div class="card-title">CRASH</div><div class="tag">PLAY NOW ►</div></div>
+        <div class="view-all-card">VIEW ALL<br><span style="font-size:9px;color:#94a3b8;">In Progress</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottombar">
+    <div class="nav-group">
+      <button class="nav-btn" onclick="openInfoModal('Statistics', 'Statistics are currently in progress.')"><span>📊</span>Statistics</button>
+      <button class="nav-btn" onclick="openInfoModal('Challenges', 'Challenges are currently in progress.')"><span>🎯</span>Challenges</button>
+      <button class="nav-btn eq-btn" onclick="openEQ()">EQ</button>
+      <button class="nav-btn" onclick="openInfoModal('Leaderboards', 'Leaderboards are currently in progress.')"><span>🏆</span>Leaderboards</button>
+      <button class="nav-btn" onclick="openInfoModal('Options', 'Options are currently in progress.')"><span>⚙️</span>Options</button>
+      <button class="nav-btn" id="admin-tool-btn" style="display:none; color:#f5b942;" onclick="openAdminTool()"><span>🛡️</span>Latest Logins</button>
+    </div>
+    <button class="chat-launch-btn" onclick="openSocial()">💬 Chat & Friends</button>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-backdrop" id="profile-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('profile-modal')">×</button>
+    <div id="profile-view-mode">
+      <div class="profile-grid">
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="avatar-wrap frame-none" id="prof-avatar" style="width:92px; height:92px; font-size:36px;">A</div>
+          <div style="margin-top:8px; font-size:11px; color:#94a3b8;" id="prof-role-label">User</div>
+        </div>
+        <div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div id="prof-username" style="font-size:20px; font-weight:800;"></div>
+            <span id="prof-badge" class="badge-admin" style="display:none;">ADMIN</span>
+          </div>
+          <div class="bio-box" id="prof-bio"></div>
+          <div class="stat-row"><span>USER ID</span><span id="prof-id"></span></div>
+          <div class="stat-row"><span>COINS</span><span id="prof-coins" style="color:#fde047;"></span></div>
+          <div class="stat-row"><span>EQ VALUE</span><span>0.00€ (No skins yet)</span></div>
+          <button class="btn btn-green" style="margin-top:10px; width:100%;" onclick="toggleEditProfile(true)">Edit Profile</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="profile-edit-mode" style="display:none;">
+      <h3 style="margin-bottom:12px;">Edit Profile</h3>
+      <div class="input-group">
+        <label>Username <span id="name-lock-note" style="color:#f5b942;"></span></label>
+        <input type="text" id="edit-username" placeholder="Enter username" />
+      </div>
+      <div class="input-group">
+        <label>Bio (supports &lt;color=red&gt;text&lt;/color&gt;, &lt;size=20&gt;text&lt;/size&gt;, &lt;b&gt;bold&lt;/b&gt;)</label>
+        <textarea id="edit-bio" rows="2" placeholder="Write your bio..."></textarea>
+      </div>
+
+      <div id="admin-cosmetics" style="display:none;">
+        <div class="section-label">Edit Avatar (Admin Only)</div>
+        <div class="avatar-picker" id="avatar-picker"></div>
+        <div class="section-label">Edit Frame (Admin Only)</div>
+        <div class="frame-picker" id="frame-picker"></div>
+      </div>
+      <div id="user-cosmetics-locked" style="font-size:11px; color:#94a3b8; margin-bottom:12px;">
+        Avatars and frames are locked for normal users (Admin only).
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-green" style="flex:1;" onclick="saveProfile()">Save</button>
+        <button class="btn btn-dark" onclick="toggleEditProfile(false)">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL DRAWER -->
+<div class="modal-backdrop" id="social-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('social-modal')">×</button>
+    <div class="social-tabs">
+      <div class="social-tab active" id="tab-chat" onclick="switchSocialTab('chat')">Chat</div>
+      <div class="social-tab" id="tab-friends" onclick="switchSocialTab('friends')">Friends</div>
+      <div class="social-tab" id="tab-trades" onclick="switchSocialTab('trades')">Trades</div>
+    </div>
+    <div id="social-content" class="placeholder-box">
+      <h3>Public Chat — In Progress</h3>
+      <p style="font-size:12px; margin-top:6px;">Real-time chat requires Firebase connection and is currently offline.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CRASH MINIGAME -->
+<div class="modal-backdrop" id="crash-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('crash-modal')">×</button>
+    <h3 style="margin-bottom:10px;">CRASH</h3>
+    <div class="crash-screen">
+      <div class="crash-mult" id="crash-mult">1.00x</div>
+      <div id="crash-status" style="font-size:12px; color:#94a3b8; margin-top:6px;">Place your bet and start</div>
+    </div>
+    <div class="crash-controls">
+      <input type="number" id="crash-bet" value="100" min="10" />
+      <button class="btn btn-green" id="crash-start-btn" onclick="startCrash()">Start Bet</button>
+      <button class="btn btn-primary" id="crash-cashout-btn" onclick="cashoutCrash()" disabled>Cash Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN TOOL MODAL -->
+<div class="modal-backdrop" id="admin-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('admin-modal')">×</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-right:24px;">
+      <h3>Latest Logins & Members (Admin)</h3>
+      <button class="btn btn-primary" style="padding:5px 10px; font-size:11px;" onclick="renderAdminList()">Refresh</button>
+    </div>
+    <div class="member-list" id="admin-member-list"></div>
+  </div>
+</div>
+
+<!-- EQ & INFO MODAL -->
+<div class="modal-backdrop" id="info-modal">
+  <div class="modal" style="width:420px; text-align:center;">
+    <button class="modal-close" onclick="closeModal('info-modal')">×</button>
+    <h3 id="info-title" style="margin-bottom:8px;">Info</h3>
+    <p id="info-body" style="font-size:13px; color:#cbd5e1;"></p>
+  </div>
+</div>
+
+<script>
+const STORAGE_USERS = 'simbeta_users_v2';
+const STORAGE_SESSION = 'simbeta_session_v2';
+
+const AVATAR_OPTIONS = ['LETTER', '👑', '🔥', '💀', '🎯', '🐺'];
+const FRAME_OPTIONS = [
+  { id: 'frame-none', label: 'None', color: '#475569' },
+  { id: 'frame-gold', label: 'Gold', color: '#f5b942' },
+  { id: 'frame-neon', label: 'Neon', color: '#e879f9' },
+  { id: 'frame-cyan', label: 'Cyan', color: '#38bdf8' }
+];
+
+let crashTimer = null;
+let crashRunning = false;
+let crashMult = 1.0;
+let crashPoint = 1.0;
+let crashBet = 0;
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_USERS)) || []; }
+  catch { return []; }
+}
+function saveUsers(users) {
+  localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+}
+function getCurrentUser() {
+  const email = localStorage.getItem(STORAGE_SESSION);
+  if (!email) return null;
+  return getUsers().find(u => u.email === email) || null;
+}
+function updateUser(updated) {
+  const users = getUsers();
+  const idx = users.findIndex(u => u.email === updated.email);
+  if (idx !== -1) {
+    users[idx] = updated;
+    saveUsers(users);
+  }
+}
+
+/* Safe Rich Text Parser (XSS-safe: uses DOM nodes, no raw innerHTML) */
+function renderRichText(container, text) {
+  container.innerHTML = '';
+  const regex = /(<color=([a-zA-Z0-9#]+)>|<\/color>|<size=(\d+)>|<\/size>|<b>|<\/b>|<i>|<\/i>)/gi;
+  const parts = String(text || '').split(regex);
+  let stack = [];
+
+  for (let i = 0; i < parts.length; i++) {
+    const token = parts[i];
+    if (!token) continue;
+    const lower = token.toLowerCase();
+
+    if (lower.startsWith('<color=')) {
+      const col = parts[++i]; i += 0;
+      stack.push({ type: 'color', val: col });
+      continue;
+    }
+    if (lower === '</color>') { stack = stack.filter(s => s.type !== 'color'); continue; }
+    if (lower.startsWith('<size=')) {
+      const sz = Math.min(32, Math.max(10, parseInt(parts[++i], 10) || 14));
+      stack.push({ type: 'size', val: sz + 'px' });
+      continue;
+    }
+    if (lower === '</size>') { stack = stack.filter(s => s.type !== 'size'); continue; }
+    if (lower === '<b>') { stack.push({ type: 'bold' }); continue; }
+    if (lower === '</b>') { stack = stack.filter(s => s.type !== 'bold'); continue; }
+    if (lower === '<i>') { stack.push({ type: 'italic' }); continue; }
+    if (lower === '</i>') { stack = stack.filter(s => s.type !== 'italic'); continue; }
+
+    // Skip captured regex group values when not preceded by tag start
+    const span = document.createElement('span');
+    span.textContent = token;
+    stack.forEach(s => {
+      if (s.type === 'color') span.style.color = s.val;
+      if (s.type === 'size') span.style.fontSize = s.val;
+      if (s.type === 'bold') span.style.fontWeight = '800';
+      if (s.type === 'italic') span.style.fontStyle = 'italic';
+    });
+    container.appendChild(span);
+  }
+}
+
+function handleAuth(mode) {
+  const email = document.getElementById('auth-email').value.trim().toLowerCase();
+  const pass = document.getElementById('auth-pass').value;
+  const err = document.getElementById('auth-error');
+  err.textContent = '';
+
+  if (!email || !email.includes('@')) { err.textContent = 'Please enter a valid email.'; return; }
+  if (!pass || pass.length < 3) { err.textContent = 'Password must be at least 3 characters.'; return; }
+
+  const users = getUsers();
+  const existing = users.find(u => u.email === email);
+
+  if (mode === 'login') {
+    if (!existing || existing.pass !== pass) { err.textContent = 'Invalid email or password.'; return; }
+    existing.lastLogin = Date.now();
+    saveUsers(users);
+    localStorage.setItem(STORAGE_SESSION, email);
+    bootApp();
+    return;
+  }
+
+  if (existing) {
+    if (existing.pass !== pass) { err.textContent = 'Email already exists (wrong password).'; return; }
+    existing.lastLogin = Date.now();
+    saveUsers(users);
+    localStorage.setItem(STORAGE_SESSION, email);
+    bootApp();
+    return;
+  }
+
+  const num = users.length + 1;
+  const isAdmin = num === 1;
+  const newUser = {
+    email,
+    pass,
+    id: isAdmin ? 'Admin1' : 'UserId' + num,
+    role: isAdmin ? 'admin' : 'user',
+    username: isAdmin ? 'Admin' : 'Player' + num,
+    usernameLocked: false,
+    bio: 'Welcome to my profile!',
+    avatar: 'LETTER',
+    frame: 'frame-none',
+    coins: 10000,
+    createdAt: Date.now(),
+    lastLogin: Date.now()
+  };
+  users.push(newUser);
+  saveUsers(users);
+  localStorage.setItem(STORAGE_SESSION, email);
+  bootApp();
+}
+
+function logout() {
+  localStorage.removeItem(STORAGE_SESSION);
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+}
+
+function applyAvatar(el, user) {
+  el.className = 'avatar-wrap ' + (user.role === 'admin' ? (user.frame || 'frame-none') : 'frame-none');
+  if (user.role === 'admin' && user.avatar && user.avatar !== 'LETTER') {
+    el.textContent = user.avatar;
+    el.style.background = '#1e293b';
+  } else {
+    el.textContent = (user.username || 'P').charAt(0).toUpperCase();
+    el.style.background = '#1d4ed8';
+  }
+}
+
+function bootApp() {
+  const user = getCurrentUser();
+  if (!user) return;
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+
+  applyAvatar(document.getElementById('top-avatar'), user);
+  renderRichText(document.getElementById('top-username'), user.username);
+  document.getElementById('top-id').textContent = user.id;
+  document.getElementById('top-coins').textContent = user.coins.toLocaleString('en-US');
+
+  const isAdmin = user.role === 'admin';
+  document.getElementById('top-badge').style.display = isAdmin ? 'inline-block' : 'none';
+  document.getElementById('admin-tool-btn').style.display = isAdmin ? 'flex' : 'none';
+}
+
+function openProfile() {
+  const user = getCurrentUser();
+  if (!user) return;
+  applyAvatar(document.getElementById('prof-avatar'), user);
+  renderRichText(document.getElementById('prof-username'), user.username);
+  renderRichText(document.getElementById('prof-bio'), user.bio || '');
+  document.getElementById('prof-id').textContent = user.id;
+  document.getElementById('prof-coins').textContent = '$ ' + user.coins.toLocaleString('en-US');
+  document.getElementById('prof-role-label').textContent = user.role === 'admin' ? 'Admin Account' : 'Standard User';
+  document.getElementById('prof-badge').style.display = user.role === 'admin' ? 'inline-block' : 'none';
+  toggleEditProfile(false);
+  document.getElementById('profile-modal').classList.add('open');
+}
+
+function toggleEditProfile(editing) {
+  const user = getCurrentUser();
+  document.getElementById('profile-view-mode').style.display = editing ? 'none' : 'block';
+  document.getElementById('profile-edit-mode').style.display = editing ? 'block' : 'none';
+  if (!editing || !user) return;
+
+  const nameInput = document.getElementById('edit-username');
+  const note = document.getElementById('name-lock-note');
+  nameInput.value = user.username;
+  document.getElementById('edit-bio').value = user.bio || '';
+
+  if (user.role === 'admin') {
+    nameInput.disabled = false;
+    note.textContent = '(Admin: unlimited changes)';
+    document.getElementById('admin-cosmetics').style.display = 'block';
+    document.getElementById('user-cosmetics-locked').style.display = 'none';
+    buildCosmeticPickers(user);
+  } else {
+    document.getElementById('admin-cosmetics').style.display = 'none';
+    document.getElementById('user-cosmetics-locked').style.display = 'block';
+    if (user.usernameLocked) {
+      nameInput.disabled = true;
+      note.textContent = '(Locked — already changed once)';
+    } else {
+      nameInput.disabled = false;
+      note.textContent = '(Can only be changed ONCE)';
+    }
+  }
+}
+
+let tempAvatar = 'LETTER';
+let tempFrame = 'frame-none';
+
+function buildCosmeticPickers(user) {
+  tempAvatar = user.avatar || 'LETTER';
+  tempFrame = user.frame || 'frame-none';
+
+  const ap = document.getElementById('avatar-picker');
+  ap.innerHTML = '';
+  AVATAR_OPTIONS.forEach(opt => {
+    const d = document.createElement('div');
+    d.className = 'pick-item' + (tempAvatar === opt ? ' selected' : '');
+    d.textContent = opt === 'LETTER' ? (user.username.charAt(0).toUpperCase() || 'A') : opt;
+    d.onclick = () => { tempAvatar = opt; buildCosmeticPickers({ ...user, avatar: tempAvatar, frame: tempFrame }); };
+    ap.appendChild(d);
+  });
+
+  const fp = document.getElementById('frame-picker');
+  fp.innerHTML = '';
+  FRAME_OPTIONS.forEach(f => {
+    const d = document.createElement('div');
+    d.className = 'pick-item' + (tempFrame === f.id ? ' selected' : '');
+    d.style.borderColor = f.color;
+    d.style.fontSize = '9px';
+    d.textContent = f.label;
+    d.onclick = () => { tempFrame = f.id; buildCosmeticPickers({ ...user, avatar: tempAvatar, frame: tempFrame }); };
+    fp.appendChild(d);
+  });
+}
+
+function saveProfile() {
+  const user = getCurrentUser();
+  if (!user) return;
+  const newName = document.getElementById('edit-username').value.trim();
+  const newBio = document.getElementById('edit-bio').value;
+
+  if (newName && (user.role === 'admin' || !user.usernameLocked)) {
+    if (user.role !== 'admin' && newName !== user.username) {
+      user.usernameLocked = true;
+    }
+    user.username = newName;
+  }
+  user.bio = newBio;
+  if (user.role === 'admin') {
+    user.avatar = tempAvatar;
+    user.frame = tempFrame;
+  }
+  updateUser(user);
+  bootApp();
+  openProfile();
+}
+
+function openSocial() {
+  switchSocialTab('chat');
+  document.getElementById('social-modal').classList.add('open');
+}
+function switchSocialTab(tab) {
+  ['chat', 'friends', 'trades'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+  });
+  const box = document.getElementById('social-content');
+  if (tab === 'chat') {
+    box.innerHTML = '<h3>Public Chat — In Progress</h3><p style="font-size:12px;margin-top:6px;">Real-time chat requires Firebase connection and is currently offline.</p>';
+  } else if (tab === 'friends') {
+    box.innerHTML = '<h3>Friends List — In Progress</h3><p style="font-size:12px;margin-top:6px;">Online friends sync is coming in a future update.</p>';
+  } else {
+    box.innerHTML = '<h3>Trades — In Progress</h3><p style="font-size:12px;margin-top:6px;">Trading will be enabled once skins and multiplayer are added.</p>';
+  }
+}
+
+function openEQ() {
+  openInfoModal('Equipment (EQ)', 'Your inventory is empty. Cases and skins are currently in progress.');
+}
+function openInfoModal(title, body) {
+  document.getElementById('info-title').textContent = title;
+  document.getElementById('info-body').textContent = body;
+  document.getElementById('info-modal').classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function openAdminTool() {
+  renderAdminList();
+  document.getElementById('admin-modal').classList.add('open');
+}
+function renderAdminList() {
+  const list = document.getElementById('admin-member-list');
+  const users = getUsers().slice().sort((a, b) => (b.lastLogin || 0) - (a.lastLogin || 0));
+  list.innerHTML = '';
+  users.forEach(u => {
+    const row = document.createElement('div');
+    row.className = 'member-item';
+    const dt = new Date(u.lastLogin || u.createdAt).toLocaleString();
+    row.innerHTML = `<span><strong>${u.id}</strong> — ${u.username.replace(/</g,'&lt;')}</span><span style="color:#94a3b8;">${dt}</span>`;
+    list.appendChild(row);
+  });
+}
+
+/* Crash Minigame */
+function openCrash() {
+  document.getElementById('crash-modal').classList.add('open');
+}
+function startCrash() {
+  if (crashRunning) return;
+  const user = getCurrentUser();
+  const bet = Math.floor(Number(document.getElementById('crash-bet').value));
+  if (!user || bet < 10 || bet > user.coins) {
+    document.getElementById('crash-status').textContent = 'Invalid bet or not enough coins.';
+    return;
+  }
+  user.coins -= bet;
+  updateUser(user);
+  bootApp();
+
+  crashBet = bet;
+  crashMult = 1.00;
+  crashPoint = Math.random() < 0.08 ? 1.00 : Number((1 + Math.random() * 4.5).toFixed(2));
+  crashRunning = true;
+
+  const multEl = document.getElementById('crash-mult');
+  multEl.classList.remove('crashed');
+  document.getElementById('crash-start-btn').disabled = true;
+  document.getElementById('crash-cashout-btn').disabled = false;
+  document.getElementById('crash-status').textContent = 'Running... Cash out before it crashes!';
+
+  crashTimer = setInterval(() => {
+    crashMult = Number((crashMult + 0.03 * (crashMult * 0.6)).toFixed(2));
+    multEl.textContent = crashMult.toFixed(2) + 'x';
+    if (crashMult >= crashPoint) {
+      clearInterval(crashTimer);
+      crashRunning = false;
+      multEl.classList.add('crashed');
+      document.getElementById('crash-status').textContent = 'CRASHED at ' + crashPoint.toFixed(2) + 'x! You lost $' + crashBet;
+      document.getElementById('crash-start-btn').disabled = false;
+      document.getElementById('crash-cashout-btn').disabled = true;
+    }
+  }, 60);
+}
+function cashoutCrash() {
+  if (!crashRunning) return;
+  clearInterval(crashTimer);
+  crashRunning = false;
+  const win = Math.floor(crashBet * crashMult);
+  const user = getCurrentUser();
+  user.coins += win;
+  updateUser(user);
+  bootApp();
+  document.getElementById('crash-status').textContent = 'Cashed out at ' + crashMult.toFixed(2) + 'x! Won $' + win;
+  document.getElementById('crash-start-btn').disabled = false;
+  document.getElementById('crash-cashout-btn').disabled = true;
+}
+
+window.addEventListener('load', () => {
+  if (getCurrentUser()) bootApp();
+});
+</script>
+</body>
+</html>
