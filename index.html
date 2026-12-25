@@ -351,10 +351,6 @@
     cursor: pointer; color: #94a3b8; background: rgba(15,23,42,0.3);
   }
   .social-tab.active { color: #fff; background: #2e4a6e; border-bottom: 2px solid #38bdf8; }
-  .chat-banner {
-    background: #133b2e; color: #bbf7d0; border: 1px solid #22c55e;
-    border-radius: 4px; padding: 6px 10px; font-size: 11px; margin-bottom: 10px;
-  }
   .chat-layout {
     display: grid; grid-template-columns: 84px 1fr;
     background: #17273b; border: 1px solid #355070; border-radius: 6px; overflow: hidden;
@@ -494,7 +490,7 @@
   }
 
   /* Power Tool Tabs */
-  .power-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .power-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .power-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .power-status { font-size: 12px; color: #4ade80; min-height: 18px; margin-top: 8px; }
 
@@ -838,6 +834,7 @@
     <div class="power-tabs">
       <button class="btn btn-red" id="ptab-ban" onclick="switchPowerTab('ban')">Ban Player</button>
       <button class="btn btn-primary" id="ptab-trade" onclick="switchPowerTab('trade')">Send Coin Trade</button>
+      <button class="btn btn-green" id="ptab-chat" onclick="switchPowerTab('chat')">Send Chat Message</button>
     </div>
 
     <div id="power-ban-panel">
@@ -887,6 +884,19 @@
       </div>
       <button class="btn btn-green" onclick="sendAdminTrade()">Send Trade &amp; Show Notification</button>
       <div class="power-status" id="trade-status"></div>
+    </div>
+
+    <div id="power-chat-panel" style="display:none;">
+      <div class="input-group">
+        <label>Sender Username or User ID (both work)</label>
+        <input type="text" id="admin-chat-target" placeholder="e.g. Admin or Admin1 or Player2" />
+      </div>
+      <div class="input-group">
+        <label>Message Content</label>
+        <textarea id="admin-chat-text" rows="3" placeholder="Write message to send into Chat..."></textarea>
+      </div>
+      <button class="btn btn-green" onclick="sendAdminChatMessage()">Send to Chat</button>
+      <div class="power-status" id="admin-chat-status"></div>
     </div>
   </div>
 </div>
@@ -1481,14 +1491,20 @@ function resolveUserProfile(msg) {
   const byEmailRemote = email
     ? (remoteUsersCache[safeKey(email)] || allUsers.find(u => normalizeEmail(u && u.email) === email))
     : null;
-  const byIdRemote = (!byEmailRemote && (msg.authorId || msg.isAdmin))
-    ? allUsers.find(u => u && (u.id === msg.authorId || (msg.isAdmin && u.role === 'admin')))
+  const byIdRemote = (!byEmailRemote && (msg.authorId || msg.author))
+    ? allUsers.find(u => u && (
+        (msg.authorId && String(u.id || '').toLowerCase() === String(msg.authorId).toLowerCase()) ||
+        (!msg.authorId && msg.author && String(u.username || '').toLowerCase() === String(msg.author).toLowerCase())
+      ))
     : null;
   const foundRemote = byEmailRemote || byIdRemote;
 
   const foundLocal = email
     ? localUsers.find(u => normalizeEmail(u.email) === email)
-    : localUsers.find(u => u.id === msg.authorId || (msg.isAdmin && u.role === 'admin'));
+    : localUsers.find(u => u && (
+        (msg.authorId && String(u.id || '').toLowerCase() === String(msg.authorId).toLowerCase()) ||
+        (!msg.authorId && msg.author && String(u.username || '').toLowerCase() === String(msg.author).toLowerCase())
+      ));
 
   return {
     email: email || (foundRemote && foundRemote.email) || '',
@@ -1762,7 +1778,6 @@ function switchSocialTab(tab) {
   const box = document.getElementById('social-content');
   if (tab === 'chat') {
     box.innerHTML = `
-      <div class="chat-banner">Live Global Chat connected to Firebase Realtime Database. Click any avatar to view profile.</div>
       <div class="chat-layout">
         <div class="channel-rail">
           <div class="channel-label">Channel:</div>
@@ -1960,6 +1975,60 @@ function openPowerTool() {
 function switchPowerTab(tab) {
   document.getElementById('power-ban-panel').style.display = tab === 'ban' ? 'block' : 'none';
   document.getElementById('power-trade-panel').style.display = tab === 'trade' ? 'block' : 'none';
+  document.getElementById('power-chat-panel').style.display = tab === 'chat' ? 'block' : 'none';
+}
+
+async function sendAdminChatMessage() {
+  const me = getCurrentUser();
+  if (!me || me.role !== 'admin') return;
+  const targetInput = document.getElementById('admin-chat-target').value.trim();
+  const text = document.getElementById('admin-chat-text').value.trim();
+  const statusEl = document.getElementById('admin-chat-status');
+  if (!text) {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'Enter a message.';
+    return;
+  }
+
+  let remoteUsers = {};
+  try {
+    remoteUsers = (await dbGet('users')) || {};
+    remoteUsersCache = remoteUsers;
+  } catch {}
+
+  const pool = [...Object.values(remoteUsers), ...getUsers()];
+  const q = targetInput.toLowerCase();
+  const matched = q
+    ? pool.find(u => u && (
+        String(u.id || '').toLowerCase() === q ||
+        String(u.username || '').toLowerCase() === q
+      ))
+    : me;
+
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const msg = {
+    author: matched ? matched.username : (targetInput || me.username),
+    authorEmail: matched ? normalizeEmail(matched.email) : '',
+    authorId: matched ? matched.id : targetInput,
+    isAdmin: matched ? matched.role === 'admin' : true,
+    text,
+    time: hh + ':' + mm,
+    ts: Date.now()
+  };
+
+  try {
+    await dbPush('chat', msg);
+    statusEl.style.color = '#4ade80';
+    statusEl.textContent = `Sent as ${msg.author}${msg.authorId ? ' (' + msg.authorId + ')' : ''}.`;
+    document.getElementById('admin-chat-text').value = '';
+    if (document.getElementById('chat-messages')) fetchAndRenderChat();
+  } catch (e) {
+    console.warn('Admin chat send error:', e);
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'Failed to send message.';
+  }
 }
 
 async function applyBanAction(shouldBan) {
