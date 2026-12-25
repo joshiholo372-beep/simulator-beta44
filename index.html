@@ -483,6 +483,13 @@
 </div>
 
 <script>
+// Einmaliger Reset - nach erfolgreichem Test wieder entfernen!
+if (!localStorage.getItem('reset_v2')) {
+  localStorage.clear();
+  sessionStorage.clear();
+  localStorage.setItem('reset_v2', 'done');
+}
+
 const STORAGE_USERS = 'simbeta_users_v2';
 const STORAGE_SESSION = 'simbeta_session_v2';
 
@@ -534,7 +541,7 @@ function renderRichText(container, text) {
     const lower = token.toLowerCase();
 
     if (lower.startsWith('<color=')) {
-      const col = parts[++i]; i += 0;
+      const col = parts[++i];
       stack.push({ type: 'color', val: col });
       continue;
     }
@@ -550,7 +557,6 @@ function renderRichText(container, text) {
     if (lower === '<i>') { stack.push({ type: 'italic' }); continue; }
     if (lower === '</i>') { stack = stack.filter(s => s.type !== 'italic'); continue; }
 
-    // Skip captured regex group values when not preceded by tag start
     const span = document.createElement('span');
     span.textContent = token;
     stack.forEach(s => {
