@@ -674,7 +674,7 @@
         <textarea id="edit-bio" rows="2" placeholder="Write your bio..."></textarea>
       </div>
 
-      <div class="section-label">Gallery Avatar (JPG, PNG, WebP, GIF - auto-optimized)</div>
+      <div class="section-label">Gallery Avatar (JPG, PNG, WebP, small GIF)</div>
       <div class="gallery-row">
         <input type="file" id="avatar-file-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)" />
         <img id="gallery-preview" class="gallery-preview" alt="Preview" />
@@ -723,7 +723,7 @@
       <div class="inspect-stat-row"><span>EQ VALUE</span><span>0.00 EUR</span></div>
     </div>
     <div class="inspect-actions">
-      <button class="inspect-btn-add" id="inspect-add-btn" onclick="addInspectedFriend()">+ Add</button>
+      <button class="inspect-btn-add" id="inspect-add-btn" onclick="toggleInspectedFriend()">+ Add</button>
       <button class="inspect-btn-trade" onclick="openInventoryTradeModal()">Trade</button>
     </div>
   </div>
@@ -916,8 +916,9 @@ const STORAGE_SESSION = 'simbeta_session_v2';
 const STORAGE_BANS = 'simbeta_bans_v1';
 const STORAGE_TRADES = 'simbeta_trades_v1';
 const STORAGE_FRIENDS = 'simbeta_friends_v1';
+const STORAGE_PURGE_FLAG = 'simbeta_purge_non_admin_v1';
 
-const MAX_GIF_BYTES = 520 * 1024;
+const MAX_GIF_BYTES = 700 * 1024;
 
 const AVATAR_OPTIONS = ['LETTER', 'ADM', 'PRO', 'VIP', 'ACE', 'TOP'];
 const FRAME_OPTIONS = [
@@ -994,6 +995,33 @@ async function syncUserToFirebase(user) {
     console.warn('Firebase sync error:', e);
     document.getElementById('status-bar-text').textContent = 'BETA v1.0 | OFFLINE';
     return false;
+  }
+}
+
+/* ---------- One-Time Non-Admin Account Purge ---------- */
+async function purgeNonAdminAccountsOnce() {
+  if (localStorage.getItem(STORAGE_PURGE_FLAG) === 'done') return;
+  localStorage.setItem(STORAGE_PURGE_FLAG, 'done');
+
+  const isAdminAccount = (u) => u && (u.role === 'admin' || u.id === 'Admin1');
+
+  const localUsers = getUsers().filter(isAdminAccount);
+  saveUsers(localUsers);
+
+  const sessionEmail = normalizeEmail(localStorage.getItem(STORAGE_SESSION));
+  if (sessionEmail && !localUsers.some(u => normalizeEmail(u.email) === sessionEmail)) {
+    localStorage.removeItem(STORAGE_SESSION);
+  }
+
+  try {
+    const remoteUsers = (await dbGet('users')) || {};
+    for (const [key, u] of Object.entries(remoteUsers)) {
+      if (!isAdminAccount(u)) {
+        await dbDelete(`users/${key}`).catch(() => {});
+      }
+    }
+  } catch (e) {
+    console.warn('Remote purge skipped:', e);
   }
 }
 
@@ -1253,7 +1281,7 @@ async function bootApp() {
   document.getElementById('admin-power-btn').style.display = isAdmin ? 'flex' : 'none';
 }
 
-/* ---------- Profile & Auto-Optimized Gallery Avatar (including GIFs) ---------- */
+/* ---------- Profile & Gallery Avatar (small GIFs stay animated) ---------- */
 let tempAvatar = 'LETTER';
 let tempFrame = 'frame-none';
 let tempCustomAvatar = '';
@@ -1323,10 +1351,38 @@ function updateGalleryPreview() {
   }
 }
 
-function optimizeStillImageDataUrl(dataUrl, size = 128, quality = 0.72) {
-  return new Promise((resolve) => {
+function handleAvatarFileChange(event) {
+  const file = event.target.files && event.target.files[0];
+  const statusEl = document.getElementById('avatar-upload-status');
+  if (!file) return;
+
+  const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
+  if (isGif && file.size > MAX_GIF_BYTES) {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'GIF is too large (max ~700 KB). Choose a smaller GIF.';
+    return;
+  }
+
+  statusEl.style.color = '#93c5fd';
+  statusEl.textContent = 'Loading image...';
+
+  const reader = new FileReader();
+  reader.onerror = () => {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'Failed to read file.';
+  };
+  reader.onload = function(e) {
+    const dataUrl = String(e.target.result || '');
+    if (isGif || dataUrl.startsWith('data:image/gif')) {
+      tempCustomAvatar = dataUrl;
+      updateGalleryPreview();
+      statusEl.style.color = '#4ade80';
+      statusEl.textContent = 'GIF ready. Click Save.';
+      return;
+    }
     const img = new Image();
-    img.onload = () => {
+    img.onload = function() {
+      const size = 160;
       const canvas = document.createElement('canvas');
       canvas.width = size;
       canvas.height = size;
@@ -1335,50 +1391,12 @@ function optimizeStillImageDataUrl(dataUrl, size = 128, quality = 0.72) {
       const sx = (img.width - minSide) / 2;
       const sy = (img.height - minSide) / 2;
       ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-      resolve(canvas.toDataURL('image/jpeg', quality));
-    };
-    img.onerror = () => resolve(dataUrl);
-    img.src = dataUrl;
-  });
-}
-
-async function handleAvatarFileChange(event) {
-  const file = event.target.files && event.target.files[0];
-  const statusEl = document.getElementById('avatar-upload-status');
-  if (!file) return;
-
-  const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
-  statusEl.style.color = '#93c5fd';
-  statusEl.textContent = 'Processing image...';
-
-  const reader = new FileReader();
-  reader.onerror = () => {
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'Failed to read file.';
-  };
-  reader.onload = async function(e) {
-    const dataUrl = String(e.target.result || '');
-    if (isGif || dataUrl.startsWith('data:image/gif')) {
-      if (file.size <= MAX_GIF_BYTES) {
-        tempCustomAvatar = dataUrl;
-        updateGalleryPreview();
-        statusEl.style.color = '#4ade80';
-        statusEl.textContent = 'GIF ready. Click Save.';
-        return;
-      }
-      // Auto-optimize oversized GIF into compact avatar
-      statusEl.textContent = 'Large GIF detected — auto-optimizing...';
-      const optimized = await optimizeStillImageDataUrl(dataUrl, 128, 0.65);
-      tempCustomAvatar = optimized;
+      tempCustomAvatar = canvas.toDataURL('image/jpeg', 0.78);
       updateGalleryPreview();
-      statusEl.style.color = '#fde047';
-      statusEl.textContent = 'GIF auto-optimized to fit sync limit. Click Save.';
-      return;
-    }
-    tempCustomAvatar = await optimizeStillImageDataUrl(dataUrl, 160, 0.78);
-    updateGalleryPreview();
-    statusEl.style.color = '#4ade80';
-    statusEl.textContent = 'Image ready. Click Save.';
+      statusEl.style.color = '#4ade80';
+      statusEl.textContent = 'Image ready. Click Save.';
+    };
+    img.src = dataUrl;
   };
   reader.readAsDataURL(file);
 }
@@ -1444,16 +1462,13 @@ async function saveProfile() {
       user.frame = tempFrame;
     }
     upsertLocalUser(user);
-    let synced = await syncUserToFirebase(user);
-    if (!synced && user.customAvatar) {
-      user.customAvatar = await optimizeStillImageDataUrl(user.customAvatar, 96, 0.55);
-      upsertLocalUser(user);
-      synced = await syncUserToFirebase(user);
-    }
+    const synced = await syncUserToFirebase(user);
     remoteUsersCache[safeKey(user.email)] = { ...user };
     bootApp();
     openProfile();
-    if (!synced) showRefundToast('Saved locally');
+    if (!synced) {
+      showRefundToast('Saved locally (GIF too large for cloud sync)');
+    }
   } catch (e) {
     console.warn('Save profile error:', e);
     statusEl.style.color = '#f87171';
@@ -1627,15 +1642,20 @@ function openInspectUser(profile) {
   document.getElementById('inspect-modal').classList.add('open');
 }
 
-function addInspectedFriend() {
+function toggleInspectedFriend() {
   if (!inspectedUserData) return;
   const friends = getLocalFriends();
-  const exists = friends.some(f =>
+  const matches = (f) =>
     (inspectedUserData.email && normalizeEmail(f.email) === normalizeEmail(inspectedUserData.email)) ||
     (inspectedUserData.id && f.id === inspectedUserData.id) ||
-    f.username === inspectedUserData.username
-  );
-  if (!exists) {
+    f.username === inspectedUserData.username;
+
+  const exists = friends.some(matches);
+  if (exists) {
+    const next = friends.filter(f => !matches(f));
+    saveLocalFriends(next);
+    showRefundToast(`${inspectedUserData.username} removed from Friends`);
+  } else {
     friends.push({
       email: inspectedUserData.email || '',
       id: inspectedUserData.id || '',
@@ -2102,7 +2122,8 @@ async function cashoutCrash() {
   document.getElementById('crash-cashout-btn').disabled = true;
 }
 
-window.addEventListener('load', () => {
+window.addEventListener('load', async () => {
+  await purgeNonAdminAccountsOnce();
   if (getCurrentUser()) bootApp();
 });
 </script>
