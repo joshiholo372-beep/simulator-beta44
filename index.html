@@ -223,6 +223,9 @@
     border: none; color: #cbd5e1; font-size: 22px; font-weight: 800; cursor: pointer;
   }
   .profile-grid { display: grid; grid-template-columns: 180px 1fr; gap: 16px; }
+  .profile-meta-dates {
+    margin-top: 6px; font-size: 10px; color: #94a3b8; text-align: center; line-height: 1.45;
+  }
   .bio-box {
     background: #ffffff; color: #111827; padding: 10px 12px;
     border-radius: 6px; min-height: 58px; font-size: 13px; margin: 8px 0;
@@ -240,7 +243,7 @@
   }
   .pick-item.selected { border-color: #fde047; }
 
-  /* Social Drawer (Screenshot Layout) */
+  /* Social Drawer */
   .social-tabs { display: flex; border-bottom: 2px solid #355070; margin-bottom: 10px; }
   .social-tab {
     flex: 1; text-align: center; padding: 9px; font-weight: 800; font-size: 13px;
@@ -248,7 +251,7 @@
   }
   .social-tab.active { color: #fff; background: #2e4a6e; border-bottom: 2px solid #38bdf8; }
   .chat-banner {
-    background: #4a3b14; color: #fde68a; border: 1px solid #85681d;
+    background: #133b2e; color: #bbf7d0; border: 1px solid #22c55e;
     border-radius: 4px; padding: 6px 10px; font-size: 11px; margin-bottom: 10px;
   }
   .chat-layout {
@@ -271,8 +274,8 @@
   .globe-img {
     width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
   }
-  .chat-main { display: flex; flex-direction: column; justify-content: space-between; }
-  .chat-messages { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .chat-main { display: flex; flex-direction: column; justify-content: space-between; max-height: 300px; }
+  .chat-messages { padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; flex: 1; }
   .msg-row { display: flex; align-items: flex-start; gap: 10px; }
   .msg-avatar {
     width: 38px; height: 38px; border-radius: 50%;
@@ -285,8 +288,8 @@
     padding: 8px 12px; display: flex; justify-content: space-between; gap: 12px;
   }
   .msg-author { font-weight: 800; font-size: 13px; margin-bottom: 2px; }
-  .msg-text { font-size: 12px; color: #334155; }
-  .msg-time { font-size: 11px; color: #64748b; }
+  .msg-text { font-size: 12px; color: #334155; word-break: break-word; }
+  .msg-time { font-size: 11px; color: #64748b; white-space: nowrap; }
   .chat-input-bar {
     display: flex; background: #ffffff; border-top: 1px solid #cbd5e1;
   }
@@ -314,9 +317,9 @@
     width: 130px; padding: 8px 10px; border-radius: 6px; border: 1px solid #475569;
     background: #0f1724; color: #fff; font-weight: 700;
   }
-  .member-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .member-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
   .member-item {
-    display: flex; justify-content: space-between; padding: 8px 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px;
     background: rgba(15,23,42,0.5); border-radius: 6px; font-size: 12px;
   }
 </style>
@@ -367,7 +370,7 @@
     <div class="top-center">
       <div class="xp-bar">
         <div class="xp-fill"></div>
-        <div class="xp-text">BETA v1.0 | OFFLINE</div>
+        <div class="xp-text" id="status-bar-text">BETA v1.0 | ONLINE</div>
       </div>
     </div>
 
@@ -432,6 +435,10 @@
         <div style="display:flex; flex-direction:column; align-items:center;">
           <div class="avatar-wrap frame-none" id="prof-avatar" style="width:92px; height:92px; font-size:36px;">A</div>
           <div style="margin-top:8px; font-size:11px; color:#94a3b8;" id="prof-role-label">User</div>
+          <div class="profile-meta-dates">
+            <div id="prof-joined">Joined —</div>
+            <div id="prof-lastseen">Last Seen: —</div>
+          </div>
         </div>
         <div>
           <div style="display:flex; align-items:center; gap:8px;">
@@ -479,7 +486,7 @@
 <!-- SOCIAL DRAWER -->
 <div class="modal-backdrop" id="social-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('social-modal')">x</button>
+    <button class="modal-close" onclick="closeModal('social-modal'); stopChatPolling();">x</button>
     <div class="social-tabs">
       <div class="social-tab active" id="tab-chat" onclick="switchSocialTab('chat')">Chat</div>
       <div class="social-tab" id="tab-friends" onclick="switchSocialTab('friends')">Friends</div>
@@ -512,7 +519,7 @@
     <button class="modal-close" onclick="closeModal('admin-modal')">x</button>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-right:24px;">
       <h3>Latest Logins &amp; Members (Admin)</h3>
-      <button class="btn btn-primary" style="padding:5px 10px; font-size:11px;" onclick="renderAdminList()">Refresh</button>
+      <button class="btn btn-primary" style="padding:5px 10px; font-size:11px;" onclick="loadAndRenderAdminUsers()">Refresh</button>
     </div>
     <div class="member-list" id="admin-member-list"></div>
   </div>
@@ -528,6 +535,10 @@
 </div>
 
 <script>
+// Firebase Realtime Database (Spark Plan - free REST API)
+// Falls beim Testen ein 404-Fehler kommt, tausche gegen: 'https://simulator-beta44-default-rtdb.firebaseio.com'
+const DB_URL = 'https://simulator-beta44-default-rtdb.europe-west1.firebasedatabase.app';
+
 const STORAGE_USERS = 'simbeta_users_v2';
 const STORAGE_SESSION = 'simbeta_session_v2';
 
@@ -548,9 +559,8 @@ const FALLBACK_GLOBE_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '</svg>'
 );
 
-let chatMessages = [
-  { author: 'Admin1', badge: 'ADMIN', text: 'Welcome to Simulator Beta global chat!', time: '12:00' }
-];
+let chatMessages = [];
+let chatPollTimer = null;
 
 let crashTimer = null;
 let crashRunning = false;
@@ -558,6 +568,54 @@ let crashMult = 1.0;
 let crashPoint = 1.0;
 let crashBet = 0;
 
+/* ---------- Firebase REST Helpers ---------- */
+async function dbGet(path) {
+  const res = await fetch(`${DB_URL}/${path}.json`);
+  if (!res.ok) throw new Error(`Firebase GET ${path}: ${res.status}`);
+  return res.json();
+}
+async function dbPut(path, data) {
+  const res = await fetch(`${DB_URL}/${path}.json`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error(`Firebase PUT ${path}: ${res.status}`);
+  return res.json();
+}
+async function dbPush(path, data) {
+  const res = await fetch(`${DB_URL}/${path}.json`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error(`Firebase POST ${path}: ${res.status}`);
+  return res.json();
+}
+function safeKey(str) {
+  return encodeURIComponent(String(str || 'user').replace(/[.#$[\]/]/g, '_'));
+}
+async function syncUserToFirebase(user) {
+  try {
+    await dbPut(`users/${safeKey(user.email)}`, user);
+    document.getElementById('status-bar-text').textContent = 'BETA v1.0 | ONLINE';
+  } catch (e) {
+    console.warn('Firebase sync error:', e);
+    document.getElementById('status-bar-text').textContent = 'BETA v1.0 | OFFLINE';
+  }
+}
+
+/* ---------- Date Formatting ---------- */
+function formatJoinedDate(ts) {
+  const d = new Date(ts || Date.now());
+  return 'Joined ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+function formatLastSeenDate(ts) {
+  const d = new Date(ts || Date.now());
+  return 'Last Seen: ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+/* ---------- Local Storage Helpers ---------- */
 function getUsers() {
   try { return JSON.parse(localStorage.getItem(STORAGE_USERS)) || []; }
   catch { return []; }
@@ -575,10 +633,14 @@ function updateUser(updated) {
   const idx = users.findIndex(u => u.email === updated.email);
   if (idx !== -1) {
     users[idx] = updated;
-    saveUsers(users);
+  } else {
+    users.push(updated);
   }
+  saveUsers(users);
+  syncUserToFirebase(updated);
 }
 
+/* ---------- Rich Text ---------- */
 function renderRichText(container, text) {
   container.innerHTML = '';
   const regex = /(<color=([a-zA-Z0-9#]+)>|<\/color>|<size=(\d+)>|<\/size>|<b>|<\/b>|<i>|<\/i>)/gi;
@@ -590,11 +652,7 @@ function renderRichText(container, text) {
     if (!token) continue;
     const lower = token.toLowerCase();
 
-    if (lower.startsWith('<color=')) {
-      const col = parts[++i];
-      stack.push({ type: 'color', val: col });
-      continue;
-    }
+    if (lower.startsWith('<color=')) { stack.push({ type: 'color', val: parts[++i] }); continue; }
     if (lower === '</color>') { stack = stack.filter(s => s.type !== 'color'); continue; }
     if (lower.startsWith('<size=')) {
       const sz = Math.min(32, Math.max(10, parseInt(parts[++i], 10) || 14));
@@ -619,7 +677,8 @@ function renderRichText(container, text) {
   }
 }
 
-function handleAuth(mode) {
+/* ---------- Auth ---------- */
+async function handleAuth(mode) {
   const email = document.getElementById('auth-email').value.trim().toLowerCase();
   const pass = document.getElementById('auth-pass').value;
   const err = document.getElementById('auth-error');
@@ -628,13 +687,23 @@ function handleAuth(mode) {
   if (!email || !email.includes('@')) { err.textContent = 'Please enter a valid email.'; return; }
   if (!pass || pass.length < 3) { err.textContent = 'Password must be at least 3 characters.'; return; }
 
-  const users = getUsers();
-  const existing = users.find(u => u.email === email);
+  let users = getUsers();
+  let remoteUser = null;
+  let allRemoteUsers = {};
+
+  try {
+    allRemoteUsers = (await dbGet('users')) || {};
+    remoteUser = allRemoteUsers[safeKey(email)] || null;
+  } catch (e) {
+    console.warn('Could not reach Firebase on auth, using local fallback:', e);
+  }
+
+  let existing = remoteUser || users.find(u => u.email === email);
 
   if (mode === 'login') {
     if (!existing || existing.pass !== pass) { err.textContent = 'Invalid email or password.'; return; }
     existing.lastLogin = Date.now();
-    saveUsers(users);
+    updateUser(existing);
     localStorage.setItem(STORAGE_SESSION, email);
     bootApp();
     return;
@@ -643,13 +712,14 @@ function handleAuth(mode) {
   if (existing) {
     if (existing.pass !== pass) { err.textContent = 'Email already exists (wrong password).'; return; }
     existing.lastLogin = Date.now();
-    saveUsers(users);
+    updateUser(existing);
     localStorage.setItem(STORAGE_SESSION, email);
     bootApp();
     return;
   }
 
-  const num = users.length + 1;
+  const remoteCount = Object.keys(allRemoteUsers).length;
+  const num = Math.max(users.length, remoteCount) + 1;
   const isAdmin = num === 1;
   const newUser = {
     email,
@@ -667,11 +737,13 @@ function handleAuth(mode) {
   };
   users.push(newUser);
   saveUsers(users);
+  await syncUserToFirebase(newUser);
   localStorage.setItem(STORAGE_SESSION, email);
   bootApp();
 }
 
 function logout() {
+  stopChatPolling();
   localStorage.removeItem(STORAGE_SESSION);
   document.getElementById('app').style.display = 'none';
   document.getElementById('auth-screen').style.display = 'flex';
@@ -697,13 +769,14 @@ function bootApp() {
   applyAvatar(document.getElementById('top-avatar'), user);
   renderRichText(document.getElementById('top-username'), user.username);
   document.getElementById('top-id').textContent = user.id;
-  document.getElementById('top-coins').textContent = user.coins.toLocaleString('en-US');
+  document.getElementById('top-coins').textContent = (user.coins || 0).toLocaleString('en-US');
 
   const isAdmin = user.role === 'admin';
   document.getElementById('top-badge').style.display = isAdmin ? 'inline-block' : 'none';
   document.getElementById('admin-tool-btn').style.display = isAdmin ? 'flex' : 'none';
 }
 
+/* ---------- Profile ---------- */
 function openProfile() {
   const user = getCurrentUser();
   if (!user) return;
@@ -711,9 +784,13 @@ function openProfile() {
   renderRichText(document.getElementById('prof-username'), user.username);
   renderRichText(document.getElementById('prof-bio'), user.bio || '');
   document.getElementById('prof-id').textContent = user.id;
-  document.getElementById('prof-coins').textContent = '$ ' + user.coins.toLocaleString('en-US');
+  document.getElementById('prof-coins').textContent = '$ ' + (user.coins || 0).toLocaleString('en-US');
   document.getElementById('prof-role-label').textContent = user.role === 'admin' ? 'Admin Account' : 'Standard User';
   document.getElementById('prof-badge').style.display = user.role === 'admin' ? 'inline-block' : 'none';
+
+  document.getElementById('prof-joined').textContent = formatJoinedDate(user.createdAt);
+  document.getElementById('prof-lastseen').textContent = formatLastSeenDate(user.lastLogin || user.createdAt);
+
   toggleEditProfile(false);
   document.getElementById('profile-modal').classList.add('open');
 }
@@ -800,15 +877,43 @@ function saveProfile() {
   openProfile();
 }
 
+/* ---------- Live Chat (Firebase) ---------- */
 function openSocial() {
   switchSocialTab('chat');
   document.getElementById('social-modal').classList.add('open');
+}
+
+function startChatPolling() {
+  stopChatPolling();
+  fetchAndRenderChat();
+  chatPollTimer = setInterval(fetchAndRenderChat, 3000);
+}
+function stopChatPolling() {
+  if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
+}
+
+async function fetchAndRenderChat() {
+  try {
+    const data = await dbGet('chat');
+    if (data) {
+      chatMessages = Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0)).slice(-50);
+    } else {
+      chatMessages = [];
+    }
+    renderChatMessages();
+  } catch (e) {
+    console.warn('Chat fetch error:', e);
+  }
 }
 
 function renderChatMessages() {
   const container = document.getElementById('chat-messages');
   if (!container) return;
   container.innerHTML = '';
+  if (chatMessages.length === 0) {
+    container.innerHTML = '<div style="font-size:12px;color:#94a3b8;text-align:center;margin-top:40px;">No messages yet. Say hi!</div>';
+    return;
+  }
   chatMessages.forEach(m => {
     const row = document.createElement('div');
     row.className = 'msg-row';
@@ -823,7 +928,7 @@ function renderChatMessages() {
     const left = document.createElement('div');
     const author = document.createElement('div');
     author.className = 'msg-author';
-    author.textContent = m.author;
+    author.textContent = m.author + (m.isAdmin ? ' [ADMIN]' : '');
     const text = document.createElement('div');
     text.className = 'msg-text';
     text.textContent = m.text;
@@ -832,7 +937,7 @@ function renderChatMessages() {
 
     const time = document.createElement('div');
     time.className = 'msg-time';
-    time.textContent = m.time;
+    time.textContent = m.time || '';
 
     bubble.appendChild(left);
     bubble.appendChild(time);
@@ -840,9 +945,10 @@ function renderChatMessages() {
     row.appendChild(bubble);
     container.appendChild(row);
   });
+  container.scrollTop = container.scrollHeight;
 }
 
-function sendLocalChat() {
+async function sendLiveChat() {
   const input = document.getElementById('chat-input');
   if (!input) return;
   const val = input.value.trim();
@@ -851,13 +957,22 @@ function sendLocalChat() {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, '0');
   const mm = String(now.getMinutes()).padStart(2, '0');
-  chatMessages.push({
+  const msg = {
     author: user ? user.username : 'Player',
+    isAdmin: user ? user.role === 'admin' : false,
     text: val,
-    time: hh + ':' + mm
-  });
+    time: hh + ':' + mm,
+    ts: Date.now()
+  };
   input.value = '';
-  renderChatMessages();
+  try {
+    await dbPush('chat', msg);
+    fetchAndRenderChat();
+  } catch (e) {
+    console.warn('Chat send error:', e);
+    chatMessages.push(msg);
+    renderChatMessages();
+  }
 }
 
 function switchSocialTab(tab) {
@@ -867,36 +982,40 @@ function switchSocialTab(tab) {
   const box = document.getElementById('social-content');
   if (tab === 'chat') {
     box.innerHTML = `
-      <div class="chat-banner">Real-time Chat - In Work (Offline Mode / Firebase required). Local preview messages below.</div>
+      <div class="chat-banner">Live Global Chat connected to Firebase Realtime Database.</div>
       <div class="chat-layout">
         <div class="channel-rail">
           <div class="channel-label">Channel:</div>
-          <button class="globe-btn" title="Global Chat" onclick="renderChatMessages()">
+          <button class="globe-btn" title="Global Chat" onclick="fetchAndRenderChat()">
             <img class="globe-img" src="./globe.png" alt="Global" onerror="this.onerror=null;this.src=FALLBACK_GLOBE_SVG;" />
           </button>
         </div>
         <div class="chat-main">
           <div class="chat-messages" id="chat-messages"></div>
           <div class="chat-input-bar">
-            <input type="text" id="chat-input" placeholder="Type message... (local preview)" onkeydown="if(event.key==='Enter')sendLocalChat()" />
-            <button class="chat-send-btn" onclick="sendLocalChat()">&gt;</button>
+            <input type="text" id="chat-input" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendLiveChat()" />
+            <button class="chat-send-btn" onclick="sendLiveChat()">&gt;</button>
           </div>
         </div>
       </div>
     `;
-    document.querySelector('.globe-img').src = './globe.png';
-    document.querySelector('.globe-img').onerror = function() {
+    const img = document.querySelector('.globe-img');
+    img.src = './globe.png';
+    img.onerror = function() {
       this.onerror = null;
       this.src = FALLBACK_GLOBE_SVG;
     };
-    renderChatMessages();
+    startChatPolling();
   } else if (tab === 'friends') {
+    stopChatPolling();
     box.innerHTML = '<div class="placeholder-box"><h3>Friends List - In Progress</h3><p style="font-size:12px;margin-top:6px;">Online friends sync is coming in a future update.</p></div>';
   } else {
+    stopChatPolling();
     box.innerHTML = '<div class="placeholder-box"><h3>Trades - In Progress</h3><p style="font-size:12px;margin-top:6px;">Trading will be enabled once skins and multiplayer are added.</p></div>';
   }
 }
 
+/* ---------- Modals & Admin Tool ---------- */
 function openEQ() {
   openInfoModal('Equipment (EQ)', 'Your inventory is empty. Cases and skins are currently in progress.');
 }
@@ -910,23 +1029,41 @@ function closeModal(id) {
 }
 
 function openAdminTool() {
-  renderAdminList();
+  loadAndRenderAdminUsers();
   document.getElementById('admin-modal').classList.add('open');
 }
-function renderAdminList() {
+
+async function loadAndRenderAdminUsers() {
   const list = document.getElementById('admin-member-list');
-  const users = getUsers().slice().sort((a, b) => (b.lastLogin || 0) - (a.lastLogin || 0));
+  list.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Loading from Firebase...</div>';
+  let users = [];
+  try {
+    const data = await dbGet('users');
+    users = data ? Object.values(data) : getUsers();
+  } catch (e) {
+    console.warn('Admin fetch error, falling back to local:', e);
+    users = getUsers();
+  }
+  users.sort((a, b) => (b.lastLogin || 0) - (a.lastLogin || 0));
   list.innerHTML = '';
   users.forEach(u => {
     const row = document.createElement('div');
     row.className = 'member-item';
-    const dt = new Date(u.lastLogin || u.createdAt).toLocaleString();
-    row.innerHTML = `<span><strong>${u.id}</strong> - ${u.username.replace(/</g,'&lt;')}</span><span style="color:#94a3b8;">${dt}</span>`;
+    const dt = new Date(u.lastLogin || u.createdAt || Date.now()).toLocaleString();
+    const safeName = String(u.username || '').replace(/</g, '&lt;');
+    const safeEmail = String(u.email || 'no email').replace(/</g, '&lt;');
+    row.innerHTML = `
+      <div>
+        <div><strong>${u.id || 'User'}</strong> - ${safeName}</div>
+        <div style="font-size:11px; color:#38bdf8;">${safeEmail}</div>
+      </div>
+      <span style="color:#94a3b8; font-size:11px; white-space:nowrap;">${dt}</span>
+    `;
     list.appendChild(row);
   });
 }
 
-/* Crash Minigame */
+/* ---------- Crash Minigame ---------- */
 function openCrash() {
   document.getElementById('crash-modal').classList.add('open');
 }
