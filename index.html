@@ -510,7 +510,7 @@
     <div class="nav-group right">
       <button class="nav-btn" onclick="openInfoModal('Leaderboards', 'Leaderboards are currently in progress.')"><span>RANKS</span>Leaderboards</button>
       <button class="nav-btn" onclick="openInfoModal('Options', 'Options are currently in progress.')"><span>SETUP</span>Options</button>
-      <button class="nav-btn" id="admin-tool-btn" style="display:none; color:#f5b942;" onclick="openAdminTool()"><span>ADMIN</span>Latest Logins</button>
+      <button class="nav-btn" id="admin-tool-btn" style="display:none; color:#f5b942;" onclick="openAdminTool()"><span>ADMIN</span>Account Creation</button>
       <button class="nav-btn" id="admin-power-btn" style="display:none; color:#38bdf8;" onclick="openPowerTool()"><span>ADMIN</span>Power Tool</button>
       <button class="chat-launch-btn" onclick="openSocial()">Chat &amp; Friends</button>
     </div>
@@ -556,7 +556,7 @@
         <textarea id="edit-bio" rows="2" placeholder="Write your bio..."></textarea>
       </div>
 
-      <div class="section-label">Gallery Avatar</div>
+      <div class="section-label">Gallery Avatar (JPG, PNG, WebP, GIF)</div>
       <div class="gallery-row">
         <input type="file" id="avatar-file-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)" />
         <img id="gallery-preview" class="gallery-preview" alt="Preview" />
@@ -617,7 +617,7 @@
   <div class="modal">
     <button class="modal-close" onclick="closeModal('admin-modal')">x</button>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-right:24px;">
-      <h3>Latest Logins &amp; Members (Admin)</h3>
+      <h3>Account Creation Order (First to Latest)</h3>
       <button class="btn btn-primary" style="padding:5px 10px; font-size:11px;" onclick="loadAndRenderAdminUsers()">Refresh</button>
     </div>
     <div class="member-list" id="admin-member-list"></div>
@@ -1026,7 +1026,7 @@ async function bootApp() {
   document.getElementById('admin-power-btn').style.display = isAdmin ? 'flex' : 'none';
 }
 
-/* ---------- Profile & Gallery Avatar ---------- */
+/* ---------- Profile & Gallery Avatar (including GIFs) ---------- */
 let tempAvatar = 'LETTER';
 let tempFrame = 'frame-none';
 let tempCustomAvatar = '';
@@ -1099,6 +1099,13 @@ function handleAvatarFileChange(event) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = function(e) {
+    const dataUrl = String(e.target.result || '');
+    // Keep animated GIFs intact without flattening them through canvas
+    if (file.type === 'image/gif' || dataUrl.startsWith('data:image/gif')) {
+      tempCustomAvatar = dataUrl;
+      updateGalleryPreview();
+      return;
+    }
     const img = new Image();
     img.onload = function() {
       const size = 160;
@@ -1113,7 +1120,7 @@ function handleAvatarFileChange(event) {
       tempCustomAvatar = canvas.toDataURL('image/jpeg', 0.78);
       updateGalleryPreview();
     };
-    img.src = e.target.result;
+    img.src = dataUrl;
   };
   reader.readAsDataURL(file);
 }
@@ -1430,7 +1437,7 @@ function openAdminTool() {
 
 async function loadAndRenderAdminUsers() {
   const list = document.getElementById('admin-member-list');
-  list.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Loading from Firebase...</div>';
+  list.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Loading accounts...</div>';
   let users = [];
   try {
     const data = await dbGet('users');
@@ -1439,18 +1446,18 @@ async function loadAndRenderAdminUsers() {
     console.warn('Admin fetch error, falling back to local:', e);
     users = getUsers();
   }
-  users.sort((a, b) => (b.lastLogin || 0) - (a.lastLogin || 0));
+  users.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
   list.innerHTML = '';
-  users.forEach(u => {
+  users.forEach((u, idx) => {
     const row = document.createElement('div');
     row.className = 'member-item';
-    const dt = new Date(u.lastLogin || u.createdAt || Date.now()).toLocaleString();
+    const createdDt = new Date(u.createdAt || Date.now()).toLocaleString();
     row.innerHTML = `
       <div>
-        <div><strong>${escapeHtml(u.id || 'User')}</strong> - ${escapeHtml(u.username || '')}</div>
+        <div><strong>#${idx + 1} ${escapeHtml(u.id || 'User')}</strong> - ${escapeHtml(u.username || '')}</div>
         <div style="font-size:11px; color:#38bdf8;">${escapeHtml(u.email || 'no email')}</div>
       </div>
-      <span style="color:#94a3b8; font-size:11px; white-space:nowrap;">${dt}</span>
+      <span style="color:#94a3b8; font-size:11px; white-space:nowrap;">Created: ${createdDt}</span>
     `;
     list.appendChild(row);
   });
