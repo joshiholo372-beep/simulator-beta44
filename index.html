@@ -188,7 +188,7 @@
     font-size: 11px; font-weight: 800; color: #e2e8f0; gap: 4px; opacity: 0.7;
   }
 
-  /* Bottom Bar - never clips on wide desktop or narrow landscape */
+  /* Bottom Bar */
   .bottombar {
     min-height: clamp(54px, 7.5vh, 66px); background: var(--bg-header);
     border-top: 2px solid #2b425f;
@@ -412,7 +412,7 @@
     border-radius: 8px; padding: 30px 16px; text-align: center; color: #cbd5e1;
   }
 
-  /* Compact Friends Grid (Case-Opener small avatar + name below) */
+  /* Compact Friends Grid */
   .friends-grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
     gap: 10px; padding: 6px 2px;
@@ -440,7 +440,7 @@
     border-radius: 3px; padding: 1px 4px; cursor: pointer;
   }
 
-  /* Trade Cards - Case Opener flat table style */
+  /* Trade Cards */
   .trade-card {
     display: grid; grid-template-columns: 1fr 1fr 132px;
     background: #2f69a8; border: 2px solid #7ea9d4;
@@ -718,7 +718,7 @@
   </div>
 </div>
 
-<!-- INSPECTED USER PROFILE MODAL (Image 1 Layout, No Block/Report) -->
+<!-- INSPECTED USER PROFILE MODAL -->
 <div class="modal-backdrop" id="inspect-modal">
   <div class="inspect-modal">
     <button class="modal-close" onclick="closeModal('inspect-modal')">x</button>
@@ -1017,9 +1017,15 @@ function safeKey(str) {
   return encodeURIComponent(normalizeEmail(str).replace(/[.#$[\]/]/g, '_'));
 }
 async function syncUserToFirebase(user) {
-  const clean = { ...user, email: normalizeEmail(user.email) };
+  const clean = {
+    ...user,
+    email: normalizeEmail(user.email),
+    coins: Number(user.coins ?? 0),
+    updatedAt: Number(user.updatedAt || Date.now())
+  };
   try {
     await dbPut(`users/${safeKey(clean.email)}`, clean);
+    remoteUsersCache[safeKey(clean.email)] = clean;
     document.getElementById('status-bar-text').textContent = 'BETA v1.0 | ONLINE';
     return true;
   } catch (e) {
@@ -1053,8 +1059,29 @@ function getCurrentUser() {
   if (!email) return null;
   return getUsers().find(u => normalizeEmail(u.email) === email) || null;
 }
+function mergeUserStates(localU, remoteU) {
+  if (!localU) return remoteU ? { ...remoteU } : null;
+  if (!remoteU) return { ...localU };
+  const localTs = Number(localU.updatedAt || localU.lastLogin || localU.createdAt || 0);
+  const remoteTs = Number(remoteU.updatedAt || remoteU.lastLogin || remoteU.createdAt || 0);
+  const base = remoteTs > localTs ? { ...localU, ...remoteU } : { ...remoteU, ...localU };
+  return {
+    ...base,
+    email: normalizeEmail(base.email || localU.email || remoteU.email),
+    pass: localU.pass || remoteU.pass,
+    coins: remoteTs > localTs ? Number(remoteU.coins ?? localU.coins ?? 0) : Number(localU.coins ?? remoteU.coins ?? 0),
+    createdAt: Math.min(Number(localU.createdAt || Date.now()), Number(remoteU.createdAt || Date.now())),
+    lastLogin: Math.max(Number(localU.lastLogin || 0), Number(remoteU.lastLogin || 0)),
+    updatedAt: Math.max(localTs, remoteTs)
+  };
+}
 function upsertLocalUser(user) {
-  const clean = { ...user, email: normalizeEmail(user.email) };
+  const clean = {
+    ...user,
+    email: normalizeEmail(user.email),
+    coins: Number(user.coins ?? 0),
+    updatedAt: Number(user.updatedAt || Date.now())
+  };
   const users = getUsers();
   const idx = users.findIndex(u => normalizeEmail(u.email) === clean.email);
   if (idx !== -1) users[idx] = { ...users[idx], ...clean };
@@ -1063,7 +1090,12 @@ function upsertLocalUser(user) {
   return clean;
 }
 async function updateUser(updated) {
-  const clean = upsertLocalUser(updated);
+  const stamped = {
+    ...updated,
+    coins: Number(updated.coins ?? 0),
+    updatedAt: Date.now()
+  };
+  const clean = upsertLocalUser(stamped);
   return await syncUserToFirebase(clean);
 }
 
@@ -1181,14 +1213,17 @@ async function handleAuth(mode) {
       err.textContent = 'Invalid email or password.';
       return;
     }
-    const merged = { ...(localUser || {}), ...candidate, email, pass };
+    const merged = mergeUserStates(localUser, remoteUser) || { ...candidate, email, pass };
+    merged.pass = pass;
     const ban = await findBanForUser(merged);
     if (ban) { err.textContent = `Account banned: ${ban.reason || 'Rule violation'}`; return; }
-    merged.lastLogin = Date.now();
+    const now = Date.now();
+    merged.lastLogin = now;
+    merged.updatedAt = now;
     upsertLocalUser(merged);
-    syncUserToFirebase(merged);
+    await syncUserToFirebase(merged);
     localStorage.setItem(STORAGE_SESSION, email);
-    bootApp();
+    await bootApp();
     return;
   }
 
@@ -1198,20 +1233,24 @@ async function handleAuth(mode) {
       err.textContent = 'Email already exists (wrong password).';
       return;
     }
-    const merged = { ...(localUser || {}), ...existing, email, pass };
+    const merged = mergeUserStates(localUser, remoteUser) || { ...existing, email, pass };
+    merged.pass = pass;
     const ban = await findBanForUser(merged);
     if (ban) { err.textContent = `Account banned: ${ban.reason || 'Rule violation'}`; return; }
-    merged.lastLogin = Date.now();
+    const now = Date.now();
+    merged.lastLogin = now;
+    merged.updatedAt = now;
     upsertLocalUser(merged);
-    syncUserToFirebase(merged);
+    await syncUserToFirebase(merged);
     localStorage.setItem(STORAGE_SESSION, email);
-    bootApp();
+    await bootApp();
     return;
   }
 
   const remoteCount = Object.keys(allRemoteUsers).length;
   const num = Math.max(users.length, remoteCount) + 1;
   const isAdmin = num === 1;
+  const now = Date.now();
   const newUser = {
     email,
     pass,
@@ -1224,13 +1263,14 @@ async function handleAuth(mode) {
     customAvatar: '',
     frame: 'frame-none',
     coins: 10000,
-    createdAt: Date.now(),
-    lastLogin: Date.now()
+    createdAt: now,
+    lastLogin: now,
+    updatedAt: now
   };
   upsertLocalUser(newUser);
   await syncUserToFirebase(newUser);
   localStorage.setItem(STORAGE_SESSION, email);
-  bootApp();
+  await bootApp();
 }
 
 function logout() {
@@ -1261,9 +1301,36 @@ function applyAvatar(el, user) {
   }
 }
 
+function renderTopBar(user) {
+  applyAvatar(document.getElementById('top-avatar'), user);
+  renderRichText(document.getElementById('top-username'), user.username);
+  const isAdmin = user.role === 'admin';
+  const topIdEl = document.getElementById('top-id');
+  topIdEl.textContent = user.id;
+  topIdEl.style.display = isAdmin ? 'block' : 'none';
+  document.getElementById('top-coins').textContent = Number(user.coins || 0).toLocaleString('en-US');
+
+  document.getElementById('top-badge').style.display = isAdmin ? 'inline-block' : 'none';
+  document.getElementById('admin-tool-btn').style.display = isAdmin ? 'flex' : 'none';
+  document.getElementById('admin-power-btn').style.display = isAdmin ? 'flex' : 'none';
+}
+
 async function bootApp() {
-  const user = getCurrentUser();
+  let user = getCurrentUser();
   if (!user) return;
+
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  renderTopBar(user);
+
+  try {
+    const remoteUser = await dbGet(`users/${safeKey(user.email)}`);
+    if (remoteUser) {
+      remoteUsersCache[safeKey(user.email)] = remoteUser;
+      user = mergeUserStates(user, remoteUser);
+    }
+  } catch {}
+
   const ban = await findBanForUser(user);
   if (ban) {
     logout();
@@ -1271,41 +1338,42 @@ async function bootApp() {
     return;
   }
 
-  document.getElementById('auth-screen').style.display = 'none';
-  document.getElementById('app').style.display = 'flex';
-
-  applyAvatar(document.getElementById('top-avatar'), user);
-  renderRichText(document.getElementById('top-username'), user.username);
-  const isAdmin = user.role === 'admin';
-  const topIdEl = document.getElementById('top-id');
-  topIdEl.textContent = user.id;
-  topIdEl.style.display = isAdmin ? 'block' : 'none';
-  document.getElementById('top-coins').textContent = (user.coins || 0).toLocaleString('en-US');
-
-  document.getElementById('top-badge').style.display = isAdmin ? 'inline-block' : 'none';
-  document.getElementById('admin-tool-btn').style.display = isAdmin ? 'flex' : 'none';
-  document.getElementById('admin-power-btn').style.display = isAdmin ? 'flex' : 'none';
+  const now = Date.now();
+  user.lastLogin = now;
+  user.updatedAt = Math.max(Number(user.updatedAt || 0), now);
+  user = upsertLocalUser(user);
+  renderTopBar(user);
+  syncUserToFirebase(user);
 }
 
-/* ---------- Profile & Gallery Avatar (small GIFs stay animated) ---------- */
+/* ---------- Profile & Gallery Avatar ---------- */
 let tempAvatar = 'LETTER';
 let tempFrame = 'frame-none';
 let tempCustomAvatar = '';
 
-function openProfile() {
-  const user = getCurrentUser();
+async function openProfile() {
+  let user = getCurrentUser();
   if (!user) return;
+  try {
+    const remoteUser = await dbGet(`users/${safeKey(user.email)}`);
+    if (remoteUser) {
+      remoteUsersCache[safeKey(user.email)] = remoteUser;
+      user = upsertLocalUser(mergeUserStates(user, remoteUser));
+      renderTopBar(user);
+    }
+  } catch {}
+
   applyAvatar(document.getElementById('prof-avatar'), user);
   renderRichText(document.getElementById('prof-username'), user.username);
   renderRichText(document.getElementById('prof-bio'), user.bio || '');
   document.getElementById('prof-id').textContent = user.id;
   document.getElementById('prof-id-row').style.display = user.role === 'admin' ? 'flex' : 'none';
-  document.getElementById('prof-coins').textContent = '$ ' + (user.coins || 0).toLocaleString('en-US');
+  document.getElementById('prof-coins').textContent = '$ ' + Number(user.coins || 0).toLocaleString('en-US');
   document.getElementById('prof-role-label').textContent = user.role === 'admin' ? 'Admin Account' : 'Standard User';
   document.getElementById('prof-badge').style.display = user.role === 'admin' ? 'inline-block' : 'none';
 
   document.getElementById('prof-joined').textContent = formatJoinedDate(user.createdAt);
-  document.getElementById('prof-lastseen').textContent = formatLastSeenDate(user.lastLogin || user.createdAt);
+  document.getElementById('prof-lastseen').textContent = formatLastSeenDate(user.lastLogin || Date.now());
 
   toggleEditProfile(false);
   document.getElementById('profile-modal').classList.add('open');
@@ -1467,10 +1535,12 @@ async function saveProfile() {
       user.avatar = tempAvatar;
       user.frame = tempFrame;
     }
+    const now = Date.now();
+    user.lastLogin = now;
+    user.updatedAt = now;
     upsertLocalUser(user);
     const synced = await syncUserToFirebase(user);
-    remoteUsersCache[safeKey(user.email)] = { ...user };
-    bootApp();
+    renderTopBar(user);
     openProfile();
     if (!synced) {
       showRefundToast('Saved locally (GIF too large for cloud sync)');
@@ -1627,7 +1697,7 @@ async function sendLiveChat() {
   }
 }
 
-/* ---------- Inspect User Modal (Image 1 Layout, No Block/Report) ---------- */
+/* ---------- Inspect User Modal ---------- */
 function openInspectUser(profile) {
   inspectedUserData = profile;
   const ring = document.getElementById('inspect-avatar');
@@ -1737,7 +1807,7 @@ async function submitInventoryTrade() {
   showRefundToast(`Trade sent to ${inspectedUserData.username}`);
 }
 
-/* ---------- Friends Tab (Compact Case-Opener Grid) ---------- */
+/* ---------- Friends Tab ---------- */
 function renderFriendsTab(box) {
   const friends = getLocalFriends();
   if (!friends.length) {
@@ -1898,7 +1968,7 @@ async function cancelTrade(tradeId) {
   if (currentUser && refundCoins > 0) {
     currentUser.coins = (Number(currentUser.coins) || 0) + refundCoins;
     await updateUser(currentUser);
-    bootApp();
+    renderTopBar(currentUser);
     showRefundToast(`+$${refundCoins.toLocaleString('en-US')} Coins refunded`);
   }
 
@@ -2154,7 +2224,7 @@ async function startCrash() {
   }
   user.coins -= bet;
   await updateUser(user);
-  bootApp();
+  renderTopBar(user);
 
   crashBet = bet;
   crashMult = 1.00;
@@ -2188,7 +2258,7 @@ async function cashoutCrash() {
   const user = getCurrentUser();
   user.coins += win;
   await updateUser(user);
-  bootApp();
+  renderTopBar(user);
   document.getElementById('crash-status').textContent = 'Cashed out at ' + crashMult.toFixed(2) + 'x! Won $' + win;
   document.getElementById('crash-start-btn').disabled = false;
   document.getElementById('crash-cashout-btn').disabled = true;
