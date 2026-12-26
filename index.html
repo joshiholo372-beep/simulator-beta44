@@ -375,7 +375,7 @@
 
   /* Case-Opener Inventory Trade Overlay */
   .inv-modal {
-    width: clamp(340px, 88vw, 980px); max-width: 96vw; height: 90dvh; max-height: 92dvh;
+    width: clamp(340px, 90vw, 1040px); max-width: 96vw; height: 90dvh; max-height: 92dvh;
     background: #142234; border: 2px solid #5278a6; border-radius: 8px;
     display: flex; flex-direction: column; overflow: hidden;
     box-shadow: 0 26px 80px rgba(0,0,0,0.9);
@@ -383,9 +383,9 @@
   .inv-header {
     height: 56px; background: linear-gradient(90deg, #1b314d, #2d4c73);
     border-bottom: 3px solid #e5a93c;
-    display: flex; align-items: center; justify-content: space-between; padding: 0 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 14px; gap: 10px; flex-shrink: 0;
   }
-  .inv-header-left { display: flex; align-items: center; gap: 12px; }
+  .inv-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .inv-back-btn {
     background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.35); border-radius: 6px;
     color: #fff; font-size: 20px; font-weight: 900; cursor: pointer; padding: 2px 10px;
@@ -393,18 +393,44 @@
   .inv-avatar {
     width: 40px; height: 40px; border-radius: 50%; border: 2px solid #a855f7;
     overflow: hidden; background: #1d4ed8; display: flex; align-items: center; justify-content: center;
-    font-weight: 900; color: #fff;
+    font-weight: 900; color: #fff; flex-shrink: 0;
   }
   .inv-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .inv-body { flex: 1; display: grid; grid-template-columns: 1fr clamp(210px, 28vw, 275px); overflow: hidden; }
-  .inv-grid-wrap {
-    padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    border-right: 1px solid rgba(148,163,184,0.22); overflow-y: auto;
+  .inv-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .inv-select {
+    background: #0f1724; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.4);
+    border-radius: 5px; padding: 5px 8px; font-size: 11px; font-weight: 700; outline: none;
   }
+  .inv-body { flex: 1; display: grid; grid-template-columns: 1fr clamp(220px, 28vw, 285px); overflow: hidden; }
+  .inv-grid-wrap {
+    padding: 12px; display: flex; flex-direction: column;
+    border-right: 1px solid rgba(148,163,184,0.22); overflow-y: auto; gap: 10px;
+  }
+  .inv-skin-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 9px;
+  }
+  .skin-card {
+    position: relative; border-radius: 6px; padding: 7px; cursor: pointer;
+    border: 1px solid rgba(148,163,184,0.28);
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    overflow: hidden;
+  }
+  .skin-card:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .skin-card.selected { border-color: #fde047; box-shadow: 0 0 0 2px rgba(253,224,71,0.55); }
+  .skin-card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, transparent 42%, rgba(255,255,255,0.09) 62%, transparent 100%);
+  }
+  .skin-art { height: 64px; display: flex; align-items: center; justify-content: center; }
+  .skin-weapon { font-size: 11px; font-weight: 900; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .skin-name { font-size: 10px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .skin-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 10px; font-weight: 800; }
+
   .inv-empty-box {
     border: 2px dashed rgba(148,163,184,0.38); border-radius: 8px;
-    padding: 34px 22px; text-align: center; color: #cbd5e1; width: 100%; max-width: 500px;
-    background: rgba(15,23,42,0.35);
+    padding: 34px 22px; text-align: center; color: #cbd5e1; width: 100%; max-width: 520px;
+    margin: auto; background: rgba(15,23,42,0.35);
   }
   .inv-sidebar {
     background: linear-gradient(180deg, #b88424, #8f6214); padding: 12px;
@@ -413,11 +439,13 @@
   }
   .inv-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
   .inv-slot {
-    height: 62px; background: rgba(66, 44, 6, 0.55); border: 1px solid rgba(254, 240, 138, 0.55); border-radius: 4px;
-    display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.55); font-size: 11px;
+    height: 68px; background: rgba(66, 44, 6, 0.55); border: 1px solid rgba(254, 240, 138, 0.55); border-radius: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.65); font-size: 10px; padding: 4px; text-align: center; cursor: pointer;
   }
+  .inv-slot.filled { background: rgba(15, 23, 42, 0.72); color: #fff; font-weight: 800; }
 
-  /* Social Drawer - Beveled Case-Opener Tabs (matching reference screenshot) */
+  /* Social Drawer - Beveled Case-Opener Tabs */
   .social-tabs {
     display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
     margin-bottom: 10px; padding-right: 40px;
@@ -510,7 +538,7 @@
     border-radius: 3px; padding: 1px 4px; cursor: pointer;
   }
 
-  /* Trade Cards - Case Opener Layout (Glowing Blue "My items" + Dark Receiver Side, NO IDs) */
+  /* Trade Cards */
   .trade-card {
     display: grid; grid-template-columns: 1fr 1fr 148px;
     min-height: 158px; width: 100%;
@@ -549,6 +577,11 @@
     display: inline-block; width: fit-content;
     background: rgba(10, 15, 24, 0.62); border: 1px solid #fde047;
     color: #fde047; font-weight: 800; font-size: 12px; padding: 5px 10px;
+  }
+  .trade-items-mini { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .trade-item-chip {
+    font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 3px;
+    background: rgba(15,23,42,0.72); border-left: 3px solid #38bdf8; color: #f8fafc;
   }
   .trade-msg { font-size: 12px; color: #dbeafe; margin-top: 8px; }
   .trade-col-other .trade-msg { color: #94a3b8; }
@@ -770,7 +803,7 @@
           <div class="stat-row" id="prof-id-row"><span>USER ID</span><span id="prof-id"></span></div>
           <div class="stat-row"><span>RANK</span><span>XX</span></div>
           <div class="stat-row"><span>COINS</span><span id="prof-coins" style="color:#fde047;"></span></div>
-          <div class="stat-row"><span>EQ VALUE</span><span>0.00 EUR (No skins yet)</span></div>
+          <div class="stat-row"><span>EQ VALUE</span><span id="prof-eq-value">0.00 EUR</span></div>
           <button class="gloss-3d btn-green-3d" style="margin-top:10px; width:100%; padding:10px;" onclick="toggleEditProfile(true)">Edit Profile</button>
         </div>
       </div>
@@ -836,7 +869,7 @@
         <div class="inspect-stats">
           <div class="inspect-stat-row"><span>RANK</span><span style="color:#f5b942;">XX</span></div>
           <div class="inspect-stat-row"><span>COINS</span><span id="inspect-coins" style="color:#fde047;">0</span></div>
-          <div class="inspect-stat-row"><span>EQ VALUE</span><span>0.00 EUR</span></div>
+          <div class="inspect-stat-row"><span>EQ VALUE</span><span id="inspect-eq-value">0.00 EUR</span></div>
         </div>
       </div>
 
@@ -867,39 +900,38 @@
   </div>
 </div>
 
-<!-- CASE-OPENER INVENTORY TRADE MODAL -->
+<!-- CASE-OPENER INVENTORY / TRADE MODAL -->
 <div class="modal-backdrop" id="inventory-trade-modal">
   <div class="inv-modal">
     <div class="inv-header">
       <div class="inv-header-left">
         <button class="inv-back-btn" onclick="closeModal('inventory-trade-modal')">←</button>
         <div class="inv-avatar" id="inv-avatar">U</div>
-        <div id="inv-title" style="font-size:17px; font-weight:900; color:#fff;">Player's inventory</div>
+        <div id="inv-title" style="font-size:16px; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Inventory</div>
       </div>
-      <div style="display:flex; gap:8px; font-size:12px; color:#e2e8f0;">
-        <span class="gloss-3d btn-slate-3d" style="padding:6px 12px; font-size:12px;">Filters</span>
-        <span class="gloss-3d btn-slate-3d" style="padding:6px 12px; font-size:12px;">Sort</span>
+      <div class="inv-controls">
+        <select class="inv-select" id="inv-weapon-filter" onchange="renderInventoryGrid()">
+          <option value="ALL">All Weapons (33)</option>
+        </select>
+        <select class="inv-select" id="inv-rarity-filter" onchange="renderInventoryGrid()">
+          <option value="ALL">All Rarities</option>
+          <option value="consumer">Consumer (Grey)</option>
+          <option value="industrial">Industrial (Light Blue)</option>
+          <option value="milspec">Mil-Spec (Blue)</option>
+          <option value="restricted">Restricted (Purple)</option>
+          <option value="classified">Classified (Pink)</option>
+          <option value="covert">Covert (Red)</option>
+        </select>
+        <button class="btn btn-primary" style="padding:5px 9px; font-size:11px;" onclick="grantStarterSkins()">+ Starter Pack</button>
       </div>
     </div>
     <div class="inv-body">
-      <div class="inv-grid-wrap">
-        <div class="inv-empty-box">
-          <div style="font-size:18px; font-weight:800; margin-bottom:6px;">Inventory is empty</div>
-          <div style="font-size:12px; color:#94a3b8;">0 skins available right now.</div>
-        </div>
-      </div>
+      <div class="inv-grid-wrap" id="inv-grid-wrap"></div>
       <div class="inv-sidebar">
         <div>
           <div style="text-align:center; font-weight:900; color:#fef08a; font-size:15px; text-shadow:0 1px 2px rgba(0,0,0,0.6);">New trade offer</div>
-          <div style="text-align:center; font-size:11px; color:#fef9c3; margin-top:2px;">I want to receive</div>
-          <div class="inv-slots">
-            <div class="inv-slot">Empty</div>
-            <div class="inv-slot">Empty</div>
-            <div class="inv-slot">Empty</div>
-            <div class="inv-slot">Empty</div>
-            <div class="inv-slot">Empty</div>
-            <div class="inv-slot">Empty</div>
-          </div>
+          <div style="text-align:center; font-size:11px; color:#fef9c3; margin-top:2px;">Click skins to add (max 6)</div>
+          <div class="inv-slots" id="inv-slots"></div>
           <div class="input-group" id="inv-admin-coins-wrap" style="margin-top:10px; display:none;">
             <label>Coins Offer (Admin Only)</label>
             <input type="number" id="inv-trade-coins" value="0" min="0" />
@@ -911,8 +943,8 @@
         </div>
         <div>
           <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:8px; color:#fef08a;">
-            <span>~0€</span>
-            <span>0/6</span>
+            <span id="inv-trade-value">~0.00€</span>
+            <span id="inv-trade-count">0/6</span>
           </div>
           <button class="gloss-3d btn-green-3d" style="width:100%; padding:10px;" onclick="submitInventoryTrade()">Add to trade</button>
         </div>
@@ -1038,7 +1070,7 @@
   </div>
 </div>
 
-<!-- EQ & INFO MODAL -->
+<!-- INFO MODAL -->
 <div class="modal-backdrop" id="info-modal">
   <div class="modal" style="width:420px; text-align:center;">
     <button class="modal-close" onclick="closeModal('info-modal')">x</button>
@@ -1067,6 +1099,7 @@ const STORAGE_SESSION = 'simbeta_session_v2';
 const STORAGE_BANS = 'simbeta_bans_v1';
 const STORAGE_TRADES = 'simbeta_trades_v1';
 const STORAGE_FRIENDS = 'simbeta_friends_v1';
+const STORAGE_INVENTORY = 'simbeta_inventory_v1';
 
 const MAX_GIF_BYTES = 700 * 1024;
 
@@ -1077,6 +1110,352 @@ const FRAME_OPTIONS = [
   { id: 'frame-neon', label: 'Neon', color: '#e879f9' },
   { id: 'frame-cyan', label: 'Cyan', color: '#38bdf8' }
 ];
+
+/* ---------- Seltenheitsgrade (Grau -> Rot, Optik steigt mit Seltenheit) ---------- */
+const RARITIES = [
+  { id: 'consumer',   tier: 1, label: 'Consumer',   color: '#9ca3af', bg1: '#374151', bg2: '#111827', minPrice: 0.05, maxPrice: 0.55 },
+  { id: 'industrial', tier: 2, label: 'Industrial', color: '#60a5fa', bg1: '#1d4ed8', bg2: '#0f172a', minPrice: 0.45, maxPrice: 2.40 },
+  { id: 'milspec',    tier: 3, label: 'Mil-Spec',   color: '#3b82f6', bg1: '#1e40af', bg2: '#090d16', minPrice: 2.00, maxPrice: 12.00 },
+  { id: 'restricted', tier: 4, label: 'Restricted', color: '#a855f7', bg1: '#6b21a8', bg2: '#1e0b36', minPrice: 9.50, maxPrice: 48.00 },
+  { id: 'classified', tier: 5, label: 'Classified', color: '#ec4899', bg1: '#9d174d', bg2: '#2d0618', minPrice: 38.00, maxPrice: 195.00 },
+  { id: 'covert',     tier: 6, label: 'Covert',     color: '#ef4444', bg1: '#991b1b', bg2: '#2a0606', minPrice: 145.00, maxPrice: 980.00 }
+];
+
+/* ---------- 33 Waffen (Summe: 1.404 Skins, keine Messer/Sticker) ---------- */
+const WEAPON_COUNTS = [
+  { name: 'AK-47', count: 61, type: 'rifle' },
+  { name: 'AWP', count: 52, type: 'sniper' },
+  { name: 'M4A4', count: 52, type: 'rifle' },
+  { name: 'AUG', count: 46, type: 'rifle' },
+  { name: 'M4A1-S', count: 46, type: 'rifle' },
+  { name: 'FAMAS', count: 44, type: 'rifle' },
+  { name: 'Galil AR', count: 44, type: 'rifle' },
+  { name: 'SSG 08', count: 43, type: 'sniper' },
+  { name: 'SG 553', count: 38, type: 'rifle' },
+  { name: 'SCAR-20', count: 33, type: 'sniper' },
+  { name: 'G3SG1', count: 30, type: 'sniper' },
+  { name: 'P250', count: 58, type: 'pistol' },
+  { name: 'Glock-18', count: 59, type: 'pistol' },
+  { name: 'Tec-9', count: 48, type: 'pistol' },
+  { name: 'USP-S', count: 45, type: 'pistol' },
+  { name: 'Desert Eagle', count: 45, type: 'pistol' },
+  { name: 'Dual Berettas', count: 43, type: 'pistol' },
+  { name: 'Five-SeveN', count: 42, type: 'pistol' },
+  { name: 'CZ75-Auto', count: 37, type: 'pistol' },
+  { name: 'P2000', count: 36, type: 'pistol' },
+  { name: 'R8 Revolver', count: 27, type: 'pistol' },
+  { name: 'MAC-10', count: 55, type: 'smg' },
+  { name: 'P90', count: 52, type: 'smg' },
+  { name: 'MP9', count: 47, type: 'smg' },
+  { name: 'UMP-45', count: 45, type: 'smg' },
+  { name: 'MP7', count: 40, type: 'smg' },
+  { name: 'PP-Bizon', count: 40, type: 'smg' },
+  { name: 'MP5-SD', count: 25, type: 'smg' },
+  { name: 'Nova', count: 48, type: 'shotgun' },
+  { name: 'XM1014', count: 46, type: 'shotgun' },
+  { name: 'MAG-7', count: 39, type: 'shotgun' },
+  { name: 'Sawed-Off', count: 36, type: 'shotgun' },
+  { name: 'Zeus x27', count: 7, type: 'taser' }
+];
+
+const SKIN_PREFIX = [
+  'Obsidian', 'Carbon', 'Aether', 'Solar', 'Cryo', 'Velvet', 'Vortex', 'Chrome',
+  'Prism', 'Stealth', 'Titan', 'Nebula', 'Phantom', 'Pulse', 'Mirage', 'Apex',
+  'Vector', 'Satin', 'Cobalt', 'Onyx', 'Glacier', 'Viper', 'Amber', 'Quartz'
+];
+const SKIN_SUFFIX = [
+  'Weave', 'Edge', 'Shard', 'Drift', 'Core', 'Circuit', 'Hex', 'Fade',
+  'Line', 'Forge', 'Wave', 'Strike', 'Bloom', 'Mist', 'Alloy', 'Nova',
+  'Matrix', 'Veil', 'Fault', 'Spark', 'Mesh', 'Frost', 'Flux', 'Zero'
+];
+
+const WEAPON_PATHS = {
+  rifle:   'M14 50 L28 42 L68 42 L78 36 L112 36 L114 42 L132 42 L132 47 L106 47 L100 54 L88 54 L86 64 L78 64 L79 52 L58 52 L52 68 L44 68 L48 52 L32 52 L22 60 L14 60 Z',
+  sniper:  'M10 49 L34 43 L62 43 L66 36 L92 36 L95 42 L138 42 L138 46 L104 46 L98 52 L82 52 L78 63 L72 63 L73 51 L52 51 L48 64 L40 64 L42 52 L26 52 L16 58 L10 58 Z',
+  pistol:  'M42 36 L104 36 L104 48 L74 48 L66 72 L52 72 L58 48 L42 48 Z',
+  smg:     'M24 40 L98 40 L104 46 L118 46 L118 52 L92 52 L88 68 L78 68 L80 52 L56 52 L50 68 L42 68 L45 52 L24 52 Z',
+  shotgun: 'M12 48 L36 41 L118 41 L136 44 L136 48 L112 48 L106 54 L86 54 L82 62 L74 62 L75 52 L52 52 L38 62 L12 58 Z',
+  taser:   'M48 38 L92 38 L98 44 L98 52 L76 52 L70 70 L56 70 L62 52 L48 52 Z'
+};
+
+function hashNum(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+function buildSkinCatalog() {
+  const catalog = [];
+  WEAPON_COUNTS.forEach(w => {
+    for (let i = 1; i <= w.count; i++) {
+      const defId = `${w.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${i}`;
+      const h = hashNum(defId);
+      const rIdx =
+        i <= Math.ceil(w.count * 0.28) ? 0 :
+        i <= Math.ceil(w.count * 0.50) ? 1 :
+        i <= Math.ceil(w.count * 0.68) ? 2 :
+        i <= Math.ceil(w.count * 0.82) ? 3 :
+        i <= Math.ceil(w.count * 0.93) ? 4 : 5;
+      const r = RARITIES[rIdx];
+      const pName = SKIN_PREFIX[h % SKIN_PREFIX.length];
+      const sName = SKIN_SUFFIX[(h >> 5) % SKIN_SUFFIX.length];
+      const price = Number((r.minPrice + ((h % 1000) / 1000) * (r.maxPrice - r.minPrice)).toFixed(2));
+      catalog.push({
+        defId,
+        weapon: w.name,
+        type: w.type,
+        skinName: `${pName} ${sName}`,
+        fullName: `${w.name} | ${pName} ${sName}`,
+        rarity: r.id,
+        tier: r.tier,
+        rarityLabel: r.label,
+        rarityColor: r.color,
+        bg1: r.bg1,
+        bg2: r.bg2,
+        accentA: `hsl(${h % 360}, ${45 + r.tier * 8}%, ${36 + r.tier * 4}%)`,
+        accentB: `hsl(${(h + 95) % 360}, ${45 + r.tier * 8}%, ${28 + r.tier * 4}%)`,
+        priceEur: price
+      });
+    }
+  });
+  return catalog;
+}
+
+const SKIN_CATALOG = buildSkinCatalog();
+const SKIN_BY_DEF = Object.fromEntries(SKIN_CATALOG.map(s => [s.defId, s]));
+
+function createSkinSvg(skin) {
+  const path = WEAPON_PATHS[skin.type] || WEAPON_PATHS.rifle;
+  const gid = `g_${skin.defId}_${Math.random().toString(36).slice(2, 6)}`;
+  const tier = skin.tier || 1;
+  const highlightOpacity = tier >= 5 ? 0.52 : tier >= 3 ? 0.36 : 0.22;
+  const strokeColor = tier >= 5 ? '#fef08a' : tier >= 3 ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.32)';
+  const patternOverlay = tier >= 4
+    ? `<path d="M22 44 L126 44 M35 55 L110 55" stroke="rgba(255,255,255,${tier >= 6 ? 0.48 : 0.25})" stroke-width="1.5" stroke-dasharray="${tier >= 6 ? '10 4' : '5 6'}"/>`
+    : '';
+  const glowFilter = tier >= 5
+    ? `<filter id="${gid}_glow"><feDropShadow dx="0" dy="0" stdDeviation="${tier === 6 ? 3.5 : 2}" flood-color="${skin.rarityColor}" flood-opacity="0.85"/></filter>`
+    : '';
+
+  return `
+    <svg viewBox="0 0 150 90" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        ${glowFilter}
+        <linearGradient id="${gid}_bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${skin.accentA}"/>
+          <stop offset="55%" stop-color="${skin.bg1}"/>
+          <stop offset="100%" stop-color="${skin.accentB}"/>
+        </linearGradient>
+        <linearGradient id="${gid}_gloss" x1="0" y1="0" x2="0.18" y2="1">
+          <stop offset="0%" stop-color="rgba(255,255,255,${highlightOpacity})"/>
+          <stop offset="40%" stop-color="rgba(255,255,255,0.06)"/>
+          <stop offset="56%" stop-color="rgba(255,255,255,${highlightOpacity * 0.65})"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,0.34)"/>
+        </linearGradient>
+      </defs>
+      <g ${tier >= 5 ? `filter="url(#${gid}_glow)"` : ''}>
+        <path d="${path}" fill="url(#${gid}_bg)" stroke="${strokeColor}" stroke-width="${tier >= 5 ? 1.6 : 1.1}"/>
+        ${patternOverlay}
+        <path d="${path}" fill="url(#${gid}_gloss)"/>
+      </g>
+    </svg>
+  `;
+}
+
+function getInventory() {
+  const me = getCurrentUser();
+  const key = me ? safeKey(me.email) : 'guest';
+  try {
+    const all = JSON.parse(localStorage.getItem(STORAGE_INVENTORY)) || {};
+    return all[key] || [];
+  } catch { return []; }
+}
+function saveInventory(items) {
+  const me = getCurrentUser();
+  const key = me ? safeKey(me.email) : 'guest';
+  try {
+    const all = JSON.parse(localStorage.getItem(STORAGE_INVENTORY)) || {};
+    all[key] = items;
+    localStorage.setItem(STORAGE_INVENTORY, JSON.stringify(all));
+  } catch {}
+}
+function getInventoryValueEur() {
+  const inv = getInventory();
+  return inv.reduce((sum, item) => {
+    const def = SKIN_BY_DEF[item.defId];
+    return sum + (def ? def.priceEur : 0);
+  }, 0);
+}
+
+let selectedTradeInstanceIds = [];
+let invModalMode = 'trade';
+
+function populateWeaponFilter() {
+  const sel = document.getElementById('inv-weapon-filter');
+  if (!sel || sel.options.length > 1) return;
+  WEAPON_COUNTS.forEach(w => {
+    const opt = document.createElement('option');
+    opt.value = w.name;
+    opt.textContent = `${w.name} (${w.count})`;
+    sel.appendChild(opt);
+  });
+}
+
+function grantStarterSkins() {
+  const inv = getInventory();
+  const picks = [
+    SKIN_CATALOG[0],
+    SKIN_CATALOG[Math.floor(SKIN_CATALOG.length * 0.2)],
+    SKIN_CATALOG[Math.floor(SKIN_CATALOG.length * 0.45)],
+    SKIN_CATALOG[Math.floor(SKIN_CATALOG.length * 0.7)],
+    SKIN_CATALOG[Math.floor(SKIN_CATALOG.length * 0.88)],
+    SKIN_CATALOG[Math.floor(SKIN_CATALOG.length * 0.97)]
+  ].filter(Boolean);
+
+  picks.forEach((def, idx) => {
+    inv.push({ instanceId: `itm_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`, defId: def.defId });
+  });
+  saveInventory(inv);
+  renderInventoryGrid();
+  showRefundToast('+6 Starter Skins added to EQ');
+}
+
+function openEQ() {
+  const me = getCurrentUser();
+  if (!me) return;
+  invModalMode = 'eq';
+  selectedTradeInstanceIds = [];
+  populateWeaponFilter();
+  document.getElementById('inv-avatar').textContent = (me.username || 'P').charAt(0).toUpperCase();
+  document.getElementById('inv-title').textContent = `${me.username}'s Equipment (EQ)`;
+  document.getElementById('inv-admin-coins-wrap').style.display = 'none';
+  renderInventoryGrid();
+  renderTradeSlots();
+  document.getElementById('inventory-trade-modal').classList.add('open');
+}
+
+function openInventoryTradeModal() {
+  if (!inspectedUserData) return;
+  invModalMode = 'trade';
+  selectedTradeInstanceIds = [];
+  populateWeaponFilter();
+  const me = getCurrentUser();
+  const isAdmin = !!(me && me.role === 'admin');
+  const coinsWrap = document.getElementById('inv-admin-coins-wrap');
+  const coinsInput = document.getElementById('inv-trade-coins');
+  if (coinsWrap) coinsWrap.style.display = isAdmin ? 'block' : 'none';
+  if (coinsInput) coinsInput.value = '0';
+
+  const av = document.getElementById('inv-avatar');
+  if (inspectedUserData.customAvatar) {
+    av.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = inspectedUserData.customAvatar;
+    img.alt = inspectedUserData.username || 'Avatar';
+    av.appendChild(img);
+  } else {
+    av.textContent = (inspectedUserData.username || 'P').charAt(0).toUpperCase();
+  }
+  document.getElementById('inv-title').textContent = `Trade with ${inspectedUserData.username || 'Player'}`;
+  document.getElementById('inv-trade-note').value = '';
+  renderInventoryGrid();
+  renderTradeSlots();
+  document.getElementById('inventory-trade-modal').classList.add('open');
+}
+
+function renderInventoryGrid() {
+  const wrap = document.getElementById('inv-grid-wrap');
+  if (!wrap) return;
+  const weaponFilter = document.getElementById('inv-weapon-filter')?.value || 'ALL';
+  const rarityFilter = document.getElementById('inv-rarity-filter')?.value || 'ALL';
+  const inv = getInventory();
+
+  const items = inv
+    .map(entry => ({ ...entry, def: SKIN_BY_DEF[entry.defId] }))
+    .filter(x => x.def)
+    .filter(x => weaponFilter === 'ALL' || x.def.weapon === weaponFilter)
+    .filter(x => rarityFilter === 'ALL' || x.def.rarity === rarityFilter);
+
+  if (!items.length) {
+    wrap.innerHTML = `
+      <div class="inv-empty-box">
+        <div style="font-size:18px; font-weight:800; margin-bottom:6px;">Inventory is empty</div>
+        <div style="font-size:12px; color:#94a3b8; margin-bottom:14px;">1,404 procedural weapon skins ready (Grau → Rot).</div>
+        <button class="btn btn-green" onclick="grantStarterSkins()">Add 6 Starter Skins</button>
+      </div>
+    `;
+    return;
+  }
+
+  wrap.innerHTML = '<div class="inv-skin-grid" id="inv-skin-grid"></div>';
+  const grid = document.getElementById('inv-skin-grid');
+
+  items.forEach(item => {
+    const s = item.def;
+    const isSelected = selectedTradeInstanceIds.includes(item.instanceId);
+    const card = document.createElement('div');
+    card.className = 'skin-card' + (isSelected ? ' selected' : '');
+    card.style.background = `linear-gradient(180deg, ${s.bg1}66 0%, ${s.bg2} 100%)`;
+    card.style.borderLeft = `4px solid ${s.rarityColor}`;
+    card.innerHTML = `
+      <div class="skin-art">${createSkinSvg(s)}</div>
+      <div class="skin-weapon">${escapeHtml(s.weapon)}</div>
+      <div class="skin-name">${escapeHtml(s.skinName)}</div>
+      <div class="skin-meta">
+        <span style="color:${s.rarityColor};">${s.rarityLabel}</span>
+        <span style="color:#fde047;">${s.priceEur.toFixed(2)}€</span>
+      </div>
+    `;
+    card.onclick = () => toggleTradeSlotItem(item.instanceId);
+    grid.appendChild(card);
+  });
+}
+
+function toggleTradeSlotItem(instanceId) {
+  const idx = selectedTradeInstanceIds.indexOf(instanceId);
+  if (idx !== -1) {
+    selectedTradeInstanceIds.splice(idx, 1);
+  } else {
+    if (selectedTradeInstanceIds.length >= 6) {
+      showRefundToast('Max 6 skins per trade');
+      return;
+    }
+    selectedTradeInstanceIds.push(instanceId);
+  }
+  renderInventoryGrid();
+  renderTradeSlots();
+}
+
+function renderTradeSlots() {
+  const slotsEl = document.getElementById('inv-slots');
+  if (!slotsEl) return;
+  slotsEl.innerHTML = '';
+  let sumEur = 0;
+
+  for (let i = 0; i < 6; i++) {
+    const id = selectedTradeInstanceIds[i];
+    const slot = document.createElement('div');
+    slot.className = 'inv-slot';
+    const entry = id ? getInventory().find(x => x.instanceId === id) : null;
+    const def = entry ? SKIN_BY_DEF[entry.defId] : null;
+    if (def) {
+      sumEur += def.priceEur;
+      slot.classList.add('filled');
+      slot.style.borderColor = def.rarityColor;
+      slot.innerHTML = `<div>${escapeHtml(def.weapon)}</div><div style="color:#fde047;">${def.priceEur.toFixed(2)}€</div>`;
+      slot.onclick = () => toggleTradeSlotItem(id);
+    } else {
+      slot.textContent = 'Empty';
+    }
+    slotsEl.appendChild(slot);
+  }
+
+  document.getElementById('inv-trade-value').textContent = `~${sumEur.toFixed(2)}€`;
+  document.getElementById('inv-trade-count').textContent = `${selectedTradeInstanceIds.length}/6`;
+}
 
 const FALLBACK_GLOBE_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
@@ -1447,7 +1826,8 @@ async function bootApp() {
     const remoteUser = await dbGet(`users/${safeKey(user.email)}`);
     if (remoteUser) {
       remoteUsersCache[safeKey(user.email)] = remoteUser;
-      user = mergeUserStates(user, remoteUser);
+      user = upsertLocalUser(mergeUserStates(user, remoteUser));
+      renderTopBar(user);
     }
   } catch {}
 
@@ -1489,6 +1869,7 @@ async function openProfile() {
   document.getElementById('prof-id').textContent = user.id;
   document.getElementById('prof-id-row').style.display = user.role === 'admin' ? 'flex' : 'none';
   document.getElementById('prof-coins').textContent = '$ ' + Number(user.coins || 0).toLocaleString('en-US');
+  document.getElementById('prof-eq-value').textContent = getInventoryValueEur().toFixed(2) + ' EUR';
   document.getElementById('prof-role-label').textContent = user.role === 'admin' ? 'Admin Account' : 'Standard User';
   document.getElementById('prof-badge').style.display = user.role === 'admin' ? 'inline-block' : 'none';
 
@@ -1886,36 +2267,27 @@ function toggleInspectedFriend() {
   }
 }
 
-function openInventoryTradeModal() {
-  if (!inspectedUserData) return;
-  const me = getCurrentUser();
-  const isAdmin = !!(me && me.role === 'admin');
-  const coinsWrap = document.getElementById('inv-admin-coins-wrap');
-  const coinsInput = document.getElementById('inv-trade-coins');
-  if (coinsWrap) coinsWrap.style.display = isAdmin ? 'block' : 'none';
-  if (coinsInput) coinsInput.value = '0';
-
-  const av = document.getElementById('inv-avatar');
-  if (inspectedUserData.customAvatar) {
-    av.innerHTML = '';
-    const img = document.createElement('img');
-    img.src = inspectedUserData.customAvatar;
-    img.alt = inspectedUserData.username || 'Avatar';
-    av.appendChild(img);
-  } else {
-    av.textContent = (inspectedUserData.username || 'P').charAt(0).toUpperCase();
-  }
-  document.getElementById('inv-title').textContent = `${inspectedUserData.username || 'Player'}'s inventory`;
-  document.getElementById('inv-trade-note').value = '';
-  document.getElementById('inventory-trade-modal').classList.add('open');
-}
-
 async function submitInventoryTrade() {
   const me = getCurrentUser();
-  if (!me || !inspectedUserData) return;
+  if (!me) return;
+  const inv = getInventory();
+  const chosenItems = selectedTradeInstanceIds
+    .map(id => inv.find(x => x.instanceId === id))
+    .filter(Boolean)
+    .map(x => ({ instanceId: x.instanceId, defId: x.defId, def: SKIN_BY_DEF[x.defId] }))
+    .filter(x => x.def);
+
+  if (invModalMode === 'eq') {
+    closeModal('inventory-trade-modal');
+    showRefundToast(`EQ updated (${inv.length} skins)`);
+    return;
+  }
+
+  if (!inspectedUserData) return;
   const isAdmin = me.role === 'admin';
   const coins = isAdmin ? Math.max(0, Math.floor(Number(document.getElementById('inv-trade-coins').value) || 0)) : 0;
   const note = document.getElementById('inv-trade-note').value.trim() || 'No message attached';
+  const itemsValueEur = chosenItems.reduce((sum, x) => sum + x.def.priceEur, 0);
   const id = 'tr_' + Date.now();
   const trade = {
     id,
@@ -1925,13 +2297,28 @@ async function submitInventoryTrade() {
     receiverId: inspectedUserData.id || inspectedUserData.username,
     senderCoins: coins,
     receiverCoins: 0,
+    senderItemsValueEur: Number(itemsValueEur.toFixed(2)),
+    senderItems: chosenItems.map(x => ({
+      defId: x.defId,
+      weapon: x.def.weapon,
+      skinName: x.def.skinName,
+      rarityColor: x.def.rarityColor,
+      priceEur: x.def.priceEur
+    })),
     note,
     createdAt: Date.now()
   };
+
+  if (chosenItems.length > 0) {
+    const usedIds = new Set(chosenItems.map(x => x.instanceId));
+    saveInventory(inv.filter(x => !usedIds.has(x.instanceId)));
+  }
+
   const trades = getLocalTrades();
   trades.unshift(trade);
   saveLocalTrades(trades);
   try { await dbPut(`trades/${id}`, trade); } catch {}
+  selectedTradeInstanceIds = [];
   closeModal('inventory-trade-modal');
   closeModal('inspect-modal');
   showRefundToast(`Trade sent to ${inspectedUserData.username}`);
@@ -2026,7 +2413,7 @@ function switchSocialTab(tab) {
   }
 }
 
-/* ---------- Trades Tab (No IDs, My items glowing blue, Receiver dark with username) ---------- */
+/* ---------- Trades Tab ---------- */
 function resolveReceiverName(receiverRef) {
   const ref = String(receiverRef || '').trim();
   if (!ref) return 'Player';
@@ -2066,9 +2453,14 @@ async function renderTradesTab(box) {
     card.dataset.tradeId = t.id;
     const senderCoins = Number(t.senderCoins || 0);
     const receiverCoins = Number(t.receiverCoins || 0);
-    const senderFmt = senderCoins.toLocaleString('en-US');
+    const itemsVal = Number(t.senderItemsValueEur || 0);
+    const senderTotal = senderCoins + itemsVal;
+    const senderFmt = senderTotal.toLocaleString('en-US', { minimumFractionDigits: itemsVal ? 2 : 0, maximumFractionDigits: 2 });
     const receiverFmt = receiverCoins.toLocaleString('en-US');
     const receiverName = t.receiverName || resolveReceiverName(t.receiverId);
+    const itemChips = Array.isArray(t.senderItems) && t.senderItems.length
+      ? `<div class="trade-items-mini">${t.senderItems.map(it => `<span class="trade-item-chip" style="border-left-color:${escapeHtml(it.rarityColor || '#38bdf8')}">${escapeHtml(it.weapon)} | ${escapeHtml(it.skinName)}</span>`).join('')}</div>`
+      : '';
 
     card.innerHTML = `
       <div class="trade-col-my">
@@ -2077,7 +2469,10 @@ async function renderTradesTab(box) {
           <span>${senderFmt}€</span>
         </div>
         <div class="trade-col-body">
-          <div class="trade-coin-pill">${senderFmt}€</div>
+          <div>
+            <div class="trade-coin-pill">${senderCoins.toLocaleString('en-US')}€</div>
+            ${itemChips}
+          </div>
           <div class="trade-msg">${escapeHtml(t.note || 'No message attached')}</div>
         </div>
       </div>
@@ -2111,6 +2506,14 @@ async function cancelTrade(tradeId) {
   saveLocalTrades(filtered);
   try { await dbDelete(`trades/${encodeURIComponent(tradeId)}`); } catch {}
 
+  if (trade && Array.isArray(trade.senderItems) && trade.senderItems.length) {
+    const inv = getInventory();
+    trade.senderItems.forEach((it, idx) => {
+      inv.push({ instanceId: `ref_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`, defId: it.defId });
+    });
+    saveInventory(inv);
+  }
+
   const currentUser = getCurrentUser();
   if (currentUser && refundCoins > 0) {
     currentUser.coins = (Number(currentUser.coins) || 0) + refundCoins;
@@ -2137,9 +2540,6 @@ function showRefundToast(text) {
 }
 
 /* ---------- Modals & Admin Tool ---------- */
-function openEQ() {
-  openInfoModal('Equipment (EQ)', 'Your inventory is empty. Cases and skins are currently in progress.');
-}
 function openInfoModal(title, body) {
   document.getElementById('info-title').textContent = title;
   document.getElementById('info-body').textContent = body;
