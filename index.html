@@ -160,6 +160,7 @@
       inset 0 2px 4px rgba(255,255,255,0.25),
       0 3px 10px rgba(0,0,0,0.45),
       0 0 0 1px rgba(15,23,42,0.6);
+    position: relative;
   }
   .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -190,6 +191,31 @@
       0 0 0 2px rgba(56,189,248,0.4),
       0 0 18px rgba(56,189,248,0.85),
       0 3px 12px rgba(0,0,0,0.5);
+  }
+
+  /* Pepe-inspired frame (stylized, not exact copy) */
+  .frame-pepe {
+    border: 4px solid transparent;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-image:
+      linear-gradient(145deg, #1d4ed8, #1e3a8a),
+      linear-gradient(135deg, #4ade80, #22c55e, #38bdf8, #4ade80);
+    box-shadow:
+      inset 0 2px 6px rgba(255,255,255,0.25),
+      0 0 0 2px rgba(74,222,128,0.35),
+      0 0 20px rgba(74,222,128,0.55),
+      0 4px 14px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .frame-pepe::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(74,222,128,0.45);
+    pointer-events: none;
+    box-shadow: 0 0 12px rgba(74,222,128,0.4);
   }
 
   .badge-admin {
@@ -334,13 +360,392 @@
 
   .modal-backdrop {
     display: none; position: fixed; inset: 0; z-index: 400;
-    background: rgba(6, 10, 18, 0.88); align-items: center; justify-content: center;
+    background: rgba(6, 10, 18, 0.55); align-items: center; justify-content: center;
     padding: 10px;
   }
   .modal-backdrop.open { display: flex; }
   #inspect-modal { z-index: 600; }
   #inventory-trade-modal { z-index: 700; }
   #eq-modal { z-index: 750; padding: 0; }
+
+  /* RIGHT-SIDE SOCIAL PANEL (half screen) */
+  #social-modal {
+    justify-content: flex-end;
+    align-items: stretch;
+    padding: 0;
+    background: rgba(6, 10, 18, 0.45);
+  }
+  #social-modal .social-panel {
+    width: min(520px, 52vw);
+    height: 100%;
+    max-height: 100%;
+    background: linear-gradient(180deg, #1a2d47 0%, #101c2e 100%);
+    border-left: 2px solid #3b5f8a;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: -12px 0 40px rgba(0,0,0,0.55);
+    position: relative;
+  }
+  @media (max-width: 700px) {
+    #social-modal .social-panel {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  .social-header {
+    display: flex;
+    align-items: stretch;
+    background: linear-gradient(180deg, #243b5c, #1a2d47);
+    border-bottom: 2px solid #35547a;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .social-tabs {
+    display: flex;
+    flex: 1;
+    gap: 0;
+  }
+  .social-tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px 8px 10px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: 0.4px;
+  }
+  .social-tab svg {
+    width: 16px; height: 16px;
+    opacity: 0.7;
+  }
+  .social-tab:hover {
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.04);
+  }
+  .social-tab.active {
+    color: #fff;
+    background: linear-gradient(180deg, rgba(59,130,246,0.18), transparent);
+    border-bottom-color: #38bdf8;
+  }
+  .social-tab.active svg { opacity: 1; stroke: #38bdf8; }
+  .social-close {
+    position: absolute;
+    top: 8px; right: 10px;
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(148,163,184,0.35);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+  .social-close:hover { background: #b93846; }
+
+  .social-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* Chat layout inside panel */
+  .chat-layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .channel-rail {
+    width: 64px;
+    background: linear-gradient(180deg, #122032, #0c1524);
+    border-right: 1px solid #2b425f;
+    padding: 14px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .channel-label {
+    font-size: 9px;
+    color: #64748b;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .globe-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(145deg, #1e3a5f, #0f1c2e);
+    border: 2px solid #38bdf8;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.2),
+      0 0 0 2px rgba(56,189,248,0.25),
+      0 4px 12px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .globe-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+
+  .chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #0f1a2a;
+  }
+  .chat-messages {
+    flex: 1;
+    padding: 12px 12px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .msg-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .msg-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 2px solid #38bdf8;
+    background: #1d4ed8;
+    color: #fde047;
+    font-weight: 900;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  }
+  .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .msg-bubble {
+    flex: 1;
+    background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+    color: #0f172a;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    min-width: 0;
+  }
+  .msg-author {
+    font-weight: 800;
+    font-size: 12.5px;
+    margin-bottom: 2px;
+    cursor: pointer;
+    color: #1e293b;
+  }
+  .msg-author:hover { text-decoration: underline; }
+  .msg-text { font-size: 12px; color: #334155; word-break: break-word; }
+  .msg-time {
+    font-size: 10px;
+    color: #64748b;
+    white-space: nowrap;
+    align-self: flex-start;
+    padding-top: 2px;
+  }
+
+  /* Metallic / glossy chat input */
+  .chat-input-bar {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(180deg, #1e334f 0%, #142438 100%);
+    border-top: 2px solid #3b5f8a;
+    padding: 8px 10px;
+    gap: 8px;
+    flex-shrink: 0;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.08),
+      0 -4px 16px rgba(0,0,0,0.3);
+  }
+  .chat-input-bar input {
+    flex: 1;
+    border: 1px solid rgba(148,163,184,0.25);
+    background: linear-gradient(180deg, #0c1524, #0a1220);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #e2e8f0;
+    outline: none;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .chat-input-bar input::placeholder { color: #64748b; }
+  .chat-send-btn {
+    width: 44px; height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #5b8fd4 0%, #3b6cb0 50%, #1e4a7a 100%);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.35),
+      inset 0 -2px 0 rgba(0,0,0,0.25),
+      0 3px 0 #0f2a4a,
+      0 6px 12px rgba(59,130,246,0.3);
+    transition: 0.12s;
+  }
+  .chat-send-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .chat-send-btn:active { transform: translateY(1px); }
+
+  .placeholder-box {
+    background: rgba(15,23,42,0.45);
+    border: 1px dashed #475569;
+    border-radius: 10px;
+    padding: 30px 16px;
+    text-align: center;
+    color: #cbd5e1;
+    margin: 20px;
+  }
+
+  .friends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 10px;
+    padding: 14px;
+    overflow-y: auto;
+  }
+  .friend-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 10px;
+    padding: 10px 4px;
+    cursor: pointer;
+    position: relative;
+  }
+  .friend-card:hover { background: rgba(46, 109, 164, 0.25); }
+  .friend-ring {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 2px solid #f5b942;
+    background: #1d4ed8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .friend-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .friend-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e2e8f0;
+    text-align: center;
+    max-width: 78px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .friend-remove {
+    position: absolute;
+    top: 3px; right: 3px;
+    background: rgba(15,23,42,0.75);
+    border: none;
+    color: #fca5a5;
+    font-size: 9px;
+    font-weight: 800;
+    border-radius: 3px;
+    padding: 1px 4px;
+    cursor: pointer;
+  }
+
+  .trade-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr 120px;
+    min-height: 140px;
+    width: calc(100% - 24px);
+    margin: 0 12px 12px;
+    border: 2px solid #6b93c4;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+    border-radius: 10px;
+    transition: opacity 0.28s ease, transform 0.28s ease, max-height 0.28s ease, margin 0.28s ease;
+  }
+  .trade-card.cancelling { opacity: 0; transform: translateX(28px); max-height: 0; margin-bottom: 0; border-width: 0; }
+  .trade-col-my {
+    display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 65%, #1e40af 100%);
+    box-shadow: inset 0 0 28px rgba(147, 197, 253, 0.35);
+    border-right: 1px solid rgba(191, 219, 254, 0.45);
+  }
+  .trade-col-other {
+    display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #131c29 0%, #0b1018 100%);
+    border-right: 1px solid rgba(148, 163, 184, 0.35);
+  }
+  .trade-col-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px; font-size: 12px; font-weight: 800; color: #f8fafc;
+    border-bottom: 1px solid rgba(255,255,255,0.22);
+  }
+  .trade-col-my .trade-col-head { background: rgba(59, 130, 246, 0.35); }
+  .trade-col-other .trade-col-head { background: rgba(255, 255, 255, 0.04); }
+  .trade-col-body {
+    flex: 1; min-height: 90px; padding: 10px 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .trade-coin-pill {
+    display: inline-block; width: fit-content;
+    background: rgba(10, 15, 24, 0.62);
+    border: 1px solid #fde047; color: #fde047;
+    font-weight: 800; font-size: 12px; padding: 4px 9px; border-radius: 6px;
+  }
+  .trade-msg { font-size: 11px; color: #dbeafe; margin-top: 6px; }
+  .trade-col-other .trade-msg { color: #94a3b8; }
+  .trade-actions {
+    background: linear-gradient(180deg, #253f61 0%, #17273b 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; padding: 8px 6px;
+  }
+  .trade-cancel-btn {
+    background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+    border: 1px solid #fca5a5; color: #fff; font-weight: 800; font-size: 12px;
+    padding: 8px 12px; cursor: pointer; display: flex; align-items: center; gap: 5px;
+    border-radius: 6px;
+  }
+  .trade-cancel-btn:hover { filter: brightness(1.12); }
+  .trade-expire { font-size: 9px; font-weight: 800; color: #cbd5e1; letter-spacing: 0.5px; text-align: center; }
 
   .modal {
     width: clamp(320px, 78vw, 880px); max-width: 96vw; max-height: 92dvh; overflow-y: auto;
@@ -356,7 +761,6 @@
   }
   .modal-close:hover { background: #b93846; }
 
-  /* FULLSCREEN EQ */
   .eq-modal {
     width: 100%; height: 100%;
     max-width: none; max-height: none;
@@ -424,7 +828,11 @@
   .bio-box { background: #ffffff; color: #111827; padding: 10px 12px; border-radius: 8px; min-height: 58px; font-size: 13px; margin: 8px 0; word-break: break-word; }
   .stat-row { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 8px; background: rgba(15,23,42,0.45); border-radius: 6px; margin-bottom: 4px; }
   .avatar-picker, .frame-picker { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
-  .pick-item { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; background: #0f172a; font-size: 12px; font-weight: 800; }
+  .pick-item {
+    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent; display: flex; align-items: center; justify-content: center;
+    background: #0f172a; font-size: 12px; font-weight: 800;
+  }
   .pick-item.selected { border-color: #fde047; }
   .gallery-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
   .gallery-preview { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #38bdf8; background: #0f1724; display: none; }
@@ -481,55 +889,6 @@
   .inv-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
   .inv-slot { height: 62px; background: rgba(66, 44, 6, 0.55); border: 1px solid rgba(254, 240, 138, 0.55); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.55); font-size: 11px; }
 
-  .social-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; padding-right: 40px; }
-  .social-tab { text-align: center; padding: 10px 12px; font-weight: 800; font-size: 13px; cursor: pointer; color: #cbd5e1; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #3b587d 0%, #243954 100%); border-top: 2px solid #6b8eb8; transition: filter 0.14s ease; }
-  .social-tab:hover { filter: brightness(1.12); }
-  .social-tab.active { color: #fff; background: linear-gradient(180deg, #6b8eb8 0%, #3a5a82 100%); border-top: 2px solid #e2e8f0; }
-
-  .chat-layout { display: grid; grid-template-columns: 84px 1fr; background: #17273b; border: 1px solid #355070; border-radius: 10px; overflow: hidden; min-height: 240px; }
-  .channel-rail { background: #122032; border-right: 1px solid #2b425f; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .channel-label { font-size: 10px; color: #94a3b8; font-weight: 700; }
-  .globe-btn { width: 52px; height: 52px; border-radius: 50%; padding: 3px; background: #1a2d44; border: 3px solid #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.35); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
-  .globe-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-  .chat-main { display: flex; flex-direction: column; justify-content: space-between; max-height: 55dvh; }
-  .chat-messages { padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; flex: 1; }
-  .msg-row { display: flex; align-items: flex-start; gap: 10px; }
-  .msg-avatar { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #38bdf8; background: #1d4ed8; color: #fde047; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; cursor: pointer; }
-  .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .msg-bubble { flex: 1; background: #f8fafc; color: #0f172a; border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; gap: 12px; }
-  .msg-author { font-weight: 800; font-size: 13px; margin-bottom: 2px; cursor: pointer; }
-  .msg-author:hover { text-decoration: underline; }
-  .msg-text { font-size: 12px; color: #334155; word-break: break-word; }
-  .msg-time { font-size: 11px; color: #64748b; white-space: nowrap; }
-  .chat-input-bar { display: flex; background: #ffffff; border-top: 1px solid #cbd5e1; }
-  .chat-input-bar input { flex: 1; border: none; padding: 10px 12px; font-size: 13px; color: #0f172a; outline: none; }
-  .chat-send-btn { width: 56px; border: none; background: #2d4c73; color: #fff; font-weight: 900; cursor: pointer; }
-  .placeholder-box { background: rgba(15,23,42,0.45); border: 1px dashed #475569; border-radius: 10px; padding: 30px 16px; text-align: center; color: #cbd5e1; }
-
-  .friends-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; padding: 6px 2px; }
-  .friend-card { display: flex; flex-direction: column; align-items: center; gap: 5px; background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(148,163,184,0.2); border-radius: 8px; padding: 8px 4px; cursor: pointer; position: relative; }
-  .friend-card:hover { background: rgba(46, 109, 164, 0.25); }
-  .friend-ring { width: 52px; height: 52px; border-radius: 50%; border: 2px solid #f5b942; background: #1d4ed8; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 18px; font-weight: 900; color: #fff; }
-  .friend-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .friend-name { font-size: 11px; font-weight: 700; color: #e2e8f0; text-align: center; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .friend-remove { position: absolute; top: 3px; right: 3px; background: rgba(15,23,42,0.75); border: none; color: #fca5a5; font-size: 9px; font-weight: 800; border-radius: 3px; padding: 1px 4px; cursor: pointer; }
-
-  .trade-card { display: grid; grid-template-columns: 1fr 1fr 148px; min-height: 158px; width: 100%; border: 2px solid #6b93c4; margin-bottom: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.45); transition: opacity 0.28s ease, transform 0.28s ease, max-height 0.28s ease, margin 0.28s ease; border-radius: 10px; }
-  .trade-card.cancelling { opacity: 0; transform: translateX(28px); max-height: 0; margin-bottom: 0; border-width: 0; }
-  .trade-col-my { display: flex; flex-direction: column; background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 65%, #1e40af 100%); box-shadow: inset 0 0 28px rgba(147, 197, 253, 0.35); border-right: 1px solid rgba(191, 219, 254, 0.45); }
-  .trade-col-other { display: flex; flex-direction: column; background: linear-gradient(180deg, #131c29 0%, #0b1018 100%); border-right: 1px solid rgba(148, 163, 184, 0.35); }
-  .trade-col-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; font-size: 13px; font-weight: 800; color: #f8fafc; border-bottom: 1px solid rgba(255,255,255,0.22); }
-  .trade-col-my .trade-col-head { background: rgba(59, 130, 246, 0.35); }
-  .trade-col-other .trade-col-head { background: rgba(255, 255, 255, 0.04); }
-  .trade-col-body { flex: 1; min-height: 116px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; }
-  .trade-coin-pill { display: inline-block; width: fit-content; background: rgba(10, 15, 24, 0.62); border: 1px solid #fde047; color: #fde047; font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 6px; }
-  .trade-msg { font-size: 12px; color: #dbeafe; margin-top: 8px; }
-  .trade-col-other .trade-msg { color: #94a3b8; }
-  .trade-actions { background: linear-gradient(180deg, #253f61 0%, #17273b 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px 8px; }
-  .trade-cancel-btn { background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%); border: 1px solid #fca5a5; color: #fff; font-weight: 800; font-size: 13px; padding: 9px 16px; cursor: pointer; display: flex; align-items: center; gap: 6px; border-radius: 6px; }
-  .trade-cancel-btn:hover { filter: brightness(1.12); }
-  .trade-expire { font-size: 10px; font-weight: 800; color: #cbd5e1; letter-spacing: 0.6px; text-align: center; }
-
   .crash-screen { background: #0d1624; border: 1px solid #355070; border-radius: 10px; height: 170px; display: flex; align-items: center; justify-content: center; flex-direction: column; margin-bottom: 12px; position: relative; }
   .crash-mult { font-size: 46px; font-weight: 900; color: #4ade80; }
   .crash-mult.crashed { color: #f87171; }
@@ -560,7 +919,7 @@
     .inspect-right-panels { margin-top: 0; }
     .inspect-top { grid-template-columns: 76px 1fr; gap: 10px; }
     .inv-body { grid-template-columns: 1fr 195px; }
-    .trade-card { grid-template-columns: 1fr 1fr 112px; min-height: 136px; }
+    .trade-card { grid-template-columns: 1fr 1fr 100px; min-height: 120px; }
     .eq-grid-5x2 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
     .workspace { padding: 6px 10px 4px; gap: 8px; }
     .card-row { gap: 6px; }
@@ -815,8 +1174,6 @@
       <div class="upload-status" id="avatar-upload-status"></div>
 
       <div id="admin-cosmetics" style="display:none;">
-        <div class="section-label">Edit Avatar (Admin Only)</div>
-        <div class="avatar-picker" id="avatar-picker"></div>
         <div class="section-label">Edit Frame (Admin Only)</div>
         <div class="frame-picker" id="frame-picker"></div>
       </div>
@@ -841,7 +1198,6 @@
         <div class="inspect-top">
           <div style="text-align:center;">
             <div class="inspect-ring" id="inspect-avatar">U</div>
-            <!-- Role label removed as requested -->
             <div class="profile-meta-dates" style="margin-top:8px;">
               <div id="inspect-joined">Joined —</div>
               <div id="inspect-lastseen">Last Seen: —</div>
@@ -939,16 +1295,39 @@
   </div>
 </div>
 
-<!-- SOCIAL DRAWER -->
+<!-- SOCIAL DRAWER - RIGHT SIDE PANEL -->
 <div class="modal-backdrop" id="social-modal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('social-modal'); stopChatPolling();">x</button>
-    <div class="social-tabs">
-      <div class="social-tab active" id="tab-chat" onclick="switchSocialTab('chat')">Chat</div>
-      <div class="social-tab" id="tab-friends" onclick="switchSocialTab('friends')">Friends</div>
-      <div class="social-tab" id="tab-trades" onclick="switchSocialTab('trades')">Trades</div>
+  <div class="social-panel">
+    <div class="social-header">
+      <div class="social-tabs">
+        <button class="social-tab active" id="tab-chat" onclick="switchSocialTab('chat')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Chat
+        </button>
+        <button class="social-tab" id="tab-friends" onclick="switchSocialTab('friends')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Friends
+        </button>
+        <button class="social-tab" id="tab-trades" onclick="switchSocialTab('trades')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3h5v5"/>
+            <path d="M8 21H3v-5"/>
+            <path d="M21 3l-7 7"/>
+            <path d="M3 21l7-7"/>
+          </svg>
+          Trades
+        </button>
+      </div>
+      <button class="social-close" onclick="closeModal('social-modal'); stopChatPolling();">x</button>
     </div>
-    <div id="social-content"></div>
+    <div class="social-body" id="social-content"></div>
   </div>
 </div>
 
@@ -1086,12 +1465,12 @@ const STORAGE_FRIENDS = 'simbeta_friends_v1';
 
 const MAX_GIF_BYTES = 700 * 1024;
 
-const AVATAR_OPTIONS = ['LETTER', 'ADM', 'PRO', 'VIP', 'ACE', 'TOP'];
 const FRAME_OPTIONS = [
   { id: 'frame-none', label: 'None', color: '#475569' },
   { id: 'frame-gold', label: 'Gold', color: '#f5b942' },
   { id: 'frame-neon', label: 'Neon', color: '#e879f9' },
-  { id: 'frame-cyan', label: 'Cyan', color: '#38bdf8' }
+  { id: 'frame-cyan', label: 'Cyan', color: '#38bdf8' },
+  { id: 'frame-pepe', label: 'Pepe', color: '#4ade80' }
 ];
 
 /* Kompakte Waffen-Anzahl (keine Messer/Sticker) -> Summe: 1404 */
@@ -1332,7 +1711,21 @@ async function handleAuth(mode) {
   const num = Math.max(users.length, Object.keys(allRemoteUsers).length) + 1;
   const isAdmin = num === 1;
   const now = Date.now();
-  const newUser = { email, pass, id: isAdmin ? 'Admin1' : 'UserId' + num, role: isAdmin ? 'admin' : 'user', username: isAdmin ? 'Admin' : 'Player' + num, usernameLocked: false, bio: 'Welcome to my profile!', avatar: 'LETTER', customAvatar: '', frame: 'frame-none', coins: 10000, createdAt: now, lastLogin: now, updatedAt: now };
+  const newUser = {
+    email, pass,
+    id: isAdmin ? 'Admin1' : 'UserId' + num,
+    role: isAdmin ? 'admin' : 'user',
+    username: isAdmin ? 'Admin' : 'Player' + num,
+    usernameLocked: false,
+    bio: 'Welcome to my profile!',
+    avatar: 'LETTER',
+    customAvatar: '',
+    frame: 'frame-none',
+    coins: 10000,
+    createdAt: now,
+    lastLogin: now,
+    updatedAt: now
+  };
   upsertLocalUser(newUser); await syncUserToFirebase(newUser);
   localStorage.setItem(STORAGE_SESSION, email); await bootApp();
 }
@@ -1341,10 +1734,19 @@ function logout() { stopChatPolling(); localStorage.removeItem(STORAGE_SESSION);
 
 function applyAvatar(el, user) {
   const u = user || {};
-  el.className = 'avatar-wrap ' + (u.role === 'admin' ? (u.frame || 'frame-none') : 'frame-none');
-  if (u.customAvatar) { el.innerHTML = ''; const img = document.createElement('img'); img.src = u.customAvatar; img.alt = u.username || 'Avatar'; el.appendChild(img); el.style.background = '#0f1724'; return; }
-  if (u.role === 'admin' && u.avatar && u.avatar !== 'LETTER') { el.textContent = u.avatar; el.style.background = '#1e293b'; }
-  else { el.textContent = (u.username || 'P').charAt(0).toUpperCase(); el.style.background = '#1d4ed8'; }
+  const frameClass = (u.role === 'admin' ? (u.frame || 'frame-none') : 'frame-none');
+  el.className = 'avatar-wrap ' + frameClass;
+  if (u.customAvatar) {
+    el.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = u.customAvatar;
+    img.alt = u.username || 'Avatar';
+    el.appendChild(img);
+    el.style.background = '#0f1724';
+    return;
+  }
+  el.textContent = (u.username || 'P').charAt(0).toUpperCase();
+  el.style.background = '#1d4ed8';
 }
 
 function renderTopBar(user) {
@@ -1374,7 +1776,7 @@ async function bootApp() {
   user = upsertLocalUser(user); renderTopBar(user); syncUserToFirebase(user);
 }
 
-let tempAvatar = 'LETTER', tempFrame = 'frame-none', tempCustomAvatar = '';
+let tempFrame = 'frame-none', tempCustomAvatar = '';
 
 async function openProfile() {
   let user = getCurrentUser(); if (!user) return;
@@ -1401,51 +1803,126 @@ function toggleEditProfile(editing) {
   const nameInput = document.getElementById('edit-username'), note = document.getElementById('name-lock-note');
   nameInput.value = user.username; document.getElementById('edit-bio').value = user.bio || ''; document.getElementById('avatar-upload-status').textContent = '';
   tempCustomAvatar = user.customAvatar || ''; updateGalleryPreview();
-  if (user.role === 'admin') { nameInput.disabled = false; note.textContent = '(Admin: unlimited changes)'; document.getElementById('admin-cosmetics').style.display = 'block'; document.getElementById('user-cosmetics-locked').style.display = 'none'; buildCosmeticPickers(user); }
-  else { document.getElementById('admin-cosmetics').style.display = 'none'; document.getElementById('user-cosmetics-locked').style.display = 'block'; nameInput.disabled = !!user.usernameLocked; note.textContent = user.usernameLocked ? '(Locked)' : '(Can only be changed ONCE)'; }
+  if (user.role === 'admin') {
+    nameInput.disabled = false;
+    note.textContent = '(Admin: unlimited changes)';
+    document.getElementById('admin-cosmetics').style.display = 'block';
+    document.getElementById('user-cosmetics-locked').style.display = 'none';
+    buildCosmeticPickers(user);
+  } else {
+    document.getElementById('admin-cosmetics').style.display = 'none';
+    document.getElementById('user-cosmetics-locked').style.display = 'block';
+    nameInput.disabled = !!user.usernameLocked;
+    note.textContent = user.usernameLocked ? '(Locked)' : '(Can only be changed ONCE)';
+  }
 }
 
-function updateGalleryPreview() { const preview = document.getElementById('gallery-preview'); if (!preview) return; if (tempCustomAvatar) { preview.src = tempCustomAvatar; preview.style.display = 'block'; } else { preview.style.display = 'none'; preview.removeAttribute('src'); } }
+function updateGalleryPreview() {
+  const preview = document.getElementById('gallery-preview');
+  if (!preview) return;
+  if (tempCustomAvatar) {
+    preview.src = tempCustomAvatar;
+    preview.style.display = 'block';
+  } else {
+    preview.style.display = 'none';
+    preview.removeAttribute('src');
+  }
+}
 function handleAvatarFileChange(event) {
-  const file = event.target.files && event.target.files[0]; const statusEl = document.getElementById('avatar-upload-status'); if (!file) return;
+  const file = event.target.files && event.target.files[0];
+  const statusEl = document.getElementById('avatar-upload-status');
+  if (!file) return;
   const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
-  if (isGif && file.size > MAX_GIF_BYTES) { statusEl.style.color = '#f87171'; statusEl.textContent = 'GIF is too large (max ~700 KB).'; return; }
+  if (isGif && file.size > MAX_GIF_BYTES) {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'GIF is too large (max ~700 KB).';
+    return;
+  }
   const reader = new FileReader();
   reader.onload = function(e) {
     const dataUrl = String(e.target.result || '');
-    if (isGif || dataUrl.startsWith('data:image/gif')) { tempCustomAvatar = dataUrl; updateGalleryPreview(); statusEl.style.color = '#4ade80'; statusEl.textContent = 'GIF ready.'; return; }
+    if (isGif || dataUrl.startsWith('data:image/gif')) {
+      tempCustomAvatar = dataUrl;
+      updateGalleryPreview();
+      statusEl.style.color = '#4ade80';
+      statusEl.textContent = 'GIF ready.';
+      return;
+    }
     const img = new Image();
     img.onload = function() {
-      const size = 160, canvas = document.createElement('canvas'); canvas.width = size; canvas.height = size;
+      const size = 160, canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
       const ctx = canvas.getContext('2d'), minSide = Math.min(img.width, img.height);
       ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
-      tempCustomAvatar = canvas.toDataURL('image/jpeg', 0.78); updateGalleryPreview(); statusEl.style.color = '#4ade80'; statusEl.textContent = 'Image ready.';
+      tempCustomAvatar = canvas.toDataURL('image/jpeg', 0.78);
+      updateGalleryPreview();
+      statusEl.style.color = '#4ade80';
+      statusEl.textContent = 'Image ready.';
     };
     img.src = dataUrl;
   };
   reader.readAsDataURL(file);
 }
-function clearCustomAvatar() { tempCustomAvatar = ''; const input = document.getElementById('avatar-file-input'); if (input) input.value = ''; document.getElementById('avatar-upload-status').textContent = ''; updateGalleryPreview(); }
+function clearCustomAvatar() {
+  tempCustomAvatar = '';
+  const input = document.getElementById('avatar-file-input');
+  if (input) input.value = '';
+  document.getElementById('avatar-upload-status').textContent = '';
+  updateGalleryPreview();
+}
 function buildCosmeticPickers(user) {
-  tempAvatar = user.avatar || 'LETTER'; tempFrame = user.frame || 'frame-none';
-  const ap = document.getElementById('avatar-picker'); ap.innerHTML = '';
-  AVATAR_OPTIONS.forEach(opt => { const d = document.createElement('div'); d.className = 'pick-item' + (tempAvatar === opt ? ' selected' : ''); d.textContent = opt === 'LETTER' ? (user.username.charAt(0).toUpperCase() || 'A') : opt; d.onclick = () => { tempAvatar = opt; buildCosmeticPickers({ ...user, avatar: tempAvatar, frame: tempFrame }); }; ap.appendChild(d); });
-  const fp = document.getElementById('frame-picker'); fp.innerHTML = '';
-  FRAME_OPTIONS.forEach(f => { const d = document.createElement('div'); d.className = 'pick-item' + (tempFrame === f.id ? ' selected' : ''); d.style.borderColor = f.color; d.style.fontSize = '9px'; d.textContent = f.label; d.onclick = () => { tempFrame = f.id; buildCosmeticPickers({ ...user, avatar: tempAvatar, frame: tempFrame }); }; fp.appendChild(d); });
+  tempFrame = user.frame || 'frame-none';
+  const fp = document.getElementById('frame-picker');
+  fp.innerHTML = '';
+  FRAME_OPTIONS.forEach(f => {
+    const d = document.createElement('div');
+    d.className = 'pick-item' + (tempFrame === f.id ? ' selected' : '');
+    d.style.borderColor = f.color;
+    d.style.fontSize = '9px';
+    d.textContent = f.label;
+    d.onclick = () => {
+      tempFrame = f.id;
+      buildCosmeticPickers({ ...user, frame: tempFrame });
+    };
+    fp.appendChild(d);
+  });
 }
 async function saveProfile() {
   const user = getCurrentUser(); if (!user) return;
   const newName = document.getElementById('edit-username').value.trim(), newBio = document.getElementById('edit-bio').value;
-  if (newName && (user.role === 'admin' || !user.usernameLocked)) { if (user.role !== 'admin' && newName !== user.username) user.usernameLocked = true; user.username = newName; }
-  user.bio = newBio; user.customAvatar = tempCustomAvatar;
-  if (user.role === 'admin') { user.avatar = tempAvatar; user.frame = tempFrame; }
-  const now = Date.now(); user.lastLogin = now; user.updatedAt = now;
-  upsertLocalUser(user); await syncUserToFirebase(user); renderTopBar(user); openProfile();
+  if (newName && (user.role === 'admin' || !user.usernameLocked)) {
+    if (user.role !== 'admin' && newName !== user.username) user.usernameLocked = true;
+    user.username = newName;
+  }
+  user.bio = newBio;
+  user.customAvatar = tempCustomAvatar;
+  if (user.role === 'admin') {
+    user.frame = tempFrame;
+  }
+  const now = Date.now();
+  user.lastLogin = now;
+  user.updatedAt = now;
+  upsertLocalUser(user);
+  await syncUserToFirebase(user);
+  renderTopBar(user);
+  openProfile();
 }
 
-function openSocial() { switchSocialTab('chat'); document.getElementById('social-modal').classList.add('open'); }
-function startChatPolling() { stopChatPolling(); fetchAndRenderChat(); chatPollTimer = setInterval(fetchAndRenderChat, 3000); }
-function stopChatPolling() { if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; } }
+function openSocial() {
+  switchSocialTab('chat');
+  document.getElementById('social-modal').classList.add('open');
+}
+function startChatPolling() {
+  stopChatPolling();
+  fetchAndRenderChat();
+  chatPollTimer = setInterval(fetchAndRenderChat, 3000);
+}
+function stopChatPolling() {
+  if (chatPollTimer) {
+    clearInterval(chatPollTimer);
+    chatPollTimer = null;
+  }
+}
 function resolveUserProfile(msg) {
   const email = normalizeEmail(msg.authorEmail), allUsers = Object.values(remoteUsersCache || {}), localUsers = getUsers();
   const foundRemote = (email ? (remoteUsersCache[safeKey(email)] || allUsers.find(u => normalizeEmail(u && u.email) === email)) : null) || allUsers.find(u => u && ((msg.authorId && String(u.id || '').toLowerCase() === String(msg.authorId).toLowerCase()) || (!msg.authorId && msg.author && String(u.username || '').toLowerCase() === String(msg.author).toLowerCase())));
@@ -1473,51 +1950,119 @@ async function fetchAndRenderChat() {
   } catch (e) { console.warn('Chat fetch error:', e); }
 }
 function renderChatMessages() {
-  const container = document.getElementById('chat-messages'); if (!container) return; container.innerHTML = '';
-  if (!chatMessages.length) { container.innerHTML = '<div style="font-size:12px;color:#94a3b8;text-align:center;margin-top:40px;">No messages yet. Say hi!</div>'; return; }
+  const container = document.getElementById('chat-messages');
+  if (!container) return;
+  container.innerHTML = '';
+  if (!chatMessages.length) {
+    container.innerHTML = '<div style="font-size:12px;color:#94a3b8;text-align:center;margin-top:40px;">No messages yet. Say hi!</div>';
+    return;
+  }
   chatMessages.forEach(m => {
-    const profile = resolveUserProfile(m), row = document.createElement('div'); row.className = 'msg-row';
-    const av = document.createElement('div'); av.className = 'msg-avatar'; applyAvatar(av, profile); av.onclick = () => openInspectUser(profile);
-    const bubble = document.createElement('div'); bubble.className = 'msg-bubble';
-    const left = document.createElement('div'), author = document.createElement('div'); author.className = 'msg-author'; author.textContent = profile.username + (profile.role === 'admin' ? ' [ADMIN]' : ''); author.onclick = () => openInspectUser(profile);
-    const text = document.createElement('div'); text.className = 'msg-text'; text.textContent = m.text; left.appendChild(author); left.appendChild(text);
-    const time = document.createElement('div'); time.className = 'msg-time'; time.textContent = m.time || '';
-    bubble.appendChild(left); bubble.appendChild(time); row.appendChild(av); row.appendChild(bubble); container.appendChild(row);
+    const profile = resolveUserProfile(m);
+    const row = document.createElement('div');
+    row.className = 'msg-row';
+    const av = document.createElement('div');
+    av.className = 'msg-avatar';
+    applyAvatar(av, profile);
+    av.onclick = () => openInspectUser(profile);
+    const bubble = document.createElement('div');
+    bubble.className = 'msg-bubble';
+    const left = document.createElement('div');
+    const author = document.createElement('div');
+    author.className = 'msg-author';
+    author.textContent = profile.username + (profile.role === 'admin' ? ' [ADMIN]' : '');
+    author.onclick = () => openInspectUser(profile);
+    const text = document.createElement('div');
+    text.className = 'msg-text';
+    text.textContent = m.text;
+    left.appendChild(author);
+    left.appendChild(text);
+    const time = document.createElement('div');
+    time.className = 'msg-time';
+    time.textContent = m.time || '';
+    bubble.appendChild(left);
+    bubble.appendChild(time);
+    row.appendChild(av);
+    row.appendChild(bubble);
+    container.appendChild(row);
   });
   container.scrollTop = container.scrollHeight;
 }
 async function sendLiveChat() {
-  const input = document.getElementById('chat-input'); const val = input?.value.trim(); if (!val) return;
+  const input = document.getElementById('chat-input');
+  const val = input?.value.trim();
+  if (!val) return;
   const user = getCurrentUser(), now = new Date();
-  const msg = { author: user ? user.username : 'Player', authorEmail: user ? normalizeEmail(user.email) : '', authorId: user ? user.id : '', isAdmin: user ? user.role === 'admin' : false, text: val, time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'), ts: Date.now() };
+  const msg = {
+    author: user ? user.username : 'Player',
+    authorEmail: user ? normalizeEmail(user.email) : '',
+    authorId: user ? user.id : '',
+    isAdmin: user ? user.role === 'admin' : false,
+    text: val,
+    time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
+    ts: Date.now()
+  };
   input.value = '';
-  try { await dbPush('chat', msg); fetchAndRenderChat(); } catch { chatMessages.push(msg); renderChatMessages(); }
+  try {
+    await dbPush('chat', msg);
+    fetchAndRenderChat();
+  } catch {
+    chatMessages.push(msg);
+    renderChatMessages();
+  }
 }
 
 function openInspectUser(profile) {
   inspectedUserData = profile;
   const ring = document.getElementById('inspect-avatar');
   ring.className = 'inspect-ring ' + (profile.role === 'admin' ? (profile.frame || 'frame-none') : 'frame-none');
-  if (profile.customAvatar) { ring.innerHTML = ''; const img = document.createElement('img'); img.src = profile.customAvatar; img.alt = profile.username || 'Avatar'; ring.appendChild(img); }
-  else ring.textContent = (profile.username || 'P').charAt(0).toUpperCase();
+  if (profile.customAvatar) {
+    ring.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = profile.customAvatar;
+    img.alt = profile.username || 'Avatar';
+    ring.appendChild(img);
+  } else {
+    ring.textContent = (profile.username || 'P').charAt(0).toUpperCase();
+  }
   renderRichText(document.getElementById('inspect-username'), profile.username);
   renderRichText(document.getElementById('inspect-bio'), profile.bio || 'Welcome on my profile!');
   document.getElementById('inspect-badge').style.display = profile.role === 'admin' ? 'inline-block' : 'none';
   document.getElementById('inspect-coins').textContent = '$ ' + Number(profile.coins || 0).toLocaleString('en-US');
 
-  // Join date & Last seen visible for every user
   document.getElementById('inspect-joined').textContent = profile.createdAt ? formatJoinedDate(profile.createdAt) : 'Joined —';
   document.getElementById('inspect-lastseen').textContent = profile.lastLogin ? formatLastSeenDate(profile.lastLogin) : 'Last Seen: —';
 
   const isFriend = getLocalFriends().some(f => (profile.email && normalizeEmail(f.email) === normalizeEmail(profile.email)) || (profile.id && f.id === profile.id) || f.username === profile.username);
-  const addBtn = document.getElementById('inspect-add-btn'); addBtn.textContent = isFriend ? 'Friends' : '+ Add'; addBtn.classList.toggle('added', isFriend);
+  const addBtn = document.getElementById('inspect-add-btn');
+  addBtn.textContent = isFriend ? 'Friends' : '+ Add';
+  addBtn.classList.toggle('added', isFriend);
   document.getElementById('inspect-modal').classList.add('open');
 }
 function toggleInspectedFriend() {
   if (!inspectedUserData) return;
-  const friends = getLocalFriends(), matches = f => (inspectedUserData.email && normalizeEmail(f.email) === normalizeEmail(inspectedUserData.email)) || (inspectedUserData.id && f.id === inspectedUserData.id) || f.username === inspectedUserData.username;
-  if (friends.some(matches)) { saveLocalFriends(friends.filter(f => !matches(f))); showRefundToast(`${inspectedUserData.username} removed from Friends`); }
-  else { friends.push({ email: inspectedUserData.email || '', id: inspectedUserData.id || '', username: inspectedUserData.username || 'Player', role: inspectedUserData.role || 'user', bio: inspectedUserData.bio || '', coins: inspectedUserData.coins || 0, avatar: inspectedUserData.avatar || 'LETTER', customAvatar: inspectedUserData.customAvatar || '', frame: inspectedUserData.frame || 'frame-none', createdAt: inspectedUserData.createdAt || null, lastLogin: inspectedUserData.lastLogin || null }); saveLocalFriends(friends); showRefundToast(`${inspectedUserData.username} added to Friends`); }
+  const friends = getLocalFriends();
+  const matches = f => (inspectedUserData.email && normalizeEmail(f.email) === normalizeEmail(inspectedUserData.email)) || (inspectedUserData.id && f.id === inspectedUserData.id) || f.username === inspectedUserData.username;
+  if (friends.some(matches)) {
+    saveLocalFriends(friends.filter(f => !matches(f)));
+    showRefundToast(`${inspectedUserData.username} removed from Friends`);
+  } else {
+    friends.push({
+      email: inspectedUserData.email || '',
+      id: inspectedUserData.id || '',
+      username: inspectedUserData.username || 'Player',
+      role: inspectedUserData.role || 'user',
+      bio: inspectedUserData.bio || '',
+      coins: inspectedUserData.coins || 0,
+      avatar: inspectedUserData.avatar || 'LETTER',
+      customAvatar: inspectedUserData.customAvatar || '',
+      frame: inspectedUserData.frame || 'frame-none',
+      createdAt: inspectedUserData.createdAt || null,
+      lastLogin: inspectedUserData.lastLogin || null
+    });
+    saveLocalFriends(friends);
+    showRefundToast(`${inspectedUserData.username} added to Friends`);
+  }
   openInspectUser(inspectedUserData);
   if (document.getElementById('tab-friends').classList.contains('active')) renderFriendsTab(document.getElementById('social-content'));
 }
@@ -1527,8 +2072,15 @@ function openInventoryTradeModal() {
   document.getElementById('inv-admin-coins-wrap').style.display = isAdmin ? 'block' : 'none';
   document.getElementById('inv-trade-coins').value = '0';
   const av = document.getElementById('inv-avatar');
-  if (inspectedUserData.customAvatar) { av.innerHTML = ''; const img = document.createElement('img'); img.src = inspectedUserData.customAvatar; img.alt = inspectedUserData.username || 'Avatar'; av.appendChild(img); }
-  else av.textContent = (inspectedUserData.username || 'P').charAt(0).toUpperCase();
+  if (inspectedUserData.customAvatar) {
+    av.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = inspectedUserData.customAvatar;
+    img.alt = inspectedUserData.username || 'Avatar';
+    av.appendChild(img);
+  } else {
+    av.textContent = (inspectedUserData.username || 'P').charAt(0).toUpperCase();
+  }
   document.getElementById('inv-title').textContent = `${inspectedUserData.username || 'Player'}'s inventory`;
   document.getElementById('inv-trade-note').value = '';
   document.getElementById('inventory-trade-modal').classList.add('open');
@@ -1538,61 +2090,152 @@ async function submitInventoryTrade() {
   const coins = me.role === 'admin' ? Math.max(0, Math.floor(Number(document.getElementById('inv-trade-coins').value) || 0)) : 0;
   const note = document.getElementById('inv-trade-note').value.trim() || 'No message attached';
   const id = 'tr_' + Date.now();
-  const trade = { id, senderName: me.username, senderId: me.id, receiverName: inspectedUserData.username || 'Player', receiverId: inspectedUserData.id || inspectedUserData.username, senderCoins: coins, receiverCoins: 0, note, createdAt: Date.now() };
-  const trades = getLocalTrades(); trades.unshift(trade); saveLocalTrades(trades);
+  const trade = {
+    id,
+    senderName: me.username,
+    senderId: me.id,
+    receiverName: inspectedUserData.username || 'Player',
+    receiverId: inspectedUserData.id || inspectedUserData.username,
+    senderCoins: coins,
+    receiverCoins: 0,
+    note,
+    createdAt: Date.now()
+  };
+  const trades = getLocalTrades();
+  trades.unshift(trade);
+  saveLocalTrades(trades);
   try { await dbPut(`trades/${id}`, trade); } catch {}
-  closeModal('inventory-trade-modal'); closeModal('inspect-modal'); showRefundToast(`Trade sent to ${inspectedUserData.username}`);
+  closeModal('inventory-trade-modal');
+  closeModal('inspect-modal');
+  showRefundToast(`Trade sent to ${inspectedUserData.username}`);
 }
 
 function renderFriendsTab(box) {
   const friends = getLocalFriends();
-  if (!friends.length) { box.innerHTML = '<div class="placeholder-box"><h3>No Friends Yet</h3><p style="font-size:12px;margin-top:6px;">Click a player in Chat and press + Add.</p></div>'; return; }
+  if (!friends.length) {
+    box.innerHTML = '<div class="placeholder-box"><h3>No Friends Yet</h3><p style="font-size:12px;margin-top:6px;">Click a player in Chat and press + Add.</p></div>';
+    return;
+  }
   box.innerHTML = '<div class="friends-grid" id="friends-grid"></div>';
   const grid = document.getElementById('friends-grid');
   friends.forEach((f, idx) => {
     const merged = { ...f, ...resolveUserProfile({ authorEmail: f.email, authorId: f.id, author: f.username, isAdmin: f.role === 'admin' }) };
-    const card = document.createElement('div'); card.className = 'friend-card'; card.onclick = () => openInspectUser(merged);
-    const rm = document.createElement('button'); rm.className = 'friend-remove'; rm.textContent = 'x'; rm.onclick = (ev) => { ev.stopPropagation(); saveLocalFriends(getLocalFriends().filter((_, i) => i !== idx)); renderFriendsTab(box); };
-    const ring = document.createElement('div'); ring.className = 'friend-ring ' + (merged.role === 'admin' ? (merged.frame || 'frame-gold') : 'frame-gold');
-    if (merged.customAvatar) { const img = document.createElement('img'); img.src = merged.customAvatar; img.alt = merged.username; ring.appendChild(img); } else ring.textContent = (merged.username || 'P').charAt(0).toUpperCase();
-    const name = document.createElement('div'); name.className = 'friend-name'; name.textContent = merged.username;
-    card.appendChild(rm); card.appendChild(ring); card.appendChild(name); grid.appendChild(card);
+    const card = document.createElement('div');
+    card.className = 'friend-card';
+    card.onclick = () => openInspectUser(merged);
+    const rm = document.createElement('button');
+    rm.className = 'friend-remove';
+    rm.textContent = 'x';
+    rm.onclick = (ev) => {
+      ev.stopPropagation();
+      saveLocalFriends(getLocalFriends().filter((_, i) => i !== idx));
+      renderFriendsTab(box);
+    };
+    const ring = document.createElement('div');
+    ring.className = 'friend-ring ' + (merged.role === 'admin' ? (merged.frame || 'frame-gold') : 'frame-gold');
+    if (merged.customAvatar) {
+      const img = document.createElement('img');
+      img.src = merged.customAvatar;
+      img.alt = merged.username;
+      ring.appendChild(img);
+    } else {
+      ring.textContent = (merged.username || 'P').charAt(0).toUpperCase();
+    }
+    const name = document.createElement('div');
+    name.className = 'friend-name';
+    name.textContent = merged.username;
+    card.appendChild(rm);
+    card.appendChild(ring);
+    card.appendChild(name);
+    grid.appendChild(card);
   });
 }
 
 function switchSocialTab(tab) {
-  ['chat', 'friends', 'trades'].forEach(t => document.getElementById('tab-' + t).classList.toggle('active', t === tab));
+  ['chat', 'friends', 'trades'].forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.classList.toggle('active', t === tab);
+  });
   const box = document.getElementById('social-content');
   if (tab === 'chat') {
-    box.innerHTML = `<div class="chat-layout"><div class="channel-rail"><div class="channel-label">Channel:</div><button class="globe-btn" title="Global Chat" onclick="fetchAndRenderChat()"><img class="globe-img" src="./globe.png" alt="Global" onerror="this.onerror=null;this.src=FALLBACK_GLOBE_SVG;" /></button></div><div class="chat-main"><div class="chat-messages" id="chat-messages"></div><div class="chat-input-bar"><input type="text" id="chat-input" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendLiveChat()" /><button class="chat-send-btn" onclick="sendLiveChat()">&gt;</button></div></div></div>`;
+    box.innerHTML = `
+      <div class="chat-layout">
+        <div class="channel-rail">
+          <div class="channel-label">Channel</div>
+          <button class="globe-btn" title="Global Chat" onclick="fetchAndRenderChat()">
+            <img class="globe-img" src="./globe.png" alt="Global" onerror="this.onerror=null;this.src=FALLBACK_GLOBE_SVG;" />
+          </button>
+        </div>
+        <div class="chat-main">
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-bar">
+            <input type="text" id="chat-input" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendLiveChat()" />
+            <button class="chat-send-btn" onclick="sendLiveChat()">›</button>
+          </div>
+        </div>
+      </div>`;
     startChatPolling();
-  } else if (tab === 'friends') { stopChatPolling(); renderFriendsTab(box); }
-  else { stopChatPolling(); renderTradesTab(box); }
+  } else if (tab === 'friends') {
+    stopChatPolling();
+    renderFriendsTab(box);
+  } else {
+    stopChatPolling();
+    renderTradesTab(box);
+  }
 }
 
 function resolveReceiverName(receiverRef) {
-  const ref = String(receiverRef || '').trim(); if (!ref) return 'Player';
+  const ref = String(receiverRef || '').trim();
+  if (!ref) return 'Player';
   const match = [...Object.values(remoteUsersCache || {}), ...getUsers()].find(u => u && ((u.id && String(u.id).toLowerCase() === ref.toLowerCase()) || (u.username && String(u.username).toLowerCase() === ref.toLowerCase())));
   return match ? match.username : ref;
 }
 
 async function renderTradesTab(box) {
-  box.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Loading trades...</div>';
+  box.innerHTML = '<div style="font-size:12px;color:#94a3b8;padding:16px;">Loading trades...</div>';
   let trades = getLocalTrades();
   try {
     const [remote, users] = await Promise.all([dbGet('trades').catch(() => null), dbGet('users').catch(() => null)]);
     if (users) remoteUsersCache = users;
-    if (remote) { trades = Object.entries(remote).map(([id, t]) => ({ id, ...t })); saveLocalTrades(trades); }
+    if (remote) {
+      trades = Object.entries(remote).map(([id, t]) => ({ id, ...t }));
+      saveLocalTrades(trades);
+    }
   } catch {}
   trades.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  if (!trades.length) { box.innerHTML = '<div class="placeholder-box"><h3>Trades are in progress.</h3></div>'; return; }
+  if (!trades.length) {
+    box.innerHTML = '<div class="placeholder-box"><h3>Trades are in progress.</h3></div>';
+    return;
+  }
   box.innerHTML = '';
+  const scroll = document.createElement('div');
+  scroll.style.cssText = 'overflow-y:auto;flex:1;padding:12px 0;';
   trades.forEach(t => {
-    const card = document.createElement('div'); card.className = 'trade-card'; card.dataset.tradeId = t.id;
+    const card = document.createElement('div');
+    card.className = 'trade-card';
+    card.dataset.tradeId = t.id;
     const sCoins = Number(t.senderCoins || 0), rCoins = Number(t.receiverCoins || 0);
-    card.innerHTML = `<div class="trade-col-my"><div class="trade-col-head"><span>My items</span><span>${sCoins.toLocaleString('en-US')}€</span></div><div class="trade-col-body"><div class="trade-coin-pill">${sCoins.toLocaleString('en-US')}€</div><div class="trade-msg">${escapeHtml(t.note || 'No message attached')}</div></div></div><div class="trade-col-other"><div class="trade-col-head"><span>${escapeHtml(t.receiverName || resolveReceiverName(t.receiverId))}</span><span>${rCoins.toLocaleString('en-US')}€</span></div><div class="trade-col-body"><div class="trade-coin-pill">${rCoins.toLocaleString('en-US')}€</div></div></div><div class="trade-actions"><button class="trade-cancel-btn" onclick="cancelTrade('${t.id}')">✕ Cancel</button><div class="trade-expire">EXPIRES IN 48 H</div></div>`;
-    box.appendChild(card);
+    card.innerHTML = `
+      <div class="trade-col-my">
+        <div class="trade-col-head"><span>My items</span><span>${sCoins.toLocaleString('en-US')}€</span></div>
+        <div class="trade-col-body">
+          <div class="trade-coin-pill">${sCoins.toLocaleString('en-US')}€</div>
+          <div class="trade-msg">${escapeHtml(t.note || 'No message attached')}</div>
+        </div>
+      </div>
+      <div class="trade-col-other">
+        <div class="trade-col-head"><span>${escapeHtml(t.receiverName || resolveReceiverName(t.receiverId))}</span><span>${rCoins.toLocaleString('en-US')}€</span></div>
+        <div class="trade-col-body">
+          <div class="trade-coin-pill">${rCoins.toLocaleString('en-US')}€</div>
+        </div>
+      </div>
+      <div class="trade-actions">
+        <button class="trade-cancel-btn" onclick="cancelTrade('${t.id}')">✕ Cancel</button>
+        <div class="trade-expire">EXPIRES IN 48 H</div>
+      </div>`;
+    scroll.appendChild(card);
   });
+  box.appendChild(scroll);
 }
 
 async function cancelTrade(tradeId) {
@@ -1601,92 +2244,228 @@ async function cancelTrade(tradeId) {
   saveLocalTrades(trades.filter(t => t.id !== tradeId));
   try { await dbDelete(`trades/${encodeURIComponent(tradeId)}`); } catch {}
   const currentUser = getCurrentUser();
-  if (currentUser && refundCoins > 0) { currentUser.coins = (Number(currentUser.coins) || 0) + refundCoins; await updateUser(currentUser); renderTopBar(currentUser); showRefundToast(`+$${refundCoins.toLocaleString('en-US')} Coins refunded`); }
-  setTimeout(() => { const box = document.getElementById('social-content'); if (box && document.getElementById('tab-trades').classList.contains('active')) renderTradesTab(box); }, 290);
+  if (currentUser && refundCoins > 0) {
+    currentUser.coins = (Number(currentUser.coins) || 0) + refundCoins;
+    await updateUser(currentUser);
+    renderTopBar(currentUser);
+    showRefundToast(`+$${refundCoins.toLocaleString('en-US')} Coins refunded`);
+  }
+  setTimeout(() => {
+    const box = document.getElementById('social-content');
+    if (box && document.getElementById('tab-trades').classList.contains('active')) renderTradesTab(box);
+  }, 290);
 }
 
-function showRefundToast(text) { const el = document.getElementById('refund-toast'); if (!el) return; el.textContent = text; el.classList.add('show'); clearTimeout(refundTimer); refundTimer = setTimeout(() => el.classList.remove('show'), 2800); }
-function openInfoModal(title, body) { document.getElementById('info-title').textContent = title; document.getElementById('info-body').textContent = body; document.getElementById('info-modal').classList.add('open'); }
+function showRefundToast(text) {
+  const el = document.getElementById('refund-toast');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(refundTimer);
+  refundTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+function openInfoModal(title, body) {
+  document.getElementById('info-title').textContent = title;
+  document.getElementById('info-body').textContent = body;
+  document.getElementById('info-modal').classList.add('open');
+}
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
 function openAdminTool() { loadAndRenderAdminUsers(); document.getElementById('admin-modal').classList.add('open'); }
 async function loadAndRenderAdminUsers() {
-  const list = document.getElementById('admin-member-list'); list.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Loading accounts...</div>';
+  const list = document.getElementById('admin-member-list');
+  list.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Loading accounts...</div>';
   let users = [];
-  try { const data = await dbGet('users'); if (data) remoteUsersCache = data; users = data ? Object.values(data) : getUsers(); } catch { users = getUsers(); }
-  users.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); list.innerHTML = '';
-  users.forEach((u, idx) => { const row = document.createElement('div'); row.className = 'member-item'; row.innerHTML = `<div><div><strong>#${idx + 1} ${escapeHtml(u.id || 'User')}</strong> - ${escapeHtml(u.username || '')}</div><div style="font-size:11px; color:#38bdf8;">${escapeHtml(u.email || 'no email')}</div></div><span style="color:#94a3b8; font-size:11px; white-space:nowrap;">Created: ${new Date(u.createdAt || Date.now()).toLocaleString()}</span>`; list.appendChild(row); });
+  try {
+    const data = await dbGet('users');
+    if (data) remoteUsersCache = data;
+    users = data ? Object.values(data) : getUsers();
+  } catch { users = getUsers(); }
+  users.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  list.innerHTML = '';
+  users.forEach((u, idx) => {
+    const row = document.createElement('div');
+    row.className = 'member-item';
+    row.innerHTML = `<div><div><strong>#${idx + 1} ${escapeHtml(u.id || 'User')}</strong> - ${escapeHtml(u.username || '')}</div><div style="font-size:11px; color:#38bdf8;">${escapeHtml(u.email || 'no email')}</div></div><span style="color:#94a3b8; font-size:11px; white-space:nowrap;">Created: ${new Date(u.createdAt || Date.now()).toLocaleString()}</span>`;
+    list.appendChild(row);
+  });
 }
 
 function openPowerTool() {
-  const user = getCurrentUser(); if (!user || user.role !== 'admin') return;
+  const user = getCurrentUser();
+  if (!user || user.role !== 'admin') return;
   if (!document.getElementById('trade-sender-name').value) document.getElementById('trade-sender-name').value = user.username || 'Administrator';
   if (!document.getElementById('trade-sender-id').value) document.getElementById('trade-sender-id').value = user.id || 'Admin1';
   if (!document.getElementById('trade-receiver-id').value) document.getElementById('trade-receiver-id').value = user.id || 'Admin1';
-  switchPowerTab('ban'); renderBannedList(); document.getElementById('power-modal').classList.add('open');
+  switchPowerTab('ban');
+  renderBannedList();
+  document.getElementById('power-modal').classList.add('open');
 }
-function switchPowerTab(tab) { document.getElementById('power-ban-panel').style.display = tab === 'ban' ? 'block' : 'none'; document.getElementById('power-trade-panel').style.display = tab === 'trade' ? 'block' : 'none'; document.getElementById('power-chat-panel').style.display = tab === 'chat' ? 'block' : 'none'; }
+function switchPowerTab(tab) {
+  document.getElementById('power-ban-panel').style.display = tab === 'ban' ? 'block' : 'none';
+  document.getElementById('power-trade-panel').style.display = tab === 'trade' ? 'block' : 'none';
+  document.getElementById('power-chat-panel').style.display = tab === 'chat' ? 'block' : 'none';
+}
 
 async function sendAdminChatMessage() {
-  const me = getCurrentUser(); if (!me || me.role !== 'admin') return;
-  const targetInput = document.getElementById('admin-chat-target').value.trim(), text = document.getElementById('admin-chat-text').value.trim(), statusEl = document.getElementById('admin-chat-status');
-  if (!text) { statusEl.style.color = '#f87171'; statusEl.textContent = 'Enter a message.'; return; }
-  let remoteUsers = {}; try { remoteUsers = (await dbGet('users')) || {}; remoteUsersCache = remoteUsers; } catch {}
-  const q = targetInput.toLowerCase(), matched = q ? [...Object.values(remoteUsers), ...getUsers()].find(u => u && ((u.id && String(u.id).toLowerCase() === q) || (u.username && String(u.username).toLowerCase() === q))) : me;
-  const now = new Date(), msg = { author: matched ? matched.username : (targetInput || me.username), authorEmail: matched ? normalizeEmail(matched.email) : '', authorId: matched ? matched.id : targetInput, isAdmin: matched ? matched.role === 'admin' : true, text, time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'), ts: Date.now() };
-  try { await dbPush('chat', msg); statusEl.style.color = '#4ade80'; statusEl.textContent = `Sent as ${msg.author}.`; document.getElementById('admin-chat-text').value = ''; if (document.getElementById('chat-messages')) fetchAndRenderChat(); } catch { statusEl.style.color = '#f87171'; statusEl.textContent = 'Failed to send message.'; }
+  const me = getCurrentUser();
+  if (!me || me.role !== 'admin') return;
+  const targetInput = document.getElementById('admin-chat-target').value.trim();
+  const text = document.getElementById('admin-chat-text').value.trim();
+  const statusEl = document.getElementById('admin-chat-status');
+  if (!text) {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'Enter a message.';
+    return;
+  }
+  let remoteUsers = {};
+  try {
+    remoteUsers = (await dbGet('users')) || {};
+    remoteUsersCache = remoteUsers;
+  } catch {}
+  const q = targetInput.toLowerCase();
+  const matched = q ? [...Object.values(remoteUsers), ...getUsers()].find(u => u && ((u.id && String(u.id).toLowerCase() === q) || (u.username && String(u.username).toLowerCase() === q))) : me;
+  const now = new Date();
+  const msg = {
+    author: matched ? matched.username : (targetInput || me.username),
+    authorEmail: matched ? normalizeEmail(matched.email) : '',
+    authorId: matched ? matched.id : targetInput,
+    isAdmin: matched ? matched.role === 'admin' : true,
+    text,
+    time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
+    ts: Date.now()
+  };
+  try {
+    await dbPush('chat', msg);
+    statusEl.style.color = '#4ade80';
+    statusEl.textContent = `Sent as ${msg.author}.`;
+    document.getElementById('admin-chat-text').value = '';
+    if (document.getElementById('chat-messages')) fetchAndRenderChat();
+  } catch {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'Failed to send message.';
+  }
 }
 
 async function applyBanAction(shouldBan) {
-  const query = document.getElementById('ban-target').value.trim(), reason = document.getElementById('ban-reason').value.trim() || 'Rule violation', statusEl = document.getElementById('ban-status');
-  if (!query) { statusEl.textContent = 'Enter a username or user ID.'; return; }
-  const qLower = query.toLowerCase(), matched = getUsers().find(u => (u.id && String(u.id).toLowerCase() === qLower) || (u.username && String(u.username).toLowerCase() === qLower));
-  const targetId = matched ? matched.id : query, targetName = matched ? matched.username : query, key = safeKey(targetId.toLowerCase()), bans = getLocalBans();
-  if (shouldBan) { const entry = { targetId, targetName, reason, active: true, bannedAt: Date.now() }; bans[key] = entry; saveLocalBans(bans); try { await dbPut(`bans/${key}`, entry); } catch {} statusEl.textContent = `Banned ${targetName}.`; }
-  else { delete bans[key]; saveLocalBans(bans); try { await dbDelete(`bans/${key}`); } catch {} statusEl.textContent = `Unbanned ${targetName}.`; }
+  const query = document.getElementById('ban-target').value.trim();
+  const reason = document.getElementById('ban-reason').value.trim() || 'Rule violation';
+  const statusEl = document.getElementById('ban-status');
+  if (!query) {
+    statusEl.textContent = 'Enter a username or user ID.';
+    return;
+  }
+  const qLower = query.toLowerCase();
+  const matched = getUsers().find(u => (u.id && String(u.id).toLowerCase() === qLower) || (u.username && String(u.username).toLowerCase() === qLower));
+  const targetId = matched ? matched.id : query;
+  const targetName = matched ? matched.username : query;
+  const key = safeKey(targetId.toLowerCase());
+  const bans = getLocalBans();
+  if (shouldBan) {
+    const entry = { targetId, targetName, reason, active: true, bannedAt: Date.now() };
+    bans[key] = entry;
+    saveLocalBans(bans);
+    try { await dbPut(`bans/${key}`, entry); } catch {}
+    statusEl.textContent = `Banned ${targetName}.`;
+  } else {
+    delete bans[key];
+    saveLocalBans(bans);
+    try { await dbDelete(`bans/${key}`); } catch {}
+    statusEl.textContent = `Unbanned ${targetName}.`;
+  }
   renderBannedList();
 }
 
 async function renderBannedList() {
-  const list = document.getElementById('banned-list'); if (!list) return;
-  let remoteBans = {}; try { remoteBans = (await dbGet('bans')) || {}; } catch {}
+  const list = document.getElementById('banned-list');
+  if (!list) return;
+  let remoteBans = {};
+  try { remoteBans = (await dbGet('bans')) || {}; } catch {}
   const all = Object.values({ ...getLocalBans(), ...remoteBans }).filter(b => b && b.active);
   list.innerHTML = all.length ? '' : '<div style="font-size:12px;color:#94a3b8;">No banned players.</div>';
-  all.forEach(b => { const row = document.createElement('div'); row.className = 'member-item'; row.innerHTML = `<span><strong>${escapeHtml(b.targetName || b.targetId)}</strong></span><span style="color:#f87171;">${escapeHtml(b.reason || 'Banned')}</span>`; list.appendChild(row); });
+  all.forEach(b => {
+    const row = document.createElement('div');
+    row.className = 'member-item';
+    row.innerHTML = `<span><strong>${escapeHtml(b.targetName || b.targetId)}</strong></span><span style="color:#f87171;">${escapeHtml(b.reason || 'Banned')}</span>`;
+    list.appendChild(row);
+  });
 }
 
 async function sendAdminTrade() {
-  const senderName = document.getElementById('trade-sender-name').value.trim() || 'Administrator', senderId = document.getElementById('trade-sender-id').value.trim() || 'Admin1', receiverRef = document.getElementById('trade-receiver-id').value.trim() || senderId, receiverName = resolveReceiverName(receiverRef);
-  const senderCoins = Math.max(0, Math.floor(Number(document.getElementById('trade-sender-coins').value) || 0)), receiverCoins = Math.max(0, Math.floor(Number(document.getElementById('trade-receiver-coins').value) || 0)), note = document.getElementById('trade-note').value.trim() || 'No message attached';
-  const id = 'tr_' + Date.now(), trade = { id, senderName, senderId, receiverName, receiverId: receiverRef, senderCoins, receiverCoins, note, createdAt: Date.now() };
-  const trades = getLocalTrades(); trades.unshift(trade); saveLocalTrades(trades); try { await dbPut(`trades/${id}`, trade); } catch {}
+  const senderName = document.getElementById('trade-sender-name').value.trim() || 'Administrator';
+  const senderId = document.getElementById('trade-sender-id').value.trim() || 'Admin1';
+  const receiverRef = document.getElementById('trade-receiver-id').value.trim() || senderId;
+  const receiverName = resolveReceiverName(receiverRef);
+  const senderCoins = Math.max(0, Math.floor(Number(document.getElementById('trade-sender-coins').value) || 0));
+  const receiverCoins = Math.max(0, Math.floor(Number(document.getElementById('trade-receiver-coins').value) || 0));
+  const note = document.getElementById('trade-note').value.trim() || 'No message attached';
+  const id = 'tr_' + Date.now();
+  const trade = { id, senderName, senderId, receiverName, receiverId: receiverRef, senderCoins, receiverCoins, note, createdAt: Date.now() };
+  const trades = getLocalTrades();
+  trades.unshift(trade);
+  saveLocalTrades(trades);
+  try { await dbPut(`trades/${id}`, trade); } catch {}
   document.getElementById('trade-status').textContent = `Trade sent: ${senderCoins.toLocaleString('en-US')}€ -> ${receiverName}.`;
   showTradeToast(senderName);
 }
 
-function showTradeToast(senderName) { const toast = document.getElementById('trade-toast'); document.getElementById('toast-avatar').textContent = (senderName || 'P').charAt(0).toUpperCase(); document.getElementById('toast-sender').textContent = senderName || 'Player'; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(hideTradeToast, 5500); }
+function showTradeToast(senderName) {
+  const toast = document.getElementById('trade-toast');
+  document.getElementById('toast-avatar').textContent = (senderName || 'P').charAt(0).toUpperCase();
+  document.getElementById('toast-sender').textContent = senderName || 'Player';
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideTradeToast, 5500);
+}
 function hideTradeToast() { document.getElementById('trade-toast').classList.remove('show'); }
 
 function openCrash() { document.getElementById('crash-modal').classList.add('open'); }
 async function startCrash() {
-  if (crashRunning) return; const user = getCurrentUser(), bet = Math.floor(Number(document.getElementById('crash-bet').value));
-  if (!user || bet < 10 || bet > user.coins) { document.getElementById('crash-status').textContent = 'Invalid bet or not enough coins.'; return; }
-  user.coins -= bet; await updateUser(user); renderTopBar(user);
-  crashBet = bet; crashMult = 1.00; crashPoint = Math.random() < 0.08 ? 1.00 : Number((1 + Math.random() * 4.5).toFixed(2)); crashRunning = true;
-  const multEl = document.getElementById('crash-mult'); multEl.classList.remove('crashed');
-  document.getElementById('crash-start-btn').disabled = true; document.getElementById('crash-cashout-btn').disabled = false;
+  if (crashRunning) return;
+  const user = getCurrentUser();
+  const bet = Math.floor(Number(document.getElementById('crash-bet').value));
+  if (!user || bet < 10 || bet > user.coins) {
+    document.getElementById('crash-status').textContent = 'Invalid bet or not enough coins.';
+    return;
+  }
+  user.coins -= bet;
+  await updateUser(user);
+  renderTopBar(user);
+  crashBet = bet;
+  crashMult = 1.00;
+  crashPoint = Math.random() < 0.08 ? 1.00 : Number((1 + Math.random() * 4.5).toFixed(2));
+  crashRunning = true;
+  const multEl = document.getElementById('crash-mult');
+  multEl.classList.remove('crashed');
+  document.getElementById('crash-start-btn').disabled = true;
+  document.getElementById('crash-cashout-btn').disabled = false;
   document.getElementById('crash-status').textContent = 'Running... Cash out before it crashes!';
   crashTimer = setInterval(() => {
-    crashMult = Number((crashMult + 0.03 * (crashMult * 0.6)).toFixed(2)); multEl.textContent = crashMult.toFixed(2) + 'x';
-    if (crashMult >= crashPoint) { clearInterval(crashTimer); crashRunning = false; multEl.classList.add('crashed'); document.getElementById('crash-status').textContent = 'CRASHED at ' + crashPoint.toFixed(2) + 'x! You lost $' + crashBet; document.getElementById('crash-start-btn').disabled = false; document.getElementById('crash-cashout-btn').disabled = true; }
+    crashMult = Number((crashMult + 0.03 * (crashMult * 0.6)).toFixed(2));
+    multEl.textContent = crashMult.toFixed(2) + 'x';
+    if (crashMult >= crashPoint) {
+      clearInterval(crashTimer);
+      crashRunning = false;
+      multEl.classList.add('crashed');
+      document.getElementById('crash-status').textContent = 'CRASHED at ' + crashPoint.toFixed(2) + 'x! You lost $' + crashBet;
+      document.getElementById('crash-start-btn').disabled = false;
+      document.getElementById('crash-cashout-btn').disabled = true;
+    }
   }, 60);
 }
 async function cashoutCrash() {
-  if (!crashRunning) return; clearInterval(crashTimer); crashRunning = false;
-  const win = Math.floor(crashBet * crashMult), user = getCurrentUser(); user.coins += win; await updateUser(user); renderTopBar(user);
+  if (!crashRunning) return;
+  clearInterval(crashTimer);
+  crashRunning = false;
+  const win = Math.floor(crashBet * crashMult);
+  const user = getCurrentUser();
+  user.coins += win;
+  await updateUser(user);
+  renderTopBar(user);
   document.getElementById('crash-status').textContent = 'Cashed out at ' + crashMult.toFixed(2) + 'x! Won $' + win;
-  document.getElementById('crash-start-btn').disabled = false; document.getElementById('crash-cashout-btn').disabled = true;
+  document.getElementById('crash-start-btn').disabled = false;
+  document.getElementById('crash-cashout-btn').disabled = true;
 }
 
 window.addEventListener('load', () => { if (getCurrentUser()) bootApp(); });
