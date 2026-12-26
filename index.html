@@ -28,7 +28,6 @@
     font-size: calc(14px * var(--ui-scale));
   }
 
-  /* Landscape Hint for Portrait Phones */
   #rotate-overlay {
     display: none; position: fixed; inset: 0; z-index: 9999;
     background: #0b111c; color: #fff; align-items: center; justify-content: center;
@@ -38,7 +37,6 @@
     #rotate-overlay { display: flex; }
   }
 
-  /* Hexagonal 4K-style Background */
   .hex-bg {
     background-color: #101928;
     background-image:
@@ -54,7 +52,6 @@
     background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 20px 35px, 0 0, 20px 35px;
   }
 
-  /* Glossy 3D Buttons */
   .gloss-3d {
     position: relative; overflow: hidden; cursor: pointer; border: none; color: #fff; font-weight: 900;
     transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
@@ -99,7 +96,6 @@
     text-shadow: 0 1px 2px rgba(0,0,0,0.5);
   }
 
-  /* Auth Screen */
   #auth-screen {
     position: fixed; inset: 0; z-index: 500;
     display: flex; align-items: center; justify-content: center;
@@ -131,10 +127,8 @@
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .auth-error { color: #f87171; font-size: 12px; min-height: 16px; margin-bottom: 8px; }
 
-  /* Main App Layout */
   #app { display: none; width: 100%; height: 100%; flex-direction: column; }
 
-  /* Top Bar */
   .topbar {
     min-height: clamp(54px, 7vh, 66px); background: linear-gradient(180deg, #1b2d47, #111c2c);
     border-bottom: 2px solid #35547a;
@@ -164,9 +158,7 @@
     background: rgba(245,185,66,0.16); border: 1px solid rgba(245,185,66,0.45);
     padding: 1px 6px; border-radius: 4px; letter-spacing: 0.5px;
   }
-  .top-center {
-    display: flex; align-items: center; gap: 10px; font-size: 12px; color: #cbd5e1;
-  }
+  .top-center { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #cbd5e1; }
   .xp-bar {
     width: clamp(130px, 18vw, 240px); height: 20px; background: #0a111b;
     border: 1px solid #3c5d85; border-radius: 4px; position: relative; overflow: hidden;
@@ -182,16 +174,13 @@
     white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
   }
 
-  /* Main Workspace */
   .workspace {
     flex: 1; display: flex; flex-direction: column; justify-content: center;
     padding: clamp(12px, 2vh, 26px) clamp(16px, 3vw, 48px);
     overflow-y: auto; gap: clamp(12px, 2.2vh, 26px);
     max-width: 1560px; width: 100%; margin: 0 auto;
   }
-  .hero-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  }
+  .hero-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .hero-title {
     font-size: clamp(22px, 2.6vw, 34px); font-weight: 900; letter-spacing: 2px;
     color: #e0f2fe; text-shadow: 0 3px 14px rgba(56,189,248,0.35);
@@ -201,7 +190,6 @@
     font-size: clamp(13px, 1.25vw, 17px); letter-spacing: 1px;
     display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
   }
-
   .section-label {
     font-size: clamp(11px, 1vw, 13px); font-weight: 800; letter-spacing: 1px;
     color: #93c5fd; margin-bottom: 8px; text-transform: uppercase;
@@ -237,7 +225,6 @@
     font-size: 11px; font-weight: 800; color: #e2e8f0; gap: 4px; opacity: 0.8;
   }
 
-  /* Bottom Bar */
   .bottombar {
     min-height: clamp(54px, 7.5vh, 66px); background: linear-gradient(180deg, #1a2c44, #101b2b);
     border-top: 2px solid #35547a;
@@ -267,7 +254,6 @@
     display: flex; align-items: center; gap: 7px; white-space: nowrap;
   }
 
-  /* Modals */
   .modal-backdrop {
     display: none; position: fixed; inset: 0; z-index: 400;
     background: rgba(8, 13, 22, 0.84); align-items: center; justify-content: center;
@@ -276,6 +262,7 @@
   .modal-backdrop.open { display: flex; }
   #inspect-modal { z-index: 600; }
   #inventory-trade-modal { z-index: 700; }
+  #eq-modal { z-index: 750; }
 
   .modal {
     width: clamp(320px, 78vw, 880px); max-width: 96vw; max-height: 92dvh; overflow-y: auto;
@@ -291,46 +278,87 @@
   }
   .modal-close:hover { background: #b93846; }
 
+  /* Case-Opener EQ Modal (5x2, no filters/sort/shop/select) */
+  .eq-modal {
+    width: min(1160px, 97vw); height: min(720px, 94dvh);
+    display: flex; flex-direction: column; overflow: hidden;
+    border: 2px solid #5f86b5; border-radius: 8px;
+    background: linear-gradient(180deg, #1b314d 0%, #101d2e 100%);
+    box-shadow: 0 26px 85px rgba(0,0,0,0.92);
+  }
+  .eq-topbar {
+    height: 54px; flex-shrink: 0;
+    background: linear-gradient(90deg, #254266, #182b44);
+    border-bottom: 1px solid rgba(148,163,184,0.28);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px;
+  }
+  .eq-back-btn {
+    width: 42px; height: 38px; border-radius: 6px;
+    background: rgba(15,23,42,0.55); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; font-size: 22px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .eq-back-btn:hover { background: rgba(255,255,255,0.12); }
+  .eq-stage {
+    flex: 1; padding: 14px 16px; display: flex; align-items: stretch; justify-content: center;
+    touch-action: pan-y; overflow: hidden;
+  }
+  .eq-grid-5x2 {
+    width: 100%; height: 100%;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .eq-slot {
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(15,23,42,0.58));
+    border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 5px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 8px; text-align: center; position: relative;
+  }
+  .eq-slot-empty-label { font-size: 11px; color: rgba(148,163,184,0.45); font-weight: 700; }
+  .eq-bottombar {
+    height: 62px; flex-shrink: 0;
+    background: linear-gradient(180deg, #16283f, #0d1725);
+    border-top: 2px solid #35547a;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 0 16px; gap: 12px;
+  }
+  .eq-summary-left { display: flex; flex-direction: column; justify-content: center; line-height: 1.2; }
+  .eq-count-text { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+  .eq-val-text { font-size: 18px; font-weight: 900; color: #fff; }
+  .eq-pager { display: flex; align-items: center; gap: 8px; }
+  .eq-page-btn {
+    width: 56px; height: 42px; border-radius: 4px;
+    background: linear-gradient(180deg, #436185, #283d57);
+    border: 1px solid rgba(191,219,254,0.35);
+    color: #fff; font-size: 14px; font-weight: 900; cursor: pointer;
+  }
+  .eq-page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .eq-coins-right {
+    justify-self: end; display: flex; align-items: center; gap: 8px;
+    font-size: 16px; font-weight: 900; color: #fde047;
+  }
+
   .profile-grid { display: grid; grid-template-columns: clamp(120px, 24vw, 180px) 1fr; gap: 16px; }
-  .profile-meta-dates {
-    margin-top: 6px; font-size: 10px; color: #94a3b8; text-align: center; line-height: 1.45;
-  }
-  .bio-box {
-    background: #ffffff; color: #111827; padding: 10px 12px;
-    border-radius: 6px; min-height: 58px; font-size: 13px; margin: 8px 0;
-    word-break: break-word;
-  }
-  .stat-row {
-    display: flex; justify-content: space-between; font-size: 12px;
-    padding: 5px 8px; background: rgba(15,23,42,0.45); border-radius: 4px; margin-bottom: 4px;
-  }
+  .profile-meta-dates { margin-top: 6px; font-size: 10px; color: #94a3b8; text-align: center; line-height: 1.45; }
+  .bio-box { background: #ffffff; color: #111827; padding: 10px 12px; border-radius: 6px; min-height: 58px; font-size: 13px; margin: 8px 0; word-break: break-word; }
+  .stat-row { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 8px; background: rgba(15,23,42,0.45); border-radius: 4px; margin-bottom: 4px; }
   .avatar-picker, .frame-picker { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
-  .pick-item {
-    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
-    border: 2px solid transparent; display: flex; align-items: center; justify-content: center;
-    background: #0f172a; font-size: 12px; font-weight: 800;
-  }
+  .pick-item { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; background: #0f172a; font-size: 12px; font-weight: 800; }
   .pick-item.selected { border-color: #fde047; }
   .gallery-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
-  .gallery-preview {
-    width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
-    border: 2px solid #38bdf8; background: #0f1724; display: none;
-  }
+  .gallery-preview { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #38bdf8; background: #0f1724; display: none; }
   .upload-status { font-size: 11px; color: #93c5fd; margin-bottom: 10px; min-height: 16px; }
 
-  /* Inspected User Profile Modal */
   .inspect-modal {
     width: clamp(340px, 84vw, 860px); max-width: 96vw; max-height: 92dvh; overflow-y: auto;
     background: linear-gradient(180deg, #2d4c73 0%, #1d324d 100%);
     border: 3px solid #638ab8; border-radius: 8px;
     padding: 16px 18px 18px; position: relative; box-shadow: 0 26px 75px rgba(0,0,0,0.85);
   }
-  .inspect-main-grid {
-    display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 16px; align-items: start;
-  }
-  .inspect-top {
-    display: grid; grid-template-columns: clamp(86px, 14vw, 124px) 1fr; gap: 14px; align-items: start;
-  }
+  .inspect-main-grid { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 16px; align-items: start; }
+  .inspect-top { display: grid; grid-template-columns: clamp(86px, 14vw, 124px) 1fr; gap: 14px; align-items: start; }
   .inspect-ring {
     width: clamp(78px, 12vw, 114px); height: clamp(78px, 12vw, 114px); border-radius: 50%; margin: 0 auto;
     display: flex; align-items: center; justify-content: center;
@@ -339,43 +367,21 @@
     font-size: clamp(24px, 3.6vw, 40px); font-weight: 900; color: #fff;
   }
   .inspect-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .inspect-bio {
-    background: #f8fafc; color: #0f172a; border-radius: 6px;
-    padding: 10px 12px; min-height: 62px; max-height: 110px; overflow-y: auto; font-size: 13px; margin-top: 6px;
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.12);
-  }
+  .inspect-bio { background: #f8fafc; color: #0f172a; border-radius: 6px; padding: 10px 12px; min-height: 62px; max-height: 110px; overflow-y: auto; font-size: 13px; margin-top: 6px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.12); }
   .inspect-stats { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
-  .inspect-stat-row {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    background: rgba(15, 23, 42, 0.52); border: 1px solid rgba(148,163,184,0.28);
-    padding: 8px 12px; border-radius: 4px; font-size: 12.5px; font-weight: 800;
-  }
+  .inspect-stat-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(15, 23, 42, 0.52); border: 1px solid rgba(148,163,184,0.28); padding: 8px 12px; border-radius: 4px; font-size: 12.5px; font-weight: 800; }
   .inspect-right-panels { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; }
-  .inspect-panel-box {
-    background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(148,163,184,0.32);
-    border-radius: 5px; padding: 10px 12px;
-  }
-  .inspect-panel-title {
-    font-size: 11px; font-weight: 900; letter-spacing: 0.8px; color: #cbd5e1;
-    text-transform: uppercase; margin-bottom: 8px;
-  }
+  .inspect-panel-box { background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(148,163,184,0.32); border-radius: 5px; padding: 10px 12px; }
+  .inspect-panel-title { font-size: 11px; font-weight: 900; letter-spacing: 0.8px; color: #cbd5e1; text-transform: uppercase; margin-bottom: 8px; }
   .inspect-empty-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .inspect-empty-slot {
-    height: 54px; border: 1px dashed rgba(148,163,184,0.35); border-radius: 4px;
-    background: rgba(15,23,42,0.45); display: flex; align-items: center; justify-content: center;
-    font-size: 10px; color: #64748b; font-weight: 700;
-  }
+  .inspect-empty-slot { height: 54px; border: 1px dashed rgba(148,163,184,0.35); border-radius: 4px; background: rgba(15,23,42,0.45); display: flex; align-items: center; justify-content: center; font-size: 10px; color: #64748b; font-weight: 700; }
   .inspect-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
   .inspect-btn-add { padding: 11px; font-size: clamp(13px, 1.2vw, 15px); }
-  .inspect-btn-add.added {
-    background: linear-gradient(180deg, #476891, #283f5c); border-color: #93c5fd;
-    box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), 0 4px 0 #16263a;
-  }
+  .inspect-btn-add.added { background: linear-gradient(180deg, #476891, #283f5c); border-color: #93c5fd; box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), 0 4px 0 #16263a; }
   .inspect-btn-trade { padding: 11px; font-size: clamp(13px, 1.2vw, 15px); }
 
-  /* Case-Opener Inventory Trade Overlay */
   .inv-modal {
-    width: clamp(340px, 90vw, 1040px); max-width: 96vw; height: 90dvh; max-height: 92dvh;
+    width: clamp(340px, 88vw, 980px); max-width: 96vw; height: 90dvh; max-height: 92dvh;
     background: #142234; border: 2px solid #5278a6; border-radius: 8px;
     display: flex; flex-direction: column; overflow: hidden;
     box-shadow: 0 26px 80px rgba(0,0,0,0.9);
@@ -383,121 +389,35 @@
   .inv-header {
     height: 56px; background: linear-gradient(90deg, #1b314d, #2d4c73);
     border-bottom: 3px solid #e5a93c;
-    display: flex; align-items: center; justify-content: space-between; padding: 0 14px; gap: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 14px; flex-shrink: 0;
   }
-  .inv-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .inv-back-btn {
-    background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.35); border-radius: 6px;
-    color: #fff; font-size: 20px; font-weight: 900; cursor: pointer; padding: 2px 10px;
-  }
-  .inv-avatar {
-    width: 40px; height: 40px; border-radius: 50%; border: 2px solid #a855f7;
-    overflow: hidden; background: #1d4ed8; display: flex; align-items: center; justify-content: center;
-    font-weight: 900; color: #fff; flex-shrink: 0;
-  }
+  .inv-header-left { display: flex; align-items: center; gap: 12px; }
+  .inv-back-btn { background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.35); border-radius: 6px; color: #fff; font-size: 20px; font-weight: 900; cursor: pointer; padding: 2px 10px; }
+  .inv-avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #a855f7; overflow: hidden; background: #1d4ed8; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; }
   .inv-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .inv-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .inv-select {
-    background: #0f1724; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.4);
-    border-radius: 5px; padding: 5px 8px; font-size: 11px; font-weight: 700; outline: none;
-  }
-  .inv-body { flex: 1; display: grid; grid-template-columns: 1fr clamp(220px, 28vw, 285px); overflow: hidden; }
-  .inv-grid-wrap {
-    padding: 12px; display: flex; flex-direction: column;
-    border-right: 1px solid rgba(148,163,184,0.22); overflow-y: auto; gap: 10px;
-  }
-  .inv-skin-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 9px;
-  }
-  .skin-card {
-    position: relative; border-radius: 6px; padding: 7px; cursor: pointer;
-    border: 1px solid rgba(148,163,184,0.28);
-    display: flex; flex-direction: column; justify-content: space-between;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    overflow: hidden;
-  }
-  .skin-card:hover { transform: translateY(-2px); filter: brightness(1.06); }
-  .skin-card.selected { border-color: #fde047; box-shadow: 0 0 0 2px rgba(253,224,71,0.55); }
-  .skin-card::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, transparent 42%, rgba(255,255,255,0.09) 62%, transparent 100%);
-  }
-  .skin-art { height: 64px; display: flex; align-items: center; justify-content: center; }
-  .skin-weapon { font-size: 11px; font-weight: 900; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .skin-name { font-size: 10px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .skin-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 10px; font-weight: 800; }
-
-  .inv-empty-box {
-    border: 2px dashed rgba(148,163,184,0.38); border-radius: 8px;
-    padding: 34px 22px; text-align: center; color: #cbd5e1; width: 100%; max-width: 520px;
-    margin: auto; background: rgba(15,23,42,0.35);
-  }
-  .inv-sidebar {
-    background: linear-gradient(180deg, #b88424, #8f6214); padding: 12px;
-    display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
-    border-left: 2px solid #f5c96b;
-  }
+  .inv-body { flex: 1; display: grid; grid-template-columns: 1fr clamp(210px, 28vw, 275px); overflow: hidden; }
+  .inv-grid-wrap { padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid rgba(148,163,184,0.22); overflow-y: auto; }
+  .inv-empty-box { border: 2px dashed rgba(148,163,184,0.38); border-radius: 8px; padding: 34px 22px; text-align: center; color: #cbd5e1; width: 100%; max-width: 500px; background: rgba(15,23,42,0.35); }
+  .inv-sidebar { background: linear-gradient(180deg, #b88424, #8f6214); padding: 12px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; border-left: 2px solid #f5c96b; }
   .inv-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
-  .inv-slot {
-    height: 68px; background: rgba(66, 44, 6, 0.55); border: 1px solid rgba(254, 240, 138, 0.55); border-radius: 4px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: rgba(255,255,255,0.65); font-size: 10px; padding: 4px; text-align: center; cursor: pointer;
-  }
-  .inv-slot.filled { background: rgba(15, 23, 42, 0.72); color: #fff; font-weight: 800; }
+  .inv-slot { height: 62px; background: rgba(66, 44, 6, 0.55); border: 1px solid rgba(254, 240, 138, 0.55); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.55); font-size: 11px; }
 
-  /* Social Drawer - Beveled Case-Opener Tabs */
-  .social-tabs {
-    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
-    margin-bottom: 10px; padding-right: 40px;
-  }
-  .social-tab {
-    text-align: center; padding: 10px 12px; font-weight: 800; font-size: 13px;
-    cursor: pointer; color: #cbd5e1;
-    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
-    background: linear-gradient(180deg, #3b587d 0%, #243954 100%);
-    border-top: 2px solid #6b8eb8;
-    transition: filter 0.14s ease;
-  }
+  .social-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; padding-right: 40px; }
+  .social-tab { text-align: center; padding: 10px 12px; font-weight: 800; font-size: 13px; cursor: pointer; color: #cbd5e1; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #3b587d 0%, #243954 100%); border-top: 2px solid #6b8eb8; transition: filter 0.14s ease; }
   .social-tab:hover { filter: brightness(1.12); }
-  .social-tab.active {
-    color: #fff;
-    background: linear-gradient(180deg, #6b8eb8 0%, #3a5a82 100%);
-    border-top: 2px solid #e2e8f0;
-  }
+  .social-tab.active { color: #fff; background: linear-gradient(180deg, #6b8eb8 0%, #3a5a82 100%); border-top: 2px solid #e2e8f0; }
 
-  .chat-layout {
-    display: grid; grid-template-columns: 84px 1fr;
-    background: #17273b; border: 1px solid #355070; border-radius: 6px; overflow: hidden;
-    min-height: 240px;
-  }
-  .channel-rail {
-    background: #122032; border-right: 1px solid #2b425f;
-    padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 12px;
-  }
+  .chat-layout { display: grid; grid-template-columns: 84px 1fr; background: #17273b; border: 1px solid #355070; border-radius: 6px; overflow: hidden; min-height: 240px; }
+  .channel-rail { background: #122032; border-right: 1px solid #2b425f; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .channel-label { font-size: 10px; color: #94a3b8; font-weight: 700; }
-  .globe-btn {
-    width: 52px; height: 52px; border-radius: 50%; padding: 3px;
-    background: #1a2d44; border: 3px solid #38bdf8;
-    box-shadow: 0 0 0 2px rgba(56,189,248,0.35);
-    display: flex; align-items: center; justify-content: center; overflow: hidden;
-    cursor: pointer;
-  }
+  .globe-btn { width: 52px; height: 52px; border-radius: 50%; padding: 3px; background: #1a2d44; border: 3px solid #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.35); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
   .globe-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
   .chat-main { display: flex; flex-direction: column; justify-content: space-between; max-height: 55dvh; }
   .chat-messages { padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; flex: 1; }
   .msg-row { display: flex; align-items: flex-start; gap: 10px; }
-  .msg-avatar {
-    width: 42px; height: 42px; border-radius: 50%;
-    border: 2px solid #38bdf8; background: #1d4ed8;
-    color: #fde047; font-weight: 900; font-size: 16px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; overflow: hidden; cursor: pointer;
-  }
+  .msg-avatar { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #38bdf8; background: #1d4ed8; color: #fde047; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; cursor: pointer; }
   .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .msg-bubble {
-    flex: 1; background: #f8fafc; color: #0f172a; border-radius: 6px;
-    padding: 8px 12px; display: flex; justify-content: space-between; gap: 12px;
-  }
+  .msg-bubble { flex: 1; background: #f8fafc; color: #0f172a; border-radius: 6px; padding: 8px 12px; display: flex; justify-content: space-between; gap: 12px; }
   .msg-author { font-weight: 800; font-size: 13px; margin-bottom: 2px; cursor: pointer; }
   .msg-author:hover { text-decoration: underline; }
   .msg-text { font-size: 12px; color: #334155; word-break: break-word; }
@@ -505,155 +425,53 @@
   .chat-input-bar { display: flex; background: #ffffff; border-top: 1px solid #cbd5e1; }
   .chat-input-bar input { flex: 1; border: none; padding: 10px 12px; font-size: 13px; color: #0f172a; outline: none; }
   .chat-send-btn { width: 56px; border: none; background: #2d4c73; color: #fff; font-weight: 900; cursor: pointer; }
-  .placeholder-box {
-    background: rgba(15,23,42,0.45); border: 1px dashed #475569;
-    border-radius: 8px; padding: 30px 16px; text-align: center; color: #cbd5e1;
-  }
+  .placeholder-box { background: rgba(15,23,42,0.45); border: 1px dashed #475569; border-radius: 8px; padding: 30px 16px; text-align: center; color: #cbd5e1; }
 
-  /* Compact Friends Grid */
-  .friends-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-    gap: 10px; padding: 6px 2px;
-  }
-  .friend-card {
-    display: flex; flex-direction: column; align-items: center; gap: 5px;
-    background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(148,163,184,0.2);
-    border-radius: 6px; padding: 8px 4px; cursor: pointer; position: relative;
-  }
+  .friends-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; padding: 6px 2px; }
+  .friend-card { display: flex; flex-direction: column; align-items: center; gap: 5px; background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(148,163,184,0.2); border-radius: 6px; padding: 8px 4px; cursor: pointer; position: relative; }
   .friend-card:hover { background: rgba(46, 109, 164, 0.25); }
-  .friend-ring {
-    width: 52px; height: 52px; border-radius: 50%;
-    border: 2px solid #f5b942; background: #1d4ed8;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden; font-size: 18px; font-weight: 900; color: #fff;
-  }
+  .friend-ring { width: 52px; height: 52px; border-radius: 50%; border: 2px solid #f5b942; background: #1d4ed8; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 18px; font-weight: 900; color: #fff; }
   .friend-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .friend-name {
-    font-size: 11px; font-weight: 700; color: #e2e8f0; text-align: center;
-    max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .friend-remove {
-    position: absolute; top: 3px; right: 3px; background: rgba(15,23,42,0.75);
-    border: none; color: #fca5a5; font-size: 9px; font-weight: 800;
-    border-radius: 3px; padding: 1px 4px; cursor: pointer;
-  }
+  .friend-name { font-size: 11px; font-weight: 700; color: #e2e8f0; text-align: center; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .friend-remove { position: absolute; top: 3px; right: 3px; background: rgba(15,23,42,0.75); border: none; color: #fca5a5; font-size: 9px; font-weight: 800; border-radius: 3px; padding: 1px 4px; cursor: pointer; }
 
-  /* Trade Cards */
-  .trade-card {
-    display: grid; grid-template-columns: 1fr 1fr 148px;
-    min-height: 158px; width: 100%;
-    border: 2px solid #6b93c4;
-    margin-bottom: 12px; overflow: hidden;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
-    transition: opacity 0.28s ease, transform 0.28s ease, max-height 0.28s ease, margin 0.28s ease;
-  }
-  .trade-card.cancelling {
-    opacity: 0; transform: translateX(28px);
-    max-height: 0; margin-bottom: 0; border-width: 0;
-  }
-  .trade-col-my {
-    display: flex; flex-direction: column;
-    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 65%, #1e40af 100%);
-    box-shadow: inset 0 0 28px rgba(147, 197, 253, 0.35);
-    border-right: 1px solid rgba(191, 219, 254, 0.45);
-  }
-  .trade-col-other {
-    display: flex; flex-direction: column;
-    background: linear-gradient(180deg, #131c29 0%, #0b1018 100%);
-    border-right: 1px solid rgba(148, 163, 184, 0.35);
-  }
-  .trade-col-head {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 14px; font-size: 13px; font-weight: 800; color: #f8fafc;
-    border-bottom: 1px solid rgba(255,255,255,0.22);
-  }
+  .trade-card { display: grid; grid-template-columns: 1fr 1fr 148px; min-height: 158px; width: 100%; border: 2px solid #6b93c4; margin-bottom: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.45); transition: opacity 0.28s ease, transform 0.28s ease, max-height 0.28s ease, margin 0.28s ease; }
+  .trade-card.cancelling { opacity: 0; transform: translateX(28px); max-height: 0; margin-bottom: 0; border-width: 0; }
+  .trade-col-my { display: flex; flex-direction: column; background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 65%, #1e40af 100%); box-shadow: inset 0 0 28px rgba(147, 197, 253, 0.35); border-right: 1px solid rgba(191, 219, 254, 0.45); }
+  .trade-col-other { display: flex; flex-direction: column; background: linear-gradient(180deg, #131c29 0%, #0b1018 100%); border-right: 1px solid rgba(148, 163, 184, 0.35); }
+  .trade-col-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; font-size: 13px; font-weight: 800; color: #f8fafc; border-bottom: 1px solid rgba(255,255,255,0.22); }
   .trade-col-my .trade-col-head { background: rgba(59, 130, 246, 0.35); }
   .trade-col-other .trade-col-head { background: rgba(255, 255, 255, 0.04); }
-  .trade-col-body {
-    flex: 1; min-height: 116px; padding: 12px 14px;
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .trade-coin-pill {
-    display: inline-block; width: fit-content;
-    background: rgba(10, 15, 24, 0.62); border: 1px solid #fde047;
-    color: #fde047; font-weight: 800; font-size: 12px; padding: 5px 10px;
-  }
-  .trade-items-mini { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-  .trade-item-chip {
-    font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 3px;
-    background: rgba(15,23,42,0.72); border-left: 3px solid #38bdf8; color: #f8fafc;
-  }
+  .trade-col-body { flex: 1; min-height: 116px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .trade-coin-pill { display: inline-block; width: fit-content; background: rgba(10, 15, 24, 0.62); border: 1px solid #fde047; color: #fde047; font-weight: 800; font-size: 12px; padding: 5px 10px; }
   .trade-msg { font-size: 12px; color: #dbeafe; margin-top: 8px; }
   .trade-col-other .trade-msg { color: #94a3b8; }
-  .trade-actions {
-    background: linear-gradient(180deg, #253f61 0%, #17273b 100%);
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 10px; padding: 10px 8px;
-  }
-  .trade-cancel-btn {
-    background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
-    border: 1px solid #fca5a5; color: #fff; font-weight: 800; font-size: 13px;
-    padding: 9px 16px; cursor: pointer; display: flex; align-items: center; gap: 6px;
-  }
+  .trade-actions { background: linear-gradient(180deg, #253f61 0%, #17273b 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px 8px; }
+  .trade-cancel-btn { background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%); border: 1px solid #fca5a5; color: #fff; font-weight: 800; font-size: 13px; padding: 9px 16px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
   .trade-cancel-btn:hover { filter: brightness(1.12); }
   .trade-expire { font-size: 10px; font-weight: 800; color: #cbd5e1; letter-spacing: 0.6px; text-align: center; }
 
-  /* Crash Game */
-  .crash-screen {
-    background: #0d1624; border: 1px solid #355070; border-radius: 8px;
-    height: 170px; display: flex; align-items: center; justify-content: center;
-    flex-direction: column; margin-bottom: 12px; position: relative;
-  }
+  .crash-screen { background: #0d1624; border: 1px solid #355070; border-radius: 8px; height: 170px; display: flex; align-items: center; justify-content: center; flex-direction: column; margin-bottom: 12px; position: relative; }
   .crash-mult { font-size: 46px; font-weight: 900; color: #4ade80; }
   .crash-mult.crashed { color: #f87171; }
   .crash-controls { display: flex; gap: 10px; align-items: center; }
-  .crash-controls input {
-    width: 130px; padding: 8px 10px; border-radius: 6px; border: 1px solid #475569;
-    background: #0f1724; color: #fff; font-weight: 700;
-  }
+  .crash-controls input { width: 130px; padding: 8px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f1724; color: #fff; font-weight: 700; }
   .member-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
-  .member-item {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px;
-    background: rgba(15,23,42,0.5); border-radius: 6px; font-size: 12px;
-  }
+  .member-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; background: rgba(15,23,42,0.5); border-radius: 6px; font-size: 12px; }
 
-  /* Power Tool Tabs */
   .power-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .power-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .power-status { font-size: 12px; color: #4ade80; min-height: 18px; margin-top: 8px; }
 
-  /* Bottom Trade Invite Notification Toast */
-  #trade-toast {
-    position: fixed; left: 0; right: 0; bottom: -90px; z-index: 900;
-    height: 74px; background: rgba(18, 24, 36, 0.96);
-    border-top: 2px solid #ef4444; box-shadow: 0 -8px 25px rgba(0,0,0,0.65);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 22px; transition: bottom 0.32s ease;
-  }
+  #trade-toast { position: fixed; left: 0; right: 0; bottom: -90px; z-index: 900; height: 74px; background: rgba(18, 24, 36, 0.96); border-top: 2px solid #ef4444; box-shadow: 0 -8px 25px rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: space-between; padding: 0 22px; transition: bottom 0.32s ease; }
   #trade-toast.show { bottom: 0; }
   .toast-left { display: flex; align-items: center; gap: 14px; }
-  .toast-badge {
-    width: 48px; height: 48px; border-radius: 50%;
-    background: #1d4ed8; border: 3px solid #ef4444;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 18px; color: #fff; flex-shrink: 0;
-  }
+  .toast-badge { width: 48px; height: 48px; border-radius: 50%; background: #1d4ed8; border: 3px solid #ef4444; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #fff; flex-shrink: 0; }
   .toast-text { font-size: 18px; font-weight: 700; color: #e2e8f0; }
   .toast-text span { color: #ef4444; font-weight: 900; }
-  .toast-close {
-    background: transparent; border: none; color: #e2e8f0;
-    font-size: 18px; font-weight: 700; cursor: pointer; padding: 6px 10px;
-  }
+  .toast-close { background: transparent; border: none; color: #e2e8f0; font-size: 18px; font-weight: 700; cursor: pointer; padding: 6px 10px; }
 
-  /* Refund Animation Toast */
-  #refund-toast {
-    position: fixed; right: 18px; bottom: 86px; z-index: 950;
-    background: rgba(20, 83, 45, 0.96); border: 1px solid #4ade80;
-    color: #dcfce7; font-weight: 800; font-size: 13px;
-    padding: 10px 16px; border-radius: 6px;
-    opacity: 0; transform: translateY(12px); pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
+  #refund-toast { position: fixed; right: 18px; bottom: 86px; z-index: 950; background: rgba(20, 83, 45, 0.96); border: 1px solid #4ade80; color: #dcfce7; font-weight: 800; font-size: 13px; padding: 10px 16px; border-radius: 6px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
   #refund-toast.show { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 900px) {
@@ -664,6 +482,7 @@
     .inspect-top { grid-template-columns: 76px 1fr; gap: 10px; }
     .inv-body { grid-template-columns: 1fr 195px; }
     .trade-card { grid-template-columns: 1fr 1fr 112px; min-height: 136px; }
+    .eq-grid-5x2 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   }
 </style>
 </head>
@@ -697,7 +516,6 @@
 
 <!-- MAIN APP -->
 <div id="app">
-  <!-- Top Bar -->
   <div class="topbar">
     <div class="profile-trigger" onclick="openProfile()">
       <div class="avatar-wrap frame-none" id="top-avatar">A</div>
@@ -723,7 +541,6 @@
     </div>
   </div>
 
-  <!-- Main Workspace -->
   <div class="workspace">
     <div class="hero-row">
       <div class="hero-title">CASE OPENER</div>
@@ -758,7 +575,6 @@
     </div>
   </div>
 
-  <!-- Bottom Bar -->
   <div class="bottombar">
     <div class="nav-group left">
       <button class="nav-btn" onclick="openInfoModal('Statistics', 'Statistics are currently in progress.')"><span>STATS</span>Statistics</button>
@@ -776,6 +592,38 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
         Chat &amp; Friends
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- OWN EQ MODAL (Case-Opener Layout: 5x2 grid, swipe + arrows, no select/filters/sort/shop) -->
+<div class="modal-backdrop" id="eq-modal">
+  <div class="eq-modal">
+    <div class="eq-topbar">
+      <button class="eq-back-btn" onclick="closeModal('eq-modal')" aria-label="Back">←</button>
+      <div style="font-size:12px; font-weight:800; color:#93c5fd; letter-spacing:0.6px;">3D SKINS PENDING (GITHUB ASSETS)</div>
+      <div style="width:42px;"></div>
+    </div>
+
+    <div class="eq-stage" id="eq-stage">
+      <div class="eq-grid-5x2" id="eq-grid-5x2"></div>
+    </div>
+
+    <div class="eq-bottombar">
+      <div class="eq-summary-left">
+        <div class="eq-count-text" id="eq-count-text">0/1404 skins</div>
+        <div class="eq-val-text" id="eq-val-text">~0.00€</div>
+      </div>
+
+      <div class="eq-pager">
+        <button class="eq-page-btn" id="eq-prev-btn" onclick="changeEqPage(-1)">&lt;&lt;</button>
+        <button class="eq-page-btn" id="eq-next-btn" onclick="changeEqPage(1)">&gt;|</button>
+      </div>
+
+      <div class="eq-coins-right">
+        <span>$</span>
+        <span id="eq-coins">10000</span>
+      </div>
     </div>
   </div>
 </div>
@@ -803,7 +651,7 @@
           <div class="stat-row" id="prof-id-row"><span>USER ID</span><span id="prof-id"></span></div>
           <div class="stat-row"><span>RANK</span><span>XX</span></div>
           <div class="stat-row"><span>COINS</span><span id="prof-coins" style="color:#fde047;"></span></div>
-          <div class="stat-row"><span>EQ VALUE</span><span id="prof-eq-value">0.00 EUR</span></div>
+          <div class="stat-row"><span>EQ VALUE</span><span id="prof-eq-value">0.00 EUR (3D assets pending)</span></div>
           <button class="gloss-3d btn-green-3d" style="margin-top:10px; width:100%; padding:10px;" onclick="toggleEditProfile(true)">Edit Profile</button>
         </div>
       </div>
@@ -869,7 +717,7 @@
         <div class="inspect-stats">
           <div class="inspect-stat-row"><span>RANK</span><span style="color:#f5b942;">XX</span></div>
           <div class="inspect-stat-row"><span>COINS</span><span id="inspect-coins" style="color:#fde047;">0</span></div>
-          <div class="inspect-stat-row"><span>EQ VALUE</span><span id="inspect-eq-value">0.00 EUR</span></div>
+          <div class="inspect-stat-row"><span>EQ VALUE</span><span>0.00 EUR</span></div>
         </div>
       </div>
 
@@ -900,38 +748,35 @@
   </div>
 </div>
 
-<!-- CASE-OPENER INVENTORY / TRADE MODAL -->
+<!-- CASE-OPENER INVENTORY TRADE OVERLAY -->
 <div class="modal-backdrop" id="inventory-trade-modal">
   <div class="inv-modal">
     <div class="inv-header">
       <div class="inv-header-left">
         <button class="inv-back-btn" onclick="closeModal('inventory-trade-modal')">←</button>
         <div class="inv-avatar" id="inv-avatar">U</div>
-        <div id="inv-title" style="font-size:16px; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Inventory</div>
-      </div>
-      <div class="inv-controls">
-        <select class="inv-select" id="inv-weapon-filter" onchange="renderInventoryGrid()">
-          <option value="ALL">All Weapons (33)</option>
-        </select>
-        <select class="inv-select" id="inv-rarity-filter" onchange="renderInventoryGrid()">
-          <option value="ALL">All Rarities</option>
-          <option value="consumer">Consumer (Grey)</option>
-          <option value="industrial">Industrial (Light Blue)</option>
-          <option value="milspec">Mil-Spec (Blue)</option>
-          <option value="restricted">Restricted (Purple)</option>
-          <option value="classified">Classified (Pink)</option>
-          <option value="covert">Covert (Red)</option>
-        </select>
-        <button class="btn btn-primary" style="padding:5px 9px; font-size:11px;" onclick="grantStarterSkins()">+ Starter Pack</button>
+        <div id="inv-title" style="font-size:17px; font-weight:900; color:#fff;">Player's inventory</div>
       </div>
     </div>
     <div class="inv-body">
-      <div class="inv-grid-wrap" id="inv-grid-wrap"></div>
+      <div class="inv-grid-wrap">
+        <div class="inv-empty-box">
+          <div style="font-size:18px; font-weight:800; margin-bottom:6px;">3D Skins Pending</div>
+          <div style="font-size:12px; color:#94a3b8;">0/1404 skins available right now.</div>
+        </div>
+      </div>
       <div class="inv-sidebar">
         <div>
           <div style="text-align:center; font-weight:900; color:#fef08a; font-size:15px; text-shadow:0 1px 2px rgba(0,0,0,0.6);">New trade offer</div>
-          <div style="text-align:center; font-size:11px; color:#fef9c3; margin-top:2px;">Click skins to add (max 6)</div>
-          <div class="inv-slots" id="inv-slots"></div>
+          <div style="text-align:center; font-size:11px; color:#fef9c3; margin-top:2px;">I want to receive</div>
+          <div class="inv-slots">
+            <div class="inv-slot">Empty</div>
+            <div class="inv-slot">Empty</div>
+            <div class="inv-slot">Empty</div>
+            <div class="inv-slot">Empty</div>
+            <div class="inv-slot">Empty</div>
+            <div class="inv-slot">Empty</div>
+          </div>
           <div class="input-group" id="inv-admin-coins-wrap" style="margin-top:10px; display:none;">
             <label>Coins Offer (Admin Only)</label>
             <input type="number" id="inv-trade-coins" value="0" min="0" />
@@ -943,8 +788,8 @@
         </div>
         <div>
           <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:8px; color:#fef08a;">
-            <span id="inv-trade-value">~0.00€</span>
-            <span id="inv-trade-count">0/6</span>
+            <span>~0€</span>
+            <span>0/6</span>
           </div>
           <button class="gloss-3d btn-green-3d" style="width:100%; padding:10px;" onclick="submitInventoryTrade()">Add to trade</button>
         </div>
@@ -1079,7 +924,6 @@
   </div>
 </div>
 
-<!-- TRADE INVITE TOAST -->
 <div id="trade-toast">
   <div class="toast-left">
     <div class="toast-badge" id="toast-avatar">A</div>
@@ -1088,7 +932,6 @@
   <button class="toast-close" onclick="hideTradeToast()">Close</button>
 </div>
 
-<!-- REFUND TOAST -->
 <div id="refund-toast"></div>
 
 <script>
@@ -1099,7 +942,6 @@ const STORAGE_SESSION = 'simbeta_session_v2';
 const STORAGE_BANS = 'simbeta_bans_v1';
 const STORAGE_TRADES = 'simbeta_trades_v1';
 const STORAGE_FRIENDS = 'simbeta_friends_v1';
-const STORAGE_INVENTORY = 'simbeta_inventory_v1';
 
 const MAX_GIF_BYTES = 700 * 1024;
 
@@ -1111,351 +953,80 @@ const FRAME_OPTIONS = [
   { id: 'frame-cyan', label: 'Cyan', color: '#38bdf8' }
 ];
 
-/* ---------- Seltenheitsgrade (Grau -> Rot, Optik steigt mit Seltenheit) ---------- */
-const RARITIES = [
-  { id: 'consumer',   tier: 1, label: 'Consumer',   color: '#9ca3af', bg1: '#374151', bg2: '#111827', minPrice: 0.05, maxPrice: 0.55 },
-  { id: 'industrial', tier: 2, label: 'Industrial', color: '#60a5fa', bg1: '#1d4ed8', bg2: '#0f172a', minPrice: 0.45, maxPrice: 2.40 },
-  { id: 'milspec',    tier: 3, label: 'Mil-Spec',   color: '#3b82f6', bg1: '#1e40af', bg2: '#090d16', minPrice: 2.00, maxPrice: 12.00 },
-  { id: 'restricted', tier: 4, label: 'Restricted', color: '#a855f7', bg1: '#6b21a8', bg2: '#1e0b36', minPrice: 9.50, maxPrice: 48.00 },
-  { id: 'classified', tier: 5, label: 'Classified', color: '#ec4899', bg1: '#9d174d', bg2: '#2d0618', minPrice: 38.00, maxPrice: 195.00 },
-  { id: 'covert',     tier: 6, label: 'Covert',     color: '#ef4444', bg1: '#991b1b', bg2: '#2a0606', minPrice: 145.00, maxPrice: 980.00 }
-];
-
-/* ---------- 33 Waffen (Summe: 1.404 Skins, keine Messer/Sticker) ---------- */
-const WEAPON_COUNTS = [
-  { name: 'AK-47', count: 61, type: 'rifle' },
-  { name: 'AWP', count: 52, type: 'sniper' },
-  { name: 'M4A4', count: 52, type: 'rifle' },
-  { name: 'AUG', count: 46, type: 'rifle' },
-  { name: 'M4A1-S', count: 46, type: 'rifle' },
-  { name: 'FAMAS', count: 44, type: 'rifle' },
-  { name: 'Galil AR', count: 44, type: 'rifle' },
-  { name: 'SSG 08', count: 43, type: 'sniper' },
-  { name: 'SG 553', count: 38, type: 'rifle' },
-  { name: 'SCAR-20', count: 33, type: 'sniper' },
-  { name: 'G3SG1', count: 30, type: 'sniper' },
-  { name: 'P250', count: 58, type: 'pistol' },
-  { name: 'Glock-18', count: 59, type: 'pistol' },
-  { name: 'Tec-9', count: 48, type: 'pistol' },
-  { name: 'USP-S', count: 45, type: 'pistol' },
-  { name: 'Desert Eagle', count: 45, type: 'pistol' },
-  { name: 'Dual Berettas', count: 43, type: 'pistol' },
-  { name: 'Five-SeveN', count: 42, type: 'pistol' },
-  { name: 'CZ75-Auto', count: 37, type: 'pistol' },
-  { name: 'P2000', count: 36, type: 'pistol' },
-  { name: 'R8 Revolver', count: 27, type: 'pistol' },
-  { name: 'MAC-10', count: 55, type: 'smg' },
-  { name: 'P90', count: 52, type: 'smg' },
-  { name: 'MP9', count: 47, type: 'smg' },
-  { name: 'UMP-45', count: 45, type: 'smg' },
-  { name: 'MP7', count: 40, type: 'smg' },
-  { name: 'PP-Bizon', count: 40, type: 'smg' },
-  { name: 'MP5-SD', count: 25, type: 'smg' },
-  { name: 'Nova', count: 48, type: 'shotgun' },
-  { name: 'XM1014', count: 46, type: 'shotgun' },
-  { name: 'MAG-7', count: 39, type: 'shotgun' },
-  { name: 'Sawed-Off', count: 36, type: 'shotgun' },
-  { name: 'Zeus x27', count: 7, type: 'taser' }
-];
-
-const SKIN_PREFIX = [
-  'Obsidian', 'Carbon', 'Aether', 'Solar', 'Cryo', 'Velvet', 'Vortex', 'Chrome',
-  'Prism', 'Stealth', 'Titan', 'Nebula', 'Phantom', 'Pulse', 'Mirage', 'Apex',
-  'Vector', 'Satin', 'Cobalt', 'Onyx', 'Glacier', 'Viper', 'Amber', 'Quartz'
-];
-const SKIN_SUFFIX = [
-  'Weave', 'Edge', 'Shard', 'Drift', 'Core', 'Circuit', 'Hex', 'Fade',
-  'Line', 'Forge', 'Wave', 'Strike', 'Bloom', 'Mist', 'Alloy', 'Nova',
-  'Matrix', 'Veil', 'Fault', 'Spark', 'Mesh', 'Frost', 'Flux', 'Zero'
-];
-
-const WEAPON_PATHS = {
-  rifle:   'M14 50 L28 42 L68 42 L78 36 L112 36 L114 42 L132 42 L132 47 L106 47 L100 54 L88 54 L86 64 L78 64 L79 52 L58 52 L52 68 L44 68 L48 52 L32 52 L22 60 L14 60 Z',
-  sniper:  'M10 49 L34 43 L62 43 L66 36 L92 36 L95 42 L138 42 L138 46 L104 46 L98 52 L82 52 L78 63 L72 63 L73 51 L52 51 L48 64 L40 64 L42 52 L26 52 L16 58 L10 58 Z',
-  pistol:  'M42 36 L104 36 L104 48 L74 48 L66 72 L52 72 L58 48 L42 48 Z',
-  smg:     'M24 40 L98 40 L104 46 L118 46 L118 52 L92 52 L88 68 L78 68 L80 52 L56 52 L50 68 L42 68 L45 52 L24 52 Z',
-  shotgun: 'M12 48 L36 41 L118 41 L136 44 L136 48 L112 48 L106 54 L86 54 L82 62 L74 62 L75 52 L52 52 L38 62 L12 58 Z',
-  taser:   'M48 38 L92 38 L98 44 L98 52 L76 52 L70 70 L56 70 L62 52 L48 52 Z'
-};
-
-function hashNum(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return Math.abs(h);
-}
-
-function buildSkinCatalog() {
-  const catalog = [];
-  WEAPON_COUNTS.forEach(w => {
-    for (let i = 1; i <= w.count; i++) {
-      const defId = `${w.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${i}`;
-      const h = hashNum(defId);
-      const rIdx =
-        i <= Math.ceil(w.count * 0.28) ? 0 :
-        i <= Math.ceil(w.count * 0.50) ? 1 :
-        i <= Math.ceil(w.count * 0.68) ? 2 :
-        i <= Math.ceil(w.count * 0.82) ? 3 :
-        i <= Math.ceil(w.count * 0.93) ? 4 : 5;
-      const r = RARITIES[rIdx];
-      const pName = SKIN_PREFIX[h % SKIN_PREFIX.length];
-      const sName = SKIN_SUFFIX[(h >> 5) % SKIN_SUFFIX.length];
-      const price = Number((r.minPrice + ((h % 1000) / 1000) * (r.maxPrice - r.minPrice)).toFixed(2));
-      catalog.push({
-        defId,
-        weapon: w.name,
-        type: w.type,
-        skinName: `${pName} ${sName}`,
-        fullName: `${w.name} | ${pName} ${sName}`,
-        rarity: r.id,
-        tier: r.tier,
-        rarityLabel: r.label,
-        rarityColor: r.color,
-        bg1: r.bg1,
-        bg2: r.bg2,
-        accentA: `hsl(${h % 360}, ${45 + r.tier * 8}%, ${36 + r.tier * 4}%)`,
-        accentB: `hsl(${(h + 95) % 360}, ${45 + r.tier * 8}%, ${28 + r.tier * 4}%)`,
-        priceEur: price
-      });
-    }
+/* Kompakte Waffen-Anzahl (keine Messer/Sticker) -> Summe: 1404 */
+const WEAPON_COUNTS_COMPACT = 'AK-47:61,AWP:52,M4A4:52,AUG:46,M4A1-S:46,FAMAS:44,Galil AR:44,SSG 08:43,SG 553:38,SCAR-20:33,G3SG1:30,P250:58,Glock-18:59,Tec-9:48,USP-S:45,Desert Eagle:45,Dual Berettas:43,Five-SeveN:42,CZ75-Auto:37,P2000:36,R8 Revolver:27,MAC-10:55,P90:52,MP9:47,UMP-45:45,MP7:40,PP-Bizon:40,MP5-SD:25,Nova:48,XM1014:46,MAG-7:39,Sawed-Off:36,Zeus x27:7'
+  .split(',').map(pair => {
+    const [weapon, count] = pair.split(':');
+    return { weapon, count: Number(count) };
   });
-  return catalog;
+const TOTAL_SKIN_CATALOG_COUNT = WEAPON_COUNTS_COMPACT.reduce((sum, w) => sum + w.count, 0); // 1404
+
+/* 2-Buchstaben-ID-Generator (z. B. Xy) für spätere 3D-Skins */
+function makeSkinCodeId(index) {
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const a = letters[Math.floor(index / 26) % 26];
+  const b = letters[index % 26].toLowerCase();
+  return `${a}${b}`;
 }
 
-const SKIN_CATALOG = buildSkinCatalog();
-const SKIN_BY_DEF = Object.fromEntries(SKIN_CATALOG.map(s => [s.defId, s]));
-
-function createSkinSvg(skin) {
-  const path = WEAPON_PATHS[skin.type] || WEAPON_PATHS.rifle;
-  const gid = `g_${skin.defId}_${Math.random().toString(36).slice(2, 6)}`;
-  const tier = skin.tier || 1;
-  const highlightOpacity = tier >= 5 ? 0.52 : tier >= 3 ? 0.36 : 0.22;
-  const strokeColor = tier >= 5 ? '#fef08a' : tier >= 3 ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.32)';
-  const patternOverlay = tier >= 4
-    ? `<path d="M22 44 L126 44 M35 55 L110 55" stroke="rgba(255,255,255,${tier >= 6 ? 0.48 : 0.25})" stroke-width="1.5" stroke-dasharray="${tier >= 6 ? '10 4' : '5 6'}"/>`
-    : '';
-  const glowFilter = tier >= 5
-    ? `<filter id="${gid}_glow"><feDropShadow dx="0" dy="0" stdDeviation="${tier === 6 ? 3.5 : 2}" flood-color="${skin.rarityColor}" flood-opacity="0.85"/></filter>`
-    : '';
-
-  return `
-    <svg viewBox="0 0 150 90" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        ${glowFilter}
-        <linearGradient id="${gid}_bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${skin.accentA}"/>
-          <stop offset="55%" stop-color="${skin.bg1}"/>
-          <stop offset="100%" stop-color="${skin.accentB}"/>
-        </linearGradient>
-        <linearGradient id="${gid}_gloss" x1="0" y1="0" x2="0.18" y2="1">
-          <stop offset="0%" stop-color="rgba(255,255,255,${highlightOpacity})"/>
-          <stop offset="40%" stop-color="rgba(255,255,255,0.06)"/>
-          <stop offset="56%" stop-color="rgba(255,255,255,${highlightOpacity * 0.65})"/>
-          <stop offset="100%" stop-color="rgba(0,0,0,0.34)"/>
-        </linearGradient>
-      </defs>
-      <g ${tier >= 5 ? `filter="url(#${gid}_glow)"` : ''}>
-        <path d="${path}" fill="url(#${gid}_bg)" stroke="${strokeColor}" stroke-width="${tier >= 5 ? 1.6 : 1.1}"/>
-        ${patternOverlay}
-        <path d="${path}" fill="url(#${gid}_gloss)"/>
-      </g>
-    </svg>
-  `;
-}
-
-function getInventory() {
-  const me = getCurrentUser();
-  const key = me ? safeKey(me.email) : 'guest';
-  try {
-    const all = JSON.parse(localStorage.getItem(STORAGE_INVENTORY)) || {};
-    return all[key] || [];
-  } catch { return []; }
-}
-function saveInventory(items) {
-  const me = getCurrentUser();
-  const key = me ? safeKey(me.email) : 'guest';
-  try {
-    const all = JSON.parse(localStorage.getItem(STORAGE_INVENTORY)) || {};
-    all[key] = items;
-    localStorage.setItem(STORAGE_INVENTORY, JSON.stringify(all));
-  } catch {}
-}
-function getInventoryValueEur() {
-  const inv = getInventory();
-  return inv.reduce((sum, item) => {
-    const def = SKIN_BY_DEF[item.defId];
-    return sum + (def ? def.priceEur : 0);
-  }, 0);
-}
-
-let selectedTradeInstanceIds = [];
-let invModalMode = 'trade';
-
-function populateWeaponFilter() {
-  const sel = document.getElementById('inv-weapon-filter');
-  if (!sel || sel.options.length > 1) return;
-  WEAPON_COUNTS.forEach(w => {
-    const opt = document.createElement('option');
-    opt.value = w.name;
-    opt.textContent = `${w.name} (${w.count})`;
-    sel.appendChild(opt);
-  });
-}
-
-function grantStarterSkins() {
-  const inv = getInventory();
-  const picks = [
-    SKIN_CATALOG[0],
-    SKIN_CATALOG[Math.floor(SKIN_CATALOG.length * 0.2)],
-    SKIN_CATALOG[Math.floor(SKIN_CATALOG.length * 0.45)],
-    SKIN_CATALOG[Math.floor(SKIN_CATALOG.length * 0.7)],
-    SKIN_CATALOG[Math.floor(SKIN_CATALOG.length * 0.88)],
-    SKIN_CATALOG[Math.floor(SKIN_CATALOG.length * 0.97)]
-  ].filter(Boolean);
-
-  picks.forEach((def, idx) => {
-    inv.push({ instanceId: `itm_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`, defId: def.defId });
-  });
-  saveInventory(inv);
-  renderInventoryGrid();
-  showRefundToast('+6 Starter Skins added to EQ');
-}
+let ownedEqSkins = [];
+let eqPage = 0;
+const EQ_PAGE_SIZE = 10; // 5 oben, 5 unten
+let eqTouchStartX = 0;
 
 function openEQ() {
-  const me = getCurrentUser();
-  if (!me) return;
-  invModalMode = 'eq';
-  selectedTradeInstanceIds = [];
-  populateWeaponFilter();
-  document.getElementById('inv-avatar').textContent = (me.username || 'P').charAt(0).toUpperCase();
-  document.getElementById('inv-title').textContent = `${me.username}'s Equipment (EQ)`;
-  document.getElementById('inv-admin-coins-wrap').style.display = 'none';
-  renderInventoryGrid();
-  renderTradeSlots();
-  document.getElementById('inventory-trade-modal').classList.add('open');
+  const user = getCurrentUser();
+  eqPage = 0;
+  document.getElementById('eq-coins').textContent = Number(user?.coins || 0).toLocaleString('en-US');
+  renderEqPage();
+  document.getElementById('eq-modal').classList.add('open');
 }
 
-function openInventoryTradeModal() {
-  if (!inspectedUserData) return;
-  invModalMode = 'trade';
-  selectedTradeInstanceIds = [];
-  populateWeaponFilter();
-  const me = getCurrentUser();
-  const isAdmin = !!(me && me.role === 'admin');
-  const coinsWrap = document.getElementById('inv-admin-coins-wrap');
-  const coinsInput = document.getElementById('inv-trade-coins');
-  if (coinsWrap) coinsWrap.style.display = isAdmin ? 'block' : 'none';
-  if (coinsInput) coinsInput.value = '0';
-
-  const av = document.getElementById('inv-avatar');
-  if (inspectedUserData.customAvatar) {
-    av.innerHTML = '';
-    const img = document.createElement('img');
-    img.src = inspectedUserData.customAvatar;
-    img.alt = inspectedUserData.username || 'Avatar';
-    av.appendChild(img);
-  } else {
-    av.textContent = (inspectedUserData.username || 'P').charAt(0).toUpperCase();
-  }
-  document.getElementById('inv-title').textContent = `Trade with ${inspectedUserData.username || 'Player'}`;
-  document.getElementById('inv-trade-note').value = '';
-  renderInventoryGrid();
-  renderTradeSlots();
-  document.getElementById('inventory-trade-modal').classList.add('open');
+function changeEqPage(delta) {
+  const totalPages = Math.max(1, Math.ceil(ownedEqSkins.length / EQ_PAGE_SIZE));
+  eqPage = Math.min(totalPages - 1, Math.max(0, eqPage + delta));
+  renderEqPage();
 }
 
-function renderInventoryGrid() {
-  const wrap = document.getElementById('inv-grid-wrap');
-  if (!wrap) return;
-  const weaponFilter = document.getElementById('inv-weapon-filter')?.value || 'ALL';
-  const rarityFilter = document.getElementById('inv-rarity-filter')?.value || 'ALL';
-  const inv = getInventory();
+function renderEqPage() {
+  const grid = document.getElementById('eq-grid-5x2');
+  const totalPages = Math.max(1, Math.ceil(ownedEqSkins.length / EQ_PAGE_SIZE));
+  eqPage = Math.min(eqPage, totalPages - 1);
 
-  const items = inv
-    .map(entry => ({ ...entry, def: SKIN_BY_DEF[entry.defId] }))
-    .filter(x => x.def)
-    .filter(x => weaponFilter === 'ALL' || x.def.weapon === weaponFilter)
-    .filter(x => rarityFilter === 'ALL' || x.def.rarity === rarityFilter);
+  const start = eqPage * EQ_PAGE_SIZE;
+  const pageItems = ownedEqSkins.slice(start, start + EQ_PAGE_SIZE);
 
-  if (!items.length) {
-    wrap.innerHTML = `
-      <div class="inv-empty-box">
-        <div style="font-size:18px; font-weight:800; margin-bottom:6px;">Inventory is empty</div>
-        <div style="font-size:12px; color:#94a3b8; margin-bottom:14px;">1,404 procedural weapon skins ready (Grau → Rot).</div>
-        <button class="btn btn-green" onclick="grantStarterSkins()">Add 6 Starter Skins</button>
-      </div>
-    `;
-    return;
-  }
-
-  wrap.innerHTML = '<div class="inv-skin-grid" id="inv-skin-grid"></div>';
-  const grid = document.getElementById('inv-skin-grid');
-
-  items.forEach(item => {
-    const s = item.def;
-    const isSelected = selectedTradeInstanceIds.includes(item.instanceId);
-    const card = document.createElement('div');
-    card.className = 'skin-card' + (isSelected ? ' selected' : '');
-    card.style.background = `linear-gradient(180deg, ${s.bg1}66 0%, ${s.bg2} 100%)`;
-    card.style.borderLeft = `4px solid ${s.rarityColor}`;
-    card.innerHTML = `
-      <div class="skin-art">${createSkinSvg(s)}</div>
-      <div class="skin-weapon">${escapeHtml(s.weapon)}</div>
-      <div class="skin-name">${escapeHtml(s.skinName)}</div>
-      <div class="skin-meta">
-        <span style="color:${s.rarityColor};">${s.rarityLabel}</span>
-        <span style="color:#fde047;">${s.priceEur.toFixed(2)}€</span>
-      </div>
-    `;
-    card.onclick = () => toggleTradeSlotItem(item.instanceId);
-    grid.appendChild(card);
-  });
-}
-
-function toggleTradeSlotItem(instanceId) {
-  const idx = selectedTradeInstanceIds.indexOf(instanceId);
-  if (idx !== -1) {
-    selectedTradeInstanceIds.splice(idx, 1);
-  } else {
-    if (selectedTradeInstanceIds.length >= 6) {
-      showRefundToast('Max 6 skins per trade');
-      return;
-    }
-    selectedTradeInstanceIds.push(instanceId);
-  }
-  renderInventoryGrid();
-  renderTradeSlots();
-}
-
-function renderTradeSlots() {
-  const slotsEl = document.getElementById('inv-slots');
-  if (!slotsEl) return;
-  slotsEl.innerHTML = '';
-  let sumEur = 0;
-
-  for (let i = 0; i < 6; i++) {
-    const id = selectedTradeInstanceIds[i];
+  grid.innerHTML = '';
+  for (let i = 0; i < EQ_PAGE_SIZE; i++) {
     const slot = document.createElement('div');
-    slot.className = 'inv-slot';
-    const entry = id ? getInventory().find(x => x.instanceId === id) : null;
-    const def = entry ? SKIN_BY_DEF[entry.defId] : null;
-    if (def) {
-      sumEur += def.priceEur;
-      slot.classList.add('filled');
-      slot.style.borderColor = def.rarityColor;
-      slot.innerHTML = `<div>${escapeHtml(def.weapon)}</div><div style="color:#fde047;">${def.priceEur.toFixed(2)}€</div>`;
-      slot.onclick = () => toggleTradeSlotItem(id);
+    slot.className = 'eq-slot';
+    const item = pageItems[i];
+    if (item) {
+      slot.innerHTML = `<div style="font-size:12px;font-weight:800;">${escapeHtml(item.weapon || item.codeId)}</div>`;
     } else {
-      slot.textContent = 'Empty';
+      slot.innerHTML = `<div class="eq-slot-empty-label">Empty</div>`;
     }
-    slotsEl.appendChild(slot);
+    grid.appendChild(slot);
   }
 
-  document.getElementById('inv-trade-value').textContent = `~${sumEur.toFixed(2)}€`;
-  document.getElementById('inv-trade-count').textContent = `${selectedTradeInstanceIds.length}/6`;
+  const totalValue = ownedEqSkins.reduce((sum, s) => sum + Number(s.priceEur || 0), 0);
+  document.getElementById('eq-count-text').textContent = `${ownedEqSkins.length}/${TOTAL_SKIN_CATALOG_COUNT} skins`;
+  document.getElementById('eq-val-text').textContent = `~${totalValue.toFixed(2)}€`;
+  document.getElementById('eq-prev-btn').disabled = eqPage <= 0;
+  document.getElementById('eq-next-btn').disabled = eqPage >= totalPages - 1;
 }
+
+(function attachEqSwipe() {
+  const stage = document.getElementById('eq-stage');
+  if (!stage) return;
+  stage.addEventListener('touchstart', (e) => {
+    eqTouchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - eqTouchStartX;
+    if (Math.abs(dx) > 45) changeEqPage(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
 
 const FALLBACK_GLOBE_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
@@ -1479,7 +1050,6 @@ let crashMult = 1.0;
 let crashPoint = 1.0;
 let crashBet = 0;
 
-/* ---------- Firebase REST Helpers ---------- */
 async function dbGet(path) {
   const sep = path.includes('?') ? '&' : '?';
   const res = await fetch(`${DB_URL}/${path}.json${sep}_t=${Date.now()}`, { cache: 'no-store' });
@@ -1487,20 +1057,12 @@ async function dbGet(path) {
   return res.json();
 }
 async function dbPut(path, data) {
-  const res = await fetch(`${DB_URL}/${path}.json`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
+  const res = await fetch(`${DB_URL}/${path}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
   if (!res.ok) throw new Error(`Firebase PUT ${path}: ${res.status}`);
   return res.json();
 }
 async function dbPush(path, data) {
-  const res = await fetch(`${DB_URL}/${path}.json`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
+  const res = await fetch(`${DB_URL}/${path}.json`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
   if (!res.ok) throw new Error(`Firebase POST ${path}: ${res.status}`);
   return res.json();
 }
@@ -1509,19 +1071,10 @@ async function dbDelete(path) {
   if (!res.ok) throw new Error(`Firebase DELETE ${path}: ${res.status}`);
   return res.json();
 }
-function normalizeEmail(email) {
-  return String(email || '').trim().toLowerCase();
-}
-function safeKey(str) {
-  return encodeURIComponent(normalizeEmail(str).replace(/[.#$[\]/]/g, '_'));
-}
+function normalizeEmail(email) { return String(email || '').trim().toLowerCase(); }
+function safeKey(str) { return encodeURIComponent(normalizeEmail(str).replace(/[.#$[\]/]/g, '_')); }
 async function syncUserToFirebase(user) {
-  const clean = {
-    ...user,
-    email: normalizeEmail(user.email),
-    coins: Number(user.coins ?? 0),
-    updatedAt: Number(user.updatedAt || Date.now())
-  };
+  const clean = { ...user, email: normalizeEmail(user.email), coins: Number(user.coins ?? 0), updatedAt: Number(user.updatedAt || Date.now()) };
   try {
     await dbPut(`users/${safeKey(clean.email)}`, clean);
     remoteUsersCache[safeKey(clean.email)] = clean;
@@ -1534,127 +1087,58 @@ async function syncUserToFirebase(user) {
   }
 }
 
-/* ---------- Date Formatting ---------- */
-function formatJoinedDate(ts) {
-  const d = new Date(ts || Date.now());
-  return 'Joined ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-}
-function formatLastSeenDate(ts) {
-  const d = new Date(ts || Date.now());
-  return 'Last Seen: ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
+function formatJoinedDate(ts) { const d = new Date(ts || Date.now()); return 'Joined ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
+function formatLastSeenDate(ts) { const d = new Date(ts || Date.now()); return 'Last Seen: ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
 
-/* ---------- Local Storage Helpers ---------- */
-function getUsers() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_USERS)) || []; }
-  catch { return []; }
-}
-function saveUsers(users) {
-  try { localStorage.setItem(STORAGE_USERS, JSON.stringify(users)); }
-  catch (e) { console.warn('LocalStorage quota exceeded:', e); }
-}
-function getCurrentUser() {
-  const email = normalizeEmail(localStorage.getItem(STORAGE_SESSION));
-  if (!email) return null;
-  return getUsers().find(u => normalizeEmail(u.email) === email) || null;
-}
+function getUsers() { try { return JSON.parse(localStorage.getItem(STORAGE_USERS)) || []; } catch { return []; } }
+function saveUsers(users) { try { localStorage.setItem(STORAGE_USERS, JSON.stringify(users)); } catch (e) { console.warn('LocalStorage quota exceeded:', e); } }
+function getCurrentUser() { const email = normalizeEmail(localStorage.getItem(STORAGE_SESSION)); if (!email) return null; return getUsers().find(u => normalizeEmail(u.email) === email) || null; }
 function mergeUserStates(localU, remoteU) {
   if (!localU) return remoteU ? { ...remoteU } : null;
   if (!remoteU) return { ...localU };
   const localTs = Number(localU.updatedAt || localU.lastLogin || localU.createdAt || 0);
   const remoteTs = Number(remoteU.updatedAt || remoteU.lastLogin || remoteU.createdAt || 0);
   const base = remoteTs > localTs ? { ...localU, ...remoteU } : { ...remoteU, ...localU };
-  return {
-    ...base,
-    email: normalizeEmail(base.email || localU.email || remoteU.email),
-    pass: localU.pass || remoteU.pass,
-    coins: remoteTs > localTs ? Number(remoteU.coins ?? localU.coins ?? 0) : Number(localU.coins ?? remoteU.coins ?? 0),
-    createdAt: Math.min(Number(localU.createdAt || Date.now()), Number(remoteU.createdAt || Date.now())),
-    lastLogin: Math.max(Number(localU.lastLogin || 0), Number(remoteU.lastLogin || 0)),
-    updatedAt: Math.max(localTs, remoteTs)
-  };
+  return { ...base, email: normalizeEmail(base.email || localU.email || remoteU.email), pass: localU.pass || remoteU.pass, coins: remoteTs > localTs ? Number(remoteU.coins ?? localU.coins ?? 0) : Number(localU.coins ?? remoteU.coins ?? 0), createdAt: Math.min(Number(localU.createdAt || Date.now()), Number(remoteU.createdAt || Date.now())), lastLogin: Math.max(Number(localU.lastLogin || 0), Number(remoteU.lastLogin || 0)), updatedAt: Math.max(localTs, remoteTs) };
 }
 function upsertLocalUser(user) {
-  const clean = {
-    ...user,
-    email: normalizeEmail(user.email),
-    coins: Number(user.coins ?? 0),
-    updatedAt: Number(user.updatedAt || Date.now())
-  };
+  const clean = { ...user, email: normalizeEmail(user.email), coins: Number(user.coins ?? 0), updatedAt: Number(user.updatedAt || Date.now()) };
   const users = getUsers();
   const idx = users.findIndex(u => normalizeEmail(u.email) === clean.email);
-  if (idx !== -1) users[idx] = { ...users[idx], ...clean };
-  else users.push(clean);
+  if (idx !== -1) users[idx] = { ...users[idx], ...clean }; else users.push(clean);
   saveUsers(users);
   return clean;
 }
 async function updateUser(updated) {
-  const stamped = {
-    ...updated,
-    coins: Number(updated.coins ?? 0),
-    updatedAt: Date.now()
-  };
+  const stamped = { ...updated, coins: Number(updated.coins ?? 0), updatedAt: Date.now() };
   const clean = upsertLocalUser(stamped);
   return await syncUserToFirebase(clean);
 }
 
-function getLocalBans() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_BANS)) || {}; }
-  catch { return {}; }
-}
-function saveLocalBans(bans) {
-  localStorage.setItem(STORAGE_BANS, JSON.stringify(bans));
-}
-function getLocalTrades() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_TRADES)) || []; }
-  catch { return []; }
-}
-function saveLocalTrades(trades) {
-  localStorage.setItem(STORAGE_TRADES, JSON.stringify(trades));
-}
-function getLocalFriends() {
-  const me = getCurrentUser();
-  const key = me ? safeKey(me.email) : 'guest';
-  try {
-    const all = JSON.parse(localStorage.getItem(STORAGE_FRIENDS)) || {};
-    return all[key] || [];
-  } catch { return []; }
-}
-function saveLocalFriends(list) {
-  const me = getCurrentUser();
-  const key = me ? safeKey(me.email) : 'guest';
-  try {
-    const all = JSON.parse(localStorage.getItem(STORAGE_FRIENDS)) || {};
-    all[key] = list;
-    localStorage.setItem(STORAGE_FRIENDS, JSON.stringify(all));
-  } catch {}
-}
+function getLocalBans() { try { return JSON.parse(localStorage.getItem(STORAGE_BANS)) || {}; } catch { return {}; } }
+function saveLocalBans(bans) { localStorage.setItem(STORAGE_BANS, JSON.stringify(bans)); }
+function getLocalTrades() { try { return JSON.parse(localStorage.getItem(STORAGE_TRADES)) || []; } catch { return []; } }
+function saveLocalTrades(trades) { localStorage.setItem(STORAGE_TRADES, JSON.stringify(trades)); }
+function getLocalFriends() { const me = getCurrentUser(); const key = me ? safeKey(me.email) : 'guest'; try { const all = JSON.parse(localStorage.getItem(STORAGE_FRIENDS)) || {}; return all[key] || []; } catch { return []; } }
+function saveLocalFriends(list) { const me = getCurrentUser(); const key = me ? safeKey(me.email) : 'guest'; try { const all = JSON.parse(localStorage.getItem(STORAGE_FRIENDS)) || {}; all[key] = list; localStorage.setItem(STORAGE_FRIENDS, JSON.stringify(all)); } catch {} }
 
-/* ---------- Rich Text ---------- */
 function renderRichText(container, text) {
   container.innerHTML = '';
   const regex = /(<color=([a-zA-Z0-9#]+)>|<\/color>|<size=(\d+)>|<\/size>|<b>|<\/b>|<i>|<\/i>)/gi;
   const parts = String(text || '').split(regex);
   let stack = [];
-
   for (let i = 0; i < parts.length; i++) {
     const token = parts[i];
     if (!token) continue;
     const lower = token.toLowerCase();
-
     if (lower.startsWith('<color=')) { stack.push({ type: 'color', val: parts[++i] }); continue; }
     if (lower === '</color>') { stack = stack.filter(s => s.type !== 'color'); continue; }
-    if (lower.startsWith('<size=')) {
-      const sz = Math.min(32, Math.max(10, parseInt(parts[++i], 10) || 14));
-      stack.push({ type: 'size', val: sz + 'px' });
-      continue;
-    }
+    if (lower.startsWith('<size=')) { const sz = Math.min(32, Math.max(10, parseInt(parts[++i], 10) || 14)); stack.push({ type: 'size', val: sz + 'px' }); continue; }
     if (lower === '</size>') { stack = stack.filter(s => s.type !== 'size'); continue; }
     if (lower === '<b>') { stack.push({ type: 'bold' }); continue; }
     if (lower === '</b>') { stack = stack.filter(s => s.type !== 'bold'); continue; }
     if (lower === '<i>') { stack.push({ type: 'italic' }); continue; }
     if (lower === '</i>') { stack = stack.filter(s => s.type !== 'italic'); continue; }
-
     const span = document.createElement('span');
     span.textContent = token;
     stack.forEach(s => {
@@ -1667,7 +1151,6 @@ function renderRichText(container, text) {
   }
 }
 
-/* ---------- Ban Check ---------- */
 async function findBanForUser(user) {
   const localBans = getLocalBans();
   let remoteBans = {};
@@ -1675,129 +1158,52 @@ async function findBanForUser(user) {
   const all = Object.values({ ...localBans, ...remoteBans });
   const idLower = String(user.id || '').toLowerCase();
   const nameLower = String(user.username || '').toLowerCase();
-  return all.find(b => b && b.active && (
-    (b.targetId && String(b.targetId).toLowerCase() === idLower) ||
-    (b.targetName && String(b.targetName).toLowerCase() === nameLower)
-  )) || null;
+  return all.find(b => b && b.active && ((b.targetId && String(b.targetId).toLowerCase() === idLower) || (b.targetName && String(b.targetName).toLowerCase() === nameLower))) || null;
 }
 
-/* ---------- Auth ---------- */
 async function handleAuth(mode) {
   const email = normalizeEmail(document.getElementById('auth-email').value);
   const pass = document.getElementById('auth-pass').value;
   const err = document.getElementById('auth-error');
   err.textContent = '';
-
   if (!email || !email.includes('@')) { err.textContent = 'Please enter a valid email.'; return; }
   if (!pass || pass.length < 3) { err.textContent = 'Password must be at least 3 characters.'; return; }
-
-  let users = getUsers();
-  let allRemoteUsers = {};
-  let remoteUser = null;
-
+  let users = getUsers(), allRemoteUsers = {}, remoteUser = null;
   try {
     allRemoteUsers = (await dbGet('users')) || {};
     remoteUsersCache = allRemoteUsers;
     const entries = Object.values(allRemoteUsers);
     remoteUser = allRemoteUsers[safeKey(email)] || entries.find(u => normalizeEmail(u && u.email) === email) || null;
-  } catch (e) {
-    console.warn('Could not reach Firebase on auth, using local fallback:', e);
-  }
-
+  } catch (e) { console.warn('Could not reach Firebase on auth:', e); }
   const localUser = users.find(u => normalizeEmail(u.email) === email) || null;
-
-  if (mode === 'login') {
-    const candidate = remoteUser || localUser;
-    if (!candidate || String(candidate.pass) !== String(pass)) {
-      err.textContent = 'Invalid email or password.';
-      return;
-    }
-    const merged = mergeUserStates(localUser, remoteUser) || { ...candidate, email, pass };
-    merged.pass = pass;
-    const ban = await findBanForUser(merged);
-    if (ban) { err.textContent = `Account banned: ${ban.reason || 'Rule violation'}`; return; }
-    const now = Date.now();
-    merged.lastLogin = now;
-    merged.updatedAt = now;
-    upsertLocalUser(merged);
-    await syncUserToFirebase(merged);
-    localStorage.setItem(STORAGE_SESSION, email);
-    await bootApp();
-    return;
-  }
-
   const existing = remoteUser || localUser;
+  if (mode === 'login' && (!existing || String(existing.pass) !== String(pass))) { err.textContent = 'Invalid email or password.'; return; }
   if (existing) {
-    if (String(existing.pass) !== String(pass)) {
-      err.textContent = 'Email already exists (wrong password).';
-      return;
-    }
+    if (String(existing.pass) !== String(pass)) { err.textContent = 'Email already exists (wrong password).'; return; }
     const merged = mergeUserStates(localUser, remoteUser) || { ...existing, email, pass };
     merged.pass = pass;
     const ban = await findBanForUser(merged);
     if (ban) { err.textContent = `Account banned: ${ban.reason || 'Rule violation'}`; return; }
-    const now = Date.now();
-    merged.lastLogin = now;
-    merged.updatedAt = now;
-    upsertLocalUser(merged);
-    await syncUserToFirebase(merged);
-    localStorage.setItem(STORAGE_SESSION, email);
-    await bootApp();
-    return;
+    const now = Date.now(); merged.lastLogin = now; merged.updatedAt = now;
+    upsertLocalUser(merged); await syncUserToFirebase(merged);
+    localStorage.setItem(STORAGE_SESSION, email); await bootApp(); return;
   }
-
-  const remoteCount = Object.keys(allRemoteUsers).length;
-  const num = Math.max(users.length, remoteCount) + 1;
+  const num = Math.max(users.length, Object.keys(allRemoteUsers).length) + 1;
   const isAdmin = num === 1;
   const now = Date.now();
-  const newUser = {
-    email,
-    pass,
-    id: isAdmin ? 'Admin1' : 'UserId' + num,
-    role: isAdmin ? 'admin' : 'user',
-    username: isAdmin ? 'Admin' : 'Player' + num,
-    usernameLocked: false,
-    bio: 'Welcome to my profile!',
-    avatar: 'LETTER',
-    customAvatar: '',
-    frame: 'frame-none',
-    coins: 10000,
-    createdAt: now,
-    lastLogin: now,
-    updatedAt: now
-  };
-  upsertLocalUser(newUser);
-  await syncUserToFirebase(newUser);
-  localStorage.setItem(STORAGE_SESSION, email);
-  await bootApp();
+  const newUser = { email, pass, id: isAdmin ? 'Admin1' : 'UserId' + num, role: isAdmin ? 'admin' : 'user', username: isAdmin ? 'Admin' : 'Player' + num, usernameLocked: false, bio: 'Welcome to my profile!', avatar: 'LETTER', customAvatar: '', frame: 'frame-none', coins: 10000, createdAt: now, lastLogin: now, updatedAt: now };
+  upsertLocalUser(newUser); await syncUserToFirebase(newUser);
+  localStorage.setItem(STORAGE_SESSION, email); await bootApp();
 }
 
-function logout() {
-  stopChatPolling();
-  localStorage.removeItem(STORAGE_SESSION);
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('auth-screen').style.display = 'flex';
-}
+function logout() { stopChatPolling(); localStorage.removeItem(STORAGE_SESSION); document.getElementById('app').style.display = 'none'; document.getElementById('auth-screen').style.display = 'flex'; }
 
 function applyAvatar(el, user) {
   const u = user || {};
   el.className = 'avatar-wrap ' + (u.role === 'admin' ? (u.frame || 'frame-none') : 'frame-none');
-  if (u.customAvatar) {
-    el.innerHTML = '';
-    const img = document.createElement('img');
-    img.src = u.customAvatar;
-    img.alt = u.username || 'Avatar';
-    el.appendChild(img);
-    el.style.background = '#0f1724';
-    return;
-  }
-  if (u.role === 'admin' && u.avatar && u.avatar !== 'LETTER') {
-    el.textContent = u.avatar;
-    el.style.background = '#1e293b';
-  } else {
-    el.textContent = (u.username || 'P').charAt(0).toUpperCase();
-    el.style.background = '#1d4ed8';
-  }
+  if (u.customAvatar) { el.innerHTML = ''; const img = document.createElement('img'); img.src = u.customAvatar; img.alt = u.username || 'Avatar'; el.appendChild(img); el.style.background = '#0f1724'; return; }
+  if (u.role === 'admin' && u.avatar && u.avatar !== 'LETTER') { el.textContent = u.avatar; el.style.background = '#1e293b'; }
+  else { el.textContent = (u.username || 'P').charAt(0).toUpperCase(); el.style.background = '#1d4ed8'; }
 }
 
 function renderTopBar(user) {
@@ -1805,77 +1211,43 @@ function renderTopBar(user) {
   renderRichText(document.getElementById('top-username'), user.username);
   const isAdmin = user.role === 'admin';
   const topIdEl = document.getElementById('top-id');
-  topIdEl.textContent = user.id;
-  topIdEl.style.display = isAdmin ? 'block' : 'none';
+  topIdEl.textContent = user.id; topIdEl.style.display = isAdmin ? 'block' : 'none';
   document.getElementById('top-coins').textContent = Number(user.coins || 0).toLocaleString('en-US');
-
   document.getElementById('top-badge').style.display = isAdmin ? 'inline-block' : 'none';
   document.getElementById('admin-tool-btn').style.display = isAdmin ? 'flex' : 'none';
   document.getElementById('admin-power-btn').style.display = isAdmin ? 'flex' : 'none';
 }
 
 async function bootApp() {
-  let user = getCurrentUser();
-  if (!user) return;
-
+  let user = getCurrentUser(); if (!user) return;
   document.getElementById('auth-screen').style.display = 'none';
   document.getElementById('app').style.display = 'flex';
   renderTopBar(user);
-
   try {
     const remoteUser = await dbGet(`users/${safeKey(user.email)}`);
-    if (remoteUser) {
-      remoteUsersCache[safeKey(user.email)] = remoteUser;
-      user = upsertLocalUser(mergeUserStates(user, remoteUser));
-      renderTopBar(user);
-    }
+    if (remoteUser) { remoteUsersCache[safeKey(user.email)] = remoteUser; user = upsertLocalUser(mergeUserStates(user, remoteUser)); renderTopBar(user); }
   } catch {}
-
   const ban = await findBanForUser(user);
-  if (ban) {
-    logout();
-    document.getElementById('auth-error').textContent = `Account banned: ${ban.reason || 'Rule violation'}`;
-    return;
-  }
-
-  const now = Date.now();
-  user.lastLogin = now;
-  user.updatedAt = Math.max(Number(user.updatedAt || 0), now);
-  user = upsertLocalUser(user);
-  renderTopBar(user);
-  syncUserToFirebase(user);
+  if (ban) { logout(); document.getElementById('auth-error').textContent = `Account banned: ${ban.reason || 'Rule violation'}`; return; }
+  const now = Date.now(); user.lastLogin = now; user.updatedAt = Math.max(Number(user.updatedAt || 0), now);
+  user = upsertLocalUser(user); renderTopBar(user); syncUserToFirebase(user);
 }
 
-/* ---------- Profile & Gallery Avatar ---------- */
-let tempAvatar = 'LETTER';
-let tempFrame = 'frame-none';
-let tempCustomAvatar = '';
+let tempAvatar = 'LETTER', tempFrame = 'frame-none', tempCustomAvatar = '';
 
 async function openProfile() {
-  let user = getCurrentUser();
-  if (!user) return;
-  try {
-    const remoteUser = await dbGet(`users/${safeKey(user.email)}`);
-    if (remoteUser) {
-      remoteUsersCache[safeKey(user.email)] = remoteUser;
-      user = upsertLocalUser(mergeUserStates(user, remoteUser));
-      renderTopBar(user);
-    }
-  } catch {}
-
+  let user = getCurrentUser(); if (!user) return;
+  try { const remoteUser = await dbGet(`users/${safeKey(user.email)}`); if (remoteUser) { remoteUsersCache[safeKey(user.email)] = remoteUser; user = upsertLocalUser(mergeUserStates(user, remoteUser)); renderTopBar(user); } } catch {}
   applyAvatar(document.getElementById('prof-avatar'), user);
   renderRichText(document.getElementById('prof-username'), user.username);
   renderRichText(document.getElementById('prof-bio'), user.bio || '');
   document.getElementById('prof-id').textContent = user.id;
   document.getElementById('prof-id-row').style.display = user.role === 'admin' ? 'flex' : 'none';
   document.getElementById('prof-coins').textContent = '$ ' + Number(user.coins || 0).toLocaleString('en-US');
-  document.getElementById('prof-eq-value').textContent = getInventoryValueEur().toFixed(2) + ' EUR';
   document.getElementById('prof-role-label').textContent = user.role === 'admin' ? 'Admin Account' : 'Standard User';
   document.getElementById('prof-badge').style.display = user.role === 'admin' ? 'inline-block' : 'none';
-
   document.getElementById('prof-joined').textContent = formatJoinedDate(user.createdAt);
   document.getElementById('prof-lastseen').textContent = formatLastSeenDate(user.lastLogin || Date.now());
-
   toggleEditProfile(false);
   document.getElementById('profile-modal').classList.add('open');
 }
@@ -1885,543 +1257,165 @@ function toggleEditProfile(editing) {
   document.getElementById('profile-view-mode').style.display = editing ? 'none' : 'block';
   document.getElementById('profile-edit-mode').style.display = editing ? 'block' : 'none';
   if (!editing || !user) return;
-
-  const nameInput = document.getElementById('edit-username');
-  const note = document.getElementById('name-lock-note');
-  nameInput.value = user.username;
-  document.getElementById('edit-bio').value = user.bio || '';
-  document.getElementById('avatar-upload-status').textContent = '';
-
-  tempCustomAvatar = user.customAvatar || '';
-  updateGalleryPreview();
-
-  if (user.role === 'admin') {
-    nameInput.disabled = false;
-    note.textContent = '(Admin: unlimited changes)';
-    document.getElementById('admin-cosmetics').style.display = 'block';
-    document.getElementById('user-cosmetics-locked').style.display = 'none';
-    buildCosmeticPickers(user);
-  } else {
-    document.getElementById('admin-cosmetics').style.display = 'none';
-    document.getElementById('user-cosmetics-locked').style.display = 'block';
-    if (user.usernameLocked) {
-      nameInput.disabled = true;
-      note.textContent = '(Locked - already changed once)';
-    } else {
-      nameInput.disabled = false;
-      note.textContent = '(Can only be changed ONCE)';
-    }
-  }
+  const nameInput = document.getElementById('edit-username'), note = document.getElementById('name-lock-note');
+  nameInput.value = user.username; document.getElementById('edit-bio').value = user.bio || ''; document.getElementById('avatar-upload-status').textContent = '';
+  tempCustomAvatar = user.customAvatar || ''; updateGalleryPreview();
+  if (user.role === 'admin') { nameInput.disabled = false; note.textContent = '(Admin: unlimited changes)'; document.getElementById('admin-cosmetics').style.display = 'block'; document.getElementById('user-cosmetics-locked').style.display = 'none'; buildCosmeticPickers(user); }
+  else { document.getElementById('admin-cosmetics').style.display = 'none'; document.getElementById('user-cosmetics-locked').style.display = 'block'; nameInput.disabled = !!user.usernameLocked; note.textContent = user.usernameLocked ? '(Locked)' : '(Can only be changed ONCE)'; }
 }
 
-function updateGalleryPreview() {
-  const preview = document.getElementById('gallery-preview');
-  if (!preview) return;
-  if (tempCustomAvatar) {
-    preview.src = tempCustomAvatar;
-    preview.style.display = 'block';
-  } else {
-    preview.style.display = 'none';
-    preview.removeAttribute('src');
-  }
-}
-
+function updateGalleryPreview() { const preview = document.getElementById('gallery-preview'); if (!preview) return; if (tempCustomAvatar) { preview.src = tempCustomAvatar; preview.style.display = 'block'; } else { preview.style.display = 'none'; preview.removeAttribute('src'); } }
 function handleAvatarFileChange(event) {
-  const file = event.target.files && event.target.files[0];
-  const statusEl = document.getElementById('avatar-upload-status');
-  if (!file) return;
-
+  const file = event.target.files && event.target.files[0]; const statusEl = document.getElementById('avatar-upload-status'); if (!file) return;
   const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
-  if (isGif && file.size > MAX_GIF_BYTES) {
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'GIF is too large (max ~700 KB). Choose a smaller GIF.';
-    return;
-  }
-
-  statusEl.style.color = '#93c5fd';
-  statusEl.textContent = 'Loading image...';
-
+  if (isGif && file.size > MAX_GIF_BYTES) { statusEl.style.color = '#f87171'; statusEl.textContent = 'GIF is too large (max ~700 KB).'; return; }
   const reader = new FileReader();
-  reader.onerror = () => {
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'Failed to read file.';
-  };
   reader.onload = function(e) {
     const dataUrl = String(e.target.result || '');
-    if (isGif || dataUrl.startsWith('data:image/gif')) {
-      tempCustomAvatar = dataUrl;
-      updateGalleryPreview();
-      statusEl.style.color = '#4ade80';
-      statusEl.textContent = 'GIF ready. Click Save.';
-      return;
-    }
+    if (isGif || dataUrl.startsWith('data:image/gif')) { tempCustomAvatar = dataUrl; updateGalleryPreview(); statusEl.style.color = '#4ade80'; statusEl.textContent = 'GIF ready.'; return; }
     const img = new Image();
     img.onload = function() {
-      const size = 160;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      const minSide = Math.min(img.width, img.height);
-      const sx = (img.width - minSide) / 2;
-      const sy = (img.height - minSide) / 2;
-      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-      tempCustomAvatar = canvas.toDataURL('image/jpeg', 0.78);
-      updateGalleryPreview();
-      statusEl.style.color = '#4ade80';
-      statusEl.textContent = 'Image ready. Click Save.';
+      const size = 160, canvas = document.createElement('canvas'); canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d'), minSide = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
+      tempCustomAvatar = canvas.toDataURL('image/jpeg', 0.78); updateGalleryPreview(); statusEl.style.color = '#4ade80'; statusEl.textContent = 'Image ready.';
     };
     img.src = dataUrl;
   };
   reader.readAsDataURL(file);
 }
-
-function clearCustomAvatar() {
-  tempCustomAvatar = '';
-  const input = document.getElementById('avatar-file-input');
-  if (input) input.value = '';
-  document.getElementById('avatar-upload-status').textContent = '';
-  updateGalleryPreview();
-}
-
+function clearCustomAvatar() { tempCustomAvatar = ''; const input = document.getElementById('avatar-file-input'); if (input) input.value = ''; document.getElementById('avatar-upload-status').textContent = ''; updateGalleryPreview(); }
 function buildCosmeticPickers(user) {
-  tempAvatar = user.avatar || 'LETTER';
-  tempFrame = user.frame || 'frame-none';
-
-  const ap = document.getElementById('avatar-picker');
-  ap.innerHTML = '';
-  AVATAR_OPTIONS.forEach(opt => {
-    const d = document.createElement('div');
-    d.className = 'pick-item' + (tempAvatar === opt ? ' selected' : '');
-    d.textContent = opt === 'LETTER' ? (user.username.charAt(0).toUpperCase() || 'A') : opt;
-    d.onclick = () => { tempAvatar = opt; buildCosmeticPickers({ ...user, avatar: tempAvatar, frame: tempFrame }); };
-    ap.appendChild(d);
-  });
-
-  const fp = document.getElementById('frame-picker');
-  fp.innerHTML = '';
-  FRAME_OPTIONS.forEach(f => {
-    const d = document.createElement('div');
-    d.className = 'pick-item' + (tempFrame === f.id ? ' selected' : '');
-    d.style.borderColor = f.color;
-    d.style.fontSize = '9px';
-    d.textContent = f.label;
-    d.onclick = () => { tempFrame = f.id; buildCosmeticPickers({ ...user, avatar: tempAvatar, frame: tempFrame }); };
-    fp.appendChild(d);
-  });
+  tempAvatar = user.avatar || 'LETTER'; tempFrame = user.frame || 'frame-none';
+  const ap = document.getElementById('avatar-picker'); ap.innerHTML = '';
+  AVATAR_OPTIONS.forEach(opt => { const d = document.createElement('div'); d.className = 'pick-item' + (tempAvatar === opt ? ' selected' : ''); d.textContent = opt === 'LETTER' ? (user.username.charAt(0).toUpperCase() || 'A') : opt; d.onclick = () => { tempAvatar = opt; buildCosmeticPickers({ ...user, avatar: tempAvatar, frame: tempFrame }); }; ap.appendChild(d); });
+  const fp = document.getElementById('frame-picker'); fp.innerHTML = '';
+  FRAME_OPTIONS.forEach(f => { const d = document.createElement('div'); d.className = 'pick-item' + (tempFrame === f.id ? ' selected' : ''); d.style.borderColor = f.color; d.style.fontSize = '9px'; d.textContent = f.label; d.onclick = () => { tempFrame = f.id; buildCosmeticPickers({ ...user, avatar: tempAvatar, frame: tempFrame }); }; fp.appendChild(d); });
 }
-
 async function saveProfile() {
-  const user = getCurrentUser();
-  if (!user) return;
-  const saveBtn = document.getElementById('save-profile-btn');
-  const statusEl = document.getElementById('avatar-upload-status');
-  saveBtn.disabled = true;
-  statusEl.style.color = '#93c5fd';
-  statusEl.textContent = 'Saving...';
-
-  try {
-    const newName = document.getElementById('edit-username').value.trim();
-    const newBio = document.getElementById('edit-bio').value;
-
-    if (newName && (user.role === 'admin' || !user.usernameLocked)) {
-      if (user.role !== 'admin' && newName !== user.username) {
-        user.usernameLocked = true;
-      }
-      user.username = newName;
-    }
-    user.bio = newBio;
-    user.customAvatar = tempCustomAvatar;
-    if (user.role === 'admin') {
-      user.avatar = tempAvatar;
-      user.frame = tempFrame;
-    }
-    const now = Date.now();
-    user.lastLogin = now;
-    user.updatedAt = now;
-    upsertLocalUser(user);
-    const synced = await syncUserToFirebase(user);
-    renderTopBar(user);
-    openProfile();
-    if (!synced) {
-      showRefundToast('Saved locally (GIF too large for cloud sync)');
-    }
-  } catch (e) {
-    console.warn('Save profile error:', e);
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'Error saving profile.';
-  } finally {
-    saveBtn.disabled = false;
-  }
+  const user = getCurrentUser(); if (!user) return;
+  const newName = document.getElementById('edit-username').value.trim(), newBio = document.getElementById('edit-bio').value;
+  if (newName && (user.role === 'admin' || !user.usernameLocked)) { if (user.role !== 'admin' && newName !== user.username) user.usernameLocked = true; user.username = newName; }
+  user.bio = newBio; user.customAvatar = tempCustomAvatar;
+  if (user.role === 'admin') { user.avatar = tempAvatar; user.frame = tempFrame; }
+  const now = Date.now(); user.lastLogin = now; user.updatedAt = now;
+  upsertLocalUser(user); await syncUserToFirebase(user); renderTopBar(user); openProfile();
 }
 
-/* ---------- Live Chat + Live User Avatars (Firebase) ---------- */
-function openSocial() {
-  switchSocialTab('chat');
-  document.getElementById('social-modal').classList.add('open');
-}
-
-function startChatPolling() {
-  stopChatPolling();
-  fetchAndRenderChat();
-  chatPollTimer = setInterval(fetchAndRenderChat, 3000);
-}
-function stopChatPolling() {
-  if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
-}
-
+function openSocial() { switchSocialTab('chat'); document.getElementById('social-modal').classList.add('open'); }
+function startChatPolling() { stopChatPolling(); fetchAndRenderChat(); chatPollTimer = setInterval(fetchAndRenderChat, 3000); }
+function stopChatPolling() { if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; } }
 function resolveUserProfile(msg) {
-  const email = normalizeEmail(msg.authorEmail);
-  const allUsers = Object.values(remoteUsersCache || {});
-  const localUsers = getUsers();
-
-  const byEmailRemote = email
-    ? (remoteUsersCache[safeKey(email)] || allUsers.find(u => normalizeEmail(u && u.email) === email))
-    : null;
-  const byIdRemote = (!byEmailRemote && (msg.authorId || msg.author))
-    ? allUsers.find(u => u && (
-        (msg.authorId && String(u.id || '').toLowerCase() === String(msg.authorId).toLowerCase()) ||
-        (!msg.authorId && msg.author && String(u.username || '').toLowerCase() === String(msg.author).toLowerCase())
-      ))
-    : null;
-  const foundRemote = byEmailRemote || byIdRemote;
-
-  const foundLocal = email
-    ? localUsers.find(u => normalizeEmail(u.email) === email)
-    : localUsers.find(u => u && (
-        (msg.authorId && String(u.id || '').toLowerCase() === String(msg.authorId).toLowerCase()) ||
-        (!msg.authorId && msg.author && String(u.username || '').toLowerCase() === String(msg.author).toLowerCase())
-      ));
-
-  const role = (foundRemote && foundRemote.role) || (foundLocal && foundLocal.role) || (msg.isAdmin ? 'admin' : 'user');
-  return {
-    email: email || (foundRemote && foundRemote.email) || '',
-    id: (foundRemote && foundRemote.id) || (foundLocal && foundLocal.id) || msg.authorId || '',
-    username: (foundRemote && foundRemote.username) || (foundLocal && foundLocal.username) || msg.author || 'Player',
-    role,
-    bio: (foundRemote && foundRemote.bio) || (foundLocal && foundLocal.bio) || 'Welcome on my profile!',
-    coins: Number((foundRemote && foundRemote.coins) ?? (foundLocal && foundLocal.coins) ?? 0),
-    avatar: (foundRemote && foundRemote.avatar) || (foundLocal && foundLocal.avatar) || 'LETTER',
-    customAvatar: (foundRemote && foundRemote.customAvatar) ?? (foundLocal && foundLocal.customAvatar) ?? '',
-    frame: (foundRemote && foundRemote.frame) || (foundLocal && foundLocal.frame) || 'frame-none'
-  };
+  const email = normalizeEmail(msg.authorEmail), allUsers = Object.values(remoteUsersCache || {}), localUsers = getUsers();
+  const foundRemote = (email ? (remoteUsersCache[safeKey(email)] || allUsers.find(u => normalizeEmail(u && u.email) === email)) : null) || allUsers.find(u => u && ((msg.authorId && String(u.id || '').toLowerCase() === String(msg.authorId).toLowerCase()) || (!msg.authorId && msg.author && String(u.username || '').toLowerCase() === String(msg.author).toLowerCase())));
+  const foundLocal = (email ? localUsers.find(u => normalizeEmail(u.email) === email) : null) || localUsers.find(u => u && ((msg.authorId && String(u.id || '').toLowerCase() === String(msg.authorId).toLowerCase()) || (!msg.authorId && msg.author && String(u.username || '').toLowerCase() === String(msg.author).toLowerCase())));
+  return { email: email || foundRemote?.email || '', id: foundRemote?.id || foundLocal?.id || msg.authorId || '', username: foundRemote?.username || foundLocal?.username || msg.author || 'Player', role: foundRemote?.role || foundLocal?.role || (msg.isAdmin ? 'admin' : 'user'), bio: foundRemote?.bio || foundLocal?.bio || 'Welcome on my profile!', coins: Number((foundRemote?.coins) ?? (foundLocal?.coins) ?? 0), avatar: foundRemote?.avatar || foundLocal?.avatar || 'LETTER', customAvatar: foundRemote?.customAvatar ?? foundLocal?.customAvatar ?? '', frame: foundRemote?.frame || foundLocal?.frame || 'frame-none' };
 }
-
 async function fetchAndRenderChat() {
   try {
-    const [usersData, chatData] = await Promise.all([
-      dbGet('users').catch(() => null),
-      dbGet('chat').catch(() => null)
-    ]);
+    const [usersData, chatData] = await Promise.all([dbGet('users').catch(() => null), dbGet('chat').catch(() => null)]);
     if (usersData) remoteUsersCache = usersData;
-    if (chatData) {
-      chatMessages = Object.values(chatData).sort((a, b) => (a.ts || 0) - (b.ts || 0)).slice(-50);
-    } else {
-      chatMessages = [];
-    }
+    chatMessages = chatData ? Object.values(chatData).sort((a, b) => (a.ts || 0) - (b.ts || 0)).slice(-50) : [];
     renderChatMessages();
-  } catch (e) {
-    console.warn('Chat fetch error:', e);
-  }
+  } catch (e) { console.warn('Chat fetch error:', e); }
 }
-
 function renderChatMessages() {
-  const container = document.getElementById('chat-messages');
-  if (!container) return;
-  container.innerHTML = '';
-  if (chatMessages.length === 0) {
-    container.innerHTML = '<div style="font-size:12px;color:#94a3b8;text-align:center;margin-top:40px;">No messages yet. Say hi!</div>';
-    return;
-  }
+  const container = document.getElementById('chat-messages'); if (!container) return; container.innerHTML = '';
+  if (!chatMessages.length) { container.innerHTML = '<div style="font-size:12px;color:#94a3b8;text-align:center;margin-top:40px;">No messages yet. Say hi!</div>'; return; }
   chatMessages.forEach(m => {
-    const profile = resolveUserProfile(m);
-    const row = document.createElement('div');
-    row.className = 'msg-row';
-
-    const av = document.createElement('div');
-    av.className = 'msg-avatar';
-    applyAvatar(av, profile);
-    av.onclick = () => openInspectUser(profile);
-
-    const bubble = document.createElement('div');
-    bubble.className = 'msg-bubble';
-
-    const left = document.createElement('div');
-    const author = document.createElement('div');
-    author.className = 'msg-author';
-    author.textContent = profile.username + (profile.role === 'admin' ? ' [ADMIN]' : '');
-    author.onclick = () => openInspectUser(profile);
-    const text = document.createElement('div');
-    text.className = 'msg-text';
-    text.textContent = m.text;
-    left.appendChild(author);
-    left.appendChild(text);
-
-    const time = document.createElement('div');
-    time.className = 'msg-time';
-    time.textContent = m.time || '';
-
-    bubble.appendChild(left);
-    bubble.appendChild(time);
-    row.appendChild(av);
-    row.appendChild(bubble);
-    container.appendChild(row);
+    const profile = resolveUserProfile(m), row = document.createElement('div'); row.className = 'msg-row';
+    const av = document.createElement('div'); av.className = 'msg-avatar'; applyAvatar(av, profile); av.onclick = () => openInspectUser(profile);
+    const bubble = document.createElement('div'); bubble.className = 'msg-bubble';
+    const left = document.createElement('div'), author = document.createElement('div'); author.className = 'msg-author'; author.textContent = profile.username + (profile.role === 'admin' ? ' [ADMIN]' : ''); author.onclick = () => openInspectUser(profile);
+    const text = document.createElement('div'); text.className = 'msg-text'; text.textContent = m.text; left.appendChild(author); left.appendChild(text);
+    const time = document.createElement('div'); time.className = 'msg-time'; time.textContent = m.time || '';
+    bubble.appendChild(left); bubble.appendChild(time); row.appendChild(av); row.appendChild(bubble); container.appendChild(row);
   });
   container.scrollTop = container.scrollHeight;
 }
-
 async function sendLiveChat() {
-  const input = document.getElementById('chat-input');
-  if (!input) return;
-  const val = input.value.trim();
-  if (!val) return;
-  const user = getCurrentUser();
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2, '0');
-  const mm = String(now.getMinutes()).padStart(2, '0');
-  const msg = {
-    author: user ? user.username : 'Player',
-    authorEmail: user ? normalizeEmail(user.email) : '',
-    authorId: user ? user.id : '',
-    isAdmin: user ? user.role === 'admin' : false,
-    text: val,
-    time: hh + ':' + mm,
-    ts: Date.now()
-  };
+  const input = document.getElementById('chat-input'); const val = input?.value.trim(); if (!val) return;
+  const user = getCurrentUser(), now = new Date();
+  const msg = { author: user ? user.username : 'Player', authorEmail: user ? normalizeEmail(user.email) : '', authorId: user ? user.id : '', isAdmin: user ? user.role === 'admin' : false, text: val, time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'), ts: Date.now() };
   input.value = '';
-  try {
-    await dbPush('chat', msg);
-    fetchAndRenderChat();
-  } catch (e) {
-    console.warn('Chat send error:', e);
-    chatMessages.push(msg);
-    renderChatMessages();
-  }
+  try { await dbPush('chat', msg); fetchAndRenderChat(); } catch { chatMessages.push(msg); renderChatMessages(); }
 }
 
-/* ---------- Inspect User Modal ---------- */
 function openInspectUser(profile) {
   inspectedUserData = profile;
   const ring = document.getElementById('inspect-avatar');
   ring.className = 'inspect-ring ' + (profile.role === 'admin' ? (profile.frame || 'frame-none') : 'frame-none');
-  if (profile.customAvatar) {
-    ring.innerHTML = '';
-    const img = document.createElement('img');
-    img.src = profile.customAvatar;
-    img.alt = profile.username || 'Avatar';
-    ring.appendChild(img);
-  } else {
-    ring.textContent = (profile.username || 'P').charAt(0).toUpperCase();
-  }
-
+  if (profile.customAvatar) { ring.innerHTML = ''; const img = document.createElement('img'); img.src = profile.customAvatar; img.alt = profile.username || 'Avatar'; ring.appendChild(img); }
+  else ring.textContent = (profile.username || 'P').charAt(0).toUpperCase();
   renderRichText(document.getElementById('inspect-username'), profile.username);
   renderRichText(document.getElementById('inspect-bio'), profile.bio || 'Welcome on my profile!');
   document.getElementById('inspect-role').textContent = profile.role === 'admin' ? 'Admin Account' : 'Player';
   document.getElementById('inspect-badge').style.display = profile.role === 'admin' ? 'inline-block' : 'none';
   document.getElementById('inspect-coins').textContent = '$ ' + Number(profile.coins || 0).toLocaleString('en-US');
-
-  const friends = getLocalFriends();
-  const isFriend = friends.some(f =>
-    (profile.email && normalizeEmail(f.email) === normalizeEmail(profile.email)) ||
-    (profile.id && f.id === profile.id) ||
-    f.username === profile.username
-  );
-  const addBtn = document.getElementById('inspect-add-btn');
-  addBtn.textContent = isFriend ? 'Friends' : '+ Add';
-  addBtn.classList.toggle('added', isFriend);
-
+  const isFriend = getLocalFriends().some(f => (profile.email && normalizeEmail(f.email) === normalizeEmail(profile.email)) || (profile.id && f.id === profile.id) || f.username === profile.username);
+  const addBtn = document.getElementById('inspect-add-btn'); addBtn.textContent = isFriend ? 'Friends' : '+ Add'; addBtn.classList.toggle('added', isFriend);
   document.getElementById('inspect-modal').classList.add('open');
 }
-
 function toggleInspectedFriend() {
   if (!inspectedUserData) return;
-  const friends = getLocalFriends();
-  const matches = (f) =>
-    (inspectedUserData.email && normalizeEmail(f.email) === normalizeEmail(inspectedUserData.email)) ||
-    (inspectedUserData.id && f.id === inspectedUserData.id) ||
-    f.username === inspectedUserData.username;
-
-  const exists = friends.some(matches);
-  if (exists) {
-    const next = friends.filter(f => !matches(f));
-    saveLocalFriends(next);
-    showRefundToast(`${inspectedUserData.username} removed from Friends`);
-  } else {
-    friends.push({
-      email: inspectedUserData.email || '',
-      id: inspectedUserData.id || '',
-      username: inspectedUserData.username || 'Player',
-      role: inspectedUserData.role || 'user',
-      bio: inspectedUserData.bio || '',
-      coins: inspectedUserData.coins || 0,
-      avatar: inspectedUserData.avatar || 'LETTER',
-      customAvatar: inspectedUserData.customAvatar || '',
-      frame: inspectedUserData.frame || 'frame-none'
-    });
-    saveLocalFriends(friends);
-    showRefundToast(`${inspectedUserData.username} added to Friends`);
-  }
+  const friends = getLocalFriends(), matches = f => (inspectedUserData.email && normalizeEmail(f.email) === normalizeEmail(inspectedUserData.email)) || (inspectedUserData.id && f.id === inspectedUserData.id) || f.username === inspectedUserData.username;
+  if (friends.some(matches)) { saveLocalFriends(friends.filter(f => !matches(f))); showRefundToast(`${inspectedUserData.username} removed from Friends`); }
+  else { friends.push({ email: inspectedUserData.email || '', id: inspectedUserData.id || '', username: inspectedUserData.username || 'Player', role: inspectedUserData.role || 'user', bio: inspectedUserData.bio || '', coins: inspectedUserData.coins || 0, avatar: inspectedUserData.avatar || 'LETTER', customAvatar: inspectedUserData.customAvatar || '', frame: inspectedUserData.frame || 'frame-none' }); saveLocalFriends(friends); showRefundToast(`${inspectedUserData.username} added to Friends`); }
   openInspectUser(inspectedUserData);
-  if (document.getElementById('tab-friends').classList.contains('active')) {
-    renderFriendsTab(document.getElementById('social-content'));
-  }
+  if (document.getElementById('tab-friends').classList.contains('active')) renderFriendsTab(document.getElementById('social-content'));
 }
-
-async function submitInventoryTrade() {
-  const me = getCurrentUser();
-  if (!me) return;
-  const inv = getInventory();
-  const chosenItems = selectedTradeInstanceIds
-    .map(id => inv.find(x => x.instanceId === id))
-    .filter(Boolean)
-    .map(x => ({ instanceId: x.instanceId, defId: x.defId, def: SKIN_BY_DEF[x.defId] }))
-    .filter(x => x.def);
-
-  if (invModalMode === 'eq') {
-    closeModal('inventory-trade-modal');
-    showRefundToast(`EQ updated (${inv.length} skins)`);
-    return;
-  }
-
+function openInventoryTradeModal() {
   if (!inspectedUserData) return;
-  const isAdmin = me.role === 'admin';
-  const coins = isAdmin ? Math.max(0, Math.floor(Number(document.getElementById('inv-trade-coins').value) || 0)) : 0;
+  const me = getCurrentUser(), isAdmin = !!(me && me.role === 'admin');
+  document.getElementById('inv-admin-coins-wrap').style.display = isAdmin ? 'block' : 'none';
+  document.getElementById('inv-trade-coins').value = '0';
+  const av = document.getElementById('inv-avatar');
+  if (inspectedUserData.customAvatar) { av.innerHTML = ''; const img = document.createElement('img'); img.src = inspectedUserData.customAvatar; img.alt = inspectedUserData.username || 'Avatar'; av.appendChild(img); }
+  else av.textContent = (inspectedUserData.username || 'P').charAt(0).toUpperCase();
+  document.getElementById('inv-title').textContent = `${inspectedUserData.username || 'Player'}'s inventory`;
+  document.getElementById('inv-trade-note').value = '';
+  document.getElementById('inventory-trade-modal').classList.add('open');
+}
+async function submitInventoryTrade() {
+  const me = getCurrentUser(); if (!me || !inspectedUserData) return;
+  const coins = me.role === 'admin' ? Math.max(0, Math.floor(Number(document.getElementById('inv-trade-coins').value) || 0)) : 0;
   const note = document.getElementById('inv-trade-note').value.trim() || 'No message attached';
-  const itemsValueEur = chosenItems.reduce((sum, x) => sum + x.def.priceEur, 0);
   const id = 'tr_' + Date.now();
-  const trade = {
-    id,
-    senderName: me.username,
-    senderId: me.id,
-    receiverName: inspectedUserData.username || 'Player',
-    receiverId: inspectedUserData.id || inspectedUserData.username,
-    senderCoins: coins,
-    receiverCoins: 0,
-    senderItemsValueEur: Number(itemsValueEur.toFixed(2)),
-    senderItems: chosenItems.map(x => ({
-      defId: x.defId,
-      weapon: x.def.weapon,
-      skinName: x.def.skinName,
-      rarityColor: x.def.rarityColor,
-      priceEur: x.def.priceEur
-    })),
-    note,
-    createdAt: Date.now()
-  };
-
-  if (chosenItems.length > 0) {
-    const usedIds = new Set(chosenItems.map(x => x.instanceId));
-    saveInventory(inv.filter(x => !usedIds.has(x.instanceId)));
-  }
-
-  const trades = getLocalTrades();
-  trades.unshift(trade);
-  saveLocalTrades(trades);
+  const trade = { id, senderName: me.username, senderId: me.id, receiverName: inspectedUserData.username || 'Player', receiverId: inspectedUserData.id || inspectedUserData.username, senderCoins: coins, receiverCoins: 0, note, createdAt: Date.now() };
+  const trades = getLocalTrades(); trades.unshift(trade); saveLocalTrades(trades);
   try { await dbPut(`trades/${id}`, trade); } catch {}
-  selectedTradeInstanceIds = [];
-  closeModal('inventory-trade-modal');
-  closeModal('inspect-modal');
-  showRefundToast(`Trade sent to ${inspectedUserData.username}`);
+  closeModal('inventory-trade-modal'); closeModal('inspect-modal'); showRefundToast(`Trade sent to ${inspectedUserData.username}`);
 }
 
-/* ---------- Friends Tab ---------- */
 function renderFriendsTab(box) {
   const friends = getLocalFriends();
-  if (!friends.length) {
-    box.innerHTML = '<div class="placeholder-box"><h3>No Friends Yet</h3><p style="font-size:12px;margin-top:6px;">Click a player in Chat and press + Add.</p></div>';
-    return;
-  }
+  if (!friends.length) { box.innerHTML = '<div class="placeholder-box"><h3>No Friends Yet</h3><p style="font-size:12px;margin-top:6px;">Click a player in Chat and press + Add.</p></div>'; return; }
   box.innerHTML = '<div class="friends-grid" id="friends-grid"></div>';
   const grid = document.getElementById('friends-grid');
-
   friends.forEach((f, idx) => {
-    const live = resolveUserProfile({ authorEmail: f.email, authorId: f.id, author: f.username, isAdmin: f.role === 'admin' });
-    const merged = { ...f, ...live };
-
-    const card = document.createElement('div');
-    card.className = 'friend-card';
-    card.onclick = () => openInspectUser(merged);
-
-    const rm = document.createElement('button');
-    rm.className = 'friend-remove';
-    rm.textContent = 'x';
-    rm.onclick = (ev) => {
-      ev.stopPropagation();
-      const next = getLocalFriends().filter((_, i) => i !== idx);
-      saveLocalFriends(next);
-      renderFriendsTab(box);
-    };
-
-    const ring = document.createElement('div');
-    ring.className = 'friend-ring ' + (merged.role === 'admin' ? (merged.frame || 'frame-gold') : 'frame-gold');
-    if (merged.customAvatar) {
-      const img = document.createElement('img');
-      img.src = merged.customAvatar;
-      img.alt = merged.username;
-      ring.appendChild(img);
-    } else {
-      ring.textContent = (merged.username || 'P').charAt(0).toUpperCase();
-    }
-
-    const name = document.createElement('div');
-    name.className = 'friend-name';
-    name.textContent = merged.username;
-
-    card.appendChild(rm);
-    card.appendChild(ring);
-    card.appendChild(name);
-    grid.appendChild(card);
+    const merged = { ...f, ...resolveUserProfile({ authorEmail: f.email, authorId: f.id, author: f.username, isAdmin: f.role === 'admin' }) };
+    const card = document.createElement('div'); card.className = 'friend-card'; card.onclick = () => openInspectUser(merged);
+    const rm = document.createElement('button'); rm.className = 'friend-remove'; rm.textContent = 'x'; rm.onclick = (ev) => { ev.stopPropagation(); saveLocalFriends(getLocalFriends().filter((_, i) => i !== idx)); renderFriendsTab(box); };
+    const ring = document.createElement('div'); ring.className = 'friend-ring ' + (merged.role === 'admin' ? (merged.frame || 'frame-gold') : 'frame-gold');
+    if (merged.customAvatar) { const img = document.createElement('img'); img.src = merged.customAvatar; img.alt = merged.username; ring.appendChild(img); } else ring.textContent = (merged.username || 'P').charAt(0).toUpperCase();
+    const name = document.createElement('div'); name.className = 'friend-name'; name.textContent = merged.username;
+    card.appendChild(rm); card.appendChild(ring); card.appendChild(name); grid.appendChild(card);
   });
 }
 
 function switchSocialTab(tab) {
-  ['chat', 'friends', 'trades'].forEach(t => {
-    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
-  });
+  ['chat', 'friends', 'trades'].forEach(t => document.getElementById('tab-' + t).classList.toggle('active', t === tab));
   const box = document.getElementById('social-content');
   if (tab === 'chat') {
-    box.innerHTML = `
-      <div class="chat-layout">
-        <div class="channel-rail">
-          <div class="channel-label">Channel:</div>
-          <button class="globe-btn" title="Global Chat" onclick="fetchAndRenderChat()">
-            <img class="globe-img" src="./globe.png" alt="Global" onerror="this.onerror=null;this.src=FALLBACK_GLOBE_SVG;" />
-          </button>
-        </div>
-        <div class="chat-main">
-          <div class="chat-messages" id="chat-messages"></div>
-          <div class="chat-input-bar">
-            <input type="text" id="chat-input" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendLiveChat()" />
-            <button class="chat-send-btn" onclick="sendLiveChat()">&gt;</button>
-          </div>
-        </div>
-      </div>
-    `;
-    const img = document.querySelector('.globe-img');
-    img.src = './globe.png';
-    img.onerror = function() {
-      this.onerror = null;
-      this.src = FALLBACK_GLOBE_SVG;
-    };
+    box.innerHTML = `<div class="chat-layout"><div class="channel-rail"><div class="channel-label">Channel:</div><button class="globe-btn" title="Global Chat" onclick="fetchAndRenderChat()"><img class="globe-img" src="./globe.png" alt="Global" onerror="this.onerror=null;this.src=FALLBACK_GLOBE_SVG;" /></button></div><div class="chat-main"><div class="chat-messages" id="chat-messages"></div><div class="chat-input-bar"><input type="text" id="chat-input" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendLiveChat()" /><button class="chat-send-btn" onclick="sendLiveChat()">&gt;</button></div></div></div>`;
     startChatPolling();
-  } else if (tab === 'friends') {
-    stopChatPolling();
-    renderFriendsTab(box);
-  } else {
-    stopChatPolling();
-    renderTradesTab(box);
-  }
+  } else if (tab === 'friends') { stopChatPolling(); renderFriendsTab(box); }
+  else { stopChatPolling(); renderTradesTab(box); }
 }
 
-/* ---------- Trades Tab ---------- */
 function resolveReceiverName(receiverRef) {
-  const ref = String(receiverRef || '').trim();
-  if (!ref) return 'Player';
-  const allUsers = [...Object.values(remoteUsersCache || {}), ...getUsers()];
-  const match = allUsers.find(u => u && (
-    String(u.id || '').toLowerCase() === ref.toLowerCase() ||
-    String(u.username || '').toLowerCase() === ref.toLowerCase()
-  ));
+  const ref = String(receiverRef || '').trim(); if (!ref) return 'Player';
+  const match = [...Object.values(remoteUsersCache || {}), ...getUsers()].find(u => u && ((u.id && String(u.id).toLowerCase() === ref.toLowerCase()) || (u.username && String(u.username).toLowerCase() === ref.toLowerCase())));
   return match ? match.username : ref;
 }
 
@@ -2429,392 +1423,116 @@ async function renderTradesTab(box) {
   box.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Loading trades...</div>';
   let trades = getLocalTrades();
   try {
-    const [remote, users] = await Promise.all([
-      dbGet('trades').catch(() => null),
-      dbGet('users').catch(() => null)
-    ]);
+    const [remote, users] = await Promise.all([dbGet('trades').catch(() => null), dbGet('users').catch(() => null)]);
     if (users) remoteUsersCache = users;
-    if (remote) {
-      trades = Object.entries(remote).map(([id, t]) => ({ id, ...t }));
-      saveLocalTrades(trades);
-    }
+    if (remote) { trades = Object.entries(remote).map(([id, t]) => ({ id, ...t })); saveLocalTrades(trades); }
   } catch {}
-
   trades.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  if (trades.length === 0) {
-    box.innerHTML = '<div class="placeholder-box"><h3>Trades are in progress.</h3></div>';
-    return;
-  }
-
+  if (!trades.length) { box.innerHTML = '<div class="placeholder-box"><h3>Trades are in progress.</h3></div>'; return; }
   box.innerHTML = '';
   trades.forEach(t => {
-    const card = document.createElement('div');
-    card.className = 'trade-card';
-    card.dataset.tradeId = t.id;
-    const senderCoins = Number(t.senderCoins || 0);
-    const receiverCoins = Number(t.receiverCoins || 0);
-    const itemsVal = Number(t.senderItemsValueEur || 0);
-    const senderTotal = senderCoins + itemsVal;
-    const senderFmt = senderTotal.toLocaleString('en-US', { minimumFractionDigits: itemsVal ? 2 : 0, maximumFractionDigits: 2 });
-    const receiverFmt = receiverCoins.toLocaleString('en-US');
-    const receiverName = t.receiverName || resolveReceiverName(t.receiverId);
-    const itemChips = Array.isArray(t.senderItems) && t.senderItems.length
-      ? `<div class="trade-items-mini">${t.senderItems.map(it => `<span class="trade-item-chip" style="border-left-color:${escapeHtml(it.rarityColor || '#38bdf8')}">${escapeHtml(it.weapon)} | ${escapeHtml(it.skinName)}</span>`).join('')}</div>`
-      : '';
-
-    card.innerHTML = `
-      <div class="trade-col-my">
-        <div class="trade-col-head">
-          <span>My items</span>
-          <span>${senderFmt}€</span>
-        </div>
-        <div class="trade-col-body">
-          <div>
-            <div class="trade-coin-pill">${senderCoins.toLocaleString('en-US')}€</div>
-            ${itemChips}
-          </div>
-          <div class="trade-msg">${escapeHtml(t.note || 'No message attached')}</div>
-        </div>
-      </div>
-      <div class="trade-col-other">
-        <div class="trade-col-head">
-          <span>${escapeHtml(receiverName)}</span>
-          <span>${receiverFmt}€</span>
-        </div>
-        <div class="trade-col-body">
-          <div class="trade-coin-pill">${receiverFmt}€</div>
-        </div>
-      </div>
-      <div class="trade-actions">
-        <button class="trade-cancel-btn" onclick="cancelTrade('${t.id}')">✕ Cancel</button>
-        <div class="trade-expire">EXPIRES IN 48 H</div>
-      </div>
-    `;
+    const card = document.createElement('div'); card.className = 'trade-card'; card.dataset.tradeId = t.id;
+    const sCoins = Number(t.senderCoins || 0), rCoins = Number(t.receiverCoins || 0);
+    card.innerHTML = `<div class="trade-col-my"><div class="trade-col-head"><span>My items</span><span>${sCoins.toLocaleString('en-US')}€</span></div><div class="trade-col-body"><div class="trade-coin-pill">${sCoins.toLocaleString('en-US')}€</div><div class="trade-msg">${escapeHtml(t.note || 'No message attached')}</div></div></div><div class="trade-col-other"><div class="trade-col-head"><span>${escapeHtml(t.receiverName || resolveReceiverName(t.receiverId))}</span><span>${rCoins.toLocaleString('en-US')}€</span></div><div class="trade-col-body"><div class="trade-coin-pill">${rCoins.toLocaleString('en-US')}€</div></div></div><div class="trade-actions"><button class="trade-cancel-btn" onclick="cancelTrade('${t.id}')">✕ Cancel</button><div class="trade-expire">EXPIRES IN 48 H</div></div>`;
     box.appendChild(card);
   });
 }
 
 async function cancelTrade(tradeId) {
-  const trades = getLocalTrades();
-  const trade = trades.find(t => t.id === tradeId);
-  const refundCoins = trade ? Math.max(0, Number(trade.senderCoins || 0)) : 0;
-
-  const card = document.querySelector(`.trade-card[data-trade-id="${CSS.escape(tradeId)}"]`);
-  if (card) card.classList.add('cancelling');
-
-  const filtered = trades.filter(t => t.id !== tradeId);
-  saveLocalTrades(filtered);
+  const trades = getLocalTrades(), trade = trades.find(t => t.id === tradeId), refundCoins = trade ? Math.max(0, Number(trade.senderCoins || 0)) : 0;
+  document.querySelector(`.trade-card[data-trade-id="${CSS.escape(tradeId)}"]`)?.classList.add('cancelling');
+  saveLocalTrades(trades.filter(t => t.id !== tradeId));
   try { await dbDelete(`trades/${encodeURIComponent(tradeId)}`); } catch {}
-
-  if (trade && Array.isArray(trade.senderItems) && trade.senderItems.length) {
-    const inv = getInventory();
-    trade.senderItems.forEach((it, idx) => {
-      inv.push({ instanceId: `ref_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`, defId: it.defId });
-    });
-    saveInventory(inv);
-  }
-
   const currentUser = getCurrentUser();
-  if (currentUser && refundCoins > 0) {
-    currentUser.coins = (Number(currentUser.coins) || 0) + refundCoins;
-    await updateUser(currentUser);
-    renderTopBar(currentUser);
-    showRefundToast(`+$${refundCoins.toLocaleString('en-US')} Coins refunded`);
-  }
-
-  setTimeout(() => {
-    const box = document.getElementById('social-content');
-    if (box && document.getElementById('tab-trades').classList.contains('active')) {
-      renderTradesTab(box);
-    }
-  }, 290);
+  if (currentUser && refundCoins > 0) { currentUser.coins = (Number(currentUser.coins) || 0) + refundCoins; await updateUser(currentUser); renderTopBar(currentUser); showRefundToast(`+$${refundCoins.toLocaleString('en-US')} Coins refunded`); }
+  setTimeout(() => { const box = document.getElementById('social-content'); if (box && document.getElementById('tab-trades').classList.contains('active')) renderTradesTab(box); }, 290);
 }
 
-function showRefundToast(text) {
-  const el = document.getElementById('refund-toast');
-  if (!el) return;
-  el.textContent = text;
-  el.classList.add('show');
-  if (refundTimer) clearTimeout(refundTimer);
-  refundTimer = setTimeout(() => el.classList.remove('show'), 2800);
-}
+function showRefundToast(text) { const el = document.getElementById('refund-toast'); if (!el) return; el.textContent = text; el.classList.add('show'); clearTimeout(refundTimer); refundTimer = setTimeout(() => el.classList.remove('show'), 2800); }
+function openInfoModal(title, body) { document.getElementById('info-title').textContent = title; document.getElementById('info-body').textContent = body; document.getElementById('info-modal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-/* ---------- Modals & Admin Tool ---------- */
-function openInfoModal(title, body) {
-  document.getElementById('info-title').textContent = title;
-  document.getElementById('info-body').textContent = body;
-  document.getElementById('info-modal').classList.add('open');
-}
-function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
-}
-
-function escapeHtml(str) {
-  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-function openAdminTool() {
-  loadAndRenderAdminUsers();
-  document.getElementById('admin-modal').classList.add('open');
-}
-
+function openAdminTool() { loadAndRenderAdminUsers(); document.getElementById('admin-modal').classList.add('open'); }
 async function loadAndRenderAdminUsers() {
-  const list = document.getElementById('admin-member-list');
-  list.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Loading accounts...</div>';
+  const list = document.getElementById('admin-member-list'); list.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Loading accounts...</div>';
   let users = [];
-  try {
-    const data = await dbGet('users');
-    if (data) remoteUsersCache = data;
-    users = data ? Object.values(data) : getUsers();
-  } catch (e) {
-    console.warn('Admin fetch error, falling back to local:', e);
-    users = getUsers();
-  }
-  users.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-  list.innerHTML = '';
-  users.forEach((u, idx) => {
-    const row = document.createElement('div');
-    row.className = 'member-item';
-    const createdDt = new Date(u.createdAt || Date.now()).toLocaleString();
-    row.innerHTML = `
-      <div>
-        <div><strong>#${idx + 1} ${escapeHtml(u.id || 'User')}</strong> - ${escapeHtml(u.username || '')}</div>
-        <div style="font-size:11px; color:#38bdf8;">${escapeHtml(u.email || 'no email')}</div>
-      </div>
-      <span style="color:#94a3b8; font-size:11px; white-space:nowrap;">Created: ${createdDt}</span>
-    `;
-    list.appendChild(row);
-  });
+  try { const data = await dbGet('users'); if (data) remoteUsersCache = data; users = data ? Object.values(data) : getUsers(); } catch { users = getUsers(); }
+  users.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); list.innerHTML = '';
+  users.forEach((u, idx) => { const row = document.createElement('div'); row.className = 'member-item'; row.innerHTML = `<div><div><strong>#${idx + 1} ${escapeHtml(u.id || 'User')}</strong> - ${escapeHtml(u.username || '')}</div><div style="font-size:11px; color:#38bdf8;">${escapeHtml(u.email || 'no email')}</div></div><span style="color:#94a3b8; font-size:11px; white-space:nowrap;">Created: ${new Date(u.createdAt || Date.now()).toLocaleString()}</span>`; list.appendChild(row); });
 }
 
-/* ---------- Admin Power Tool ---------- */
 function openPowerTool() {
-  const user = getCurrentUser();
-  if (!user || user.role !== 'admin') return;
-  if (!document.getElementById('trade-sender-name').value) {
-    document.getElementById('trade-sender-name').value = user.username || 'Administrator';
-  }
-  if (!document.getElementById('trade-sender-id').value) {
-    document.getElementById('trade-sender-id').value = user.id || 'Admin1';
-  }
-  if (!document.getElementById('trade-receiver-id').value) {
-    document.getElementById('trade-receiver-id').value = user.id || 'Admin1';
-  }
-  switchPowerTab('ban');
-  renderBannedList();
-  document.getElementById('power-modal').classList.add('open');
+  const user = getCurrentUser(); if (!user || user.role !== 'admin') return;
+  if (!document.getElementById('trade-sender-name').value) document.getElementById('trade-sender-name').value = user.username || 'Administrator';
+  if (!document.getElementById('trade-sender-id').value) document.getElementById('trade-sender-id').value = user.id || 'Admin1';
+  if (!document.getElementById('trade-receiver-id').value) document.getElementById('trade-receiver-id').value = user.id || 'Admin1';
+  switchPowerTab('ban'); renderBannedList(); document.getElementById('power-modal').classList.add('open');
 }
-
-function switchPowerTab(tab) {
-  document.getElementById('power-ban-panel').style.display = tab === 'ban' ? 'block' : 'none';
-  document.getElementById('power-trade-panel').style.display = tab === 'trade' ? 'block' : 'none';
-  document.getElementById('power-chat-panel').style.display = tab === 'chat' ? 'block' : 'none';
-}
+function switchPowerTab(tab) { document.getElementById('power-ban-panel').style.display = tab === 'ban' ? 'block' : 'none'; document.getElementById('power-trade-panel').style.display = tab === 'trade' ? 'block' : 'none'; document.getElementById('power-chat-panel').style.display = tab === 'chat' ? 'block' : 'none'; }
 
 async function sendAdminChatMessage() {
-  const me = getCurrentUser();
-  if (!me || me.role !== 'admin') return;
-  const targetInput = document.getElementById('admin-chat-target').value.trim();
-  const text = document.getElementById('admin-chat-text').value.trim();
-  const statusEl = document.getElementById('admin-chat-status');
-  if (!text) {
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'Enter a message.';
-    return;
-  }
-
-  let remoteUsers = {};
-  try {
-    remoteUsers = (await dbGet('users')) || {};
-    remoteUsersCache = remoteUsers;
-  } catch {}
-
-  const pool = [...Object.values(remoteUsers), ...getUsers()];
-  const q = targetInput.toLowerCase();
-  const matched = q
-    ? pool.find(u => u && (
-        String(u.id || '').toLowerCase() === q ||
-        String(u.username || '').toLowerCase() === q
-      ))
-    : me;
-
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2, '0');
-  const mm = String(now.getMinutes()).padStart(2, '0');
-  const msg = {
-    author: matched ? matched.username : (targetInput || me.username),
-    authorEmail: matched ? normalizeEmail(matched.email) : '',
-    authorId: matched ? matched.id : targetInput,
-    isAdmin: matched ? matched.role === 'admin' : true,
-    text,
-    time: hh + ':' + mm,
-    ts: Date.now()
-  };
-
-  try {
-    await dbPush('chat', msg);
-    statusEl.style.color = '#4ade80';
-    statusEl.textContent = `Sent as ${msg.author}${msg.authorId ? ' (' + msg.authorId + ')' : ''}.`;
-    document.getElementById('admin-chat-text').value = '';
-    if (document.getElementById('chat-messages')) fetchAndRenderChat();
-  } catch (e) {
-    console.warn('Admin chat send error:', e);
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'Failed to send message.';
-  }
+  const me = getCurrentUser(); if (!me || me.role !== 'admin') return;
+  const targetInput = document.getElementById('admin-chat-target').value.trim(), text = document.getElementById('admin-chat-text').value.trim(), statusEl = document.getElementById('admin-chat-status');
+  if (!text) { statusEl.style.color = '#f87171'; statusEl.textContent = 'Enter a message.'; return; }
+  let remoteUsers = {}; try { remoteUsers = (await dbGet('users')) || {}; remoteUsersCache = remoteUsers; } catch {}
+  const q = targetInput.toLowerCase(), matched = q ? [...Object.values(remoteUsers), ...getUsers()].find(u => u && ((u.id && String(u.id).toLowerCase() === q) || (u.username && String(u.username).toLowerCase() === q))) : me;
+  const now = new Date(), msg = { author: matched ? matched.username : (targetInput || me.username), authorEmail: matched ? normalizeEmail(matched.email) : '', authorId: matched ? matched.id : targetInput, isAdmin: matched ? matched.role === 'admin' : true, text, time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'), ts: Date.now() };
+  try { await dbPush('chat', msg); statusEl.style.color = '#4ade80'; statusEl.textContent = `Sent as ${msg.author}.`; document.getElementById('admin-chat-text').value = ''; if (document.getElementById('chat-messages')) fetchAndRenderChat(); } catch { statusEl.style.color = '#f87171'; statusEl.textContent = 'Failed to send message.'; }
 }
 
 async function applyBanAction(shouldBan) {
-  const query = document.getElementById('ban-target').value.trim();
-  const reason = document.getElementById('ban-reason').value.trim() || 'Rule violation';
-  const statusEl = document.getElementById('ban-status');
+  const query = document.getElementById('ban-target').value.trim(), reason = document.getElementById('ban-reason').value.trim() || 'Rule violation', statusEl = document.getElementById('ban-status');
   if (!query) { statusEl.textContent = 'Enter a username or user ID.'; return; }
-
-  const qLower = query.toLowerCase();
-  const users = getUsers();
-  const matched = users.find(u =>
-    String(u.id || '').toLowerCase() === qLower ||
-    String(u.username || '').toLowerCase() === qLower
-  );
-
-  const targetId = matched ? matched.id : query;
-  const targetName = matched ? matched.username : query;
-  const key = safeKey(targetId.toLowerCase());
-
-  const bans = getLocalBans();
-  if (shouldBan) {
-    const entry = { targetId, targetName, reason, active: true, bannedAt: Date.now() };
-    bans[key] = entry;
-    saveLocalBans(bans);
-    try { await dbPut(`bans/${key}`, entry); } catch {}
-    statusEl.textContent = `Banned ${targetName} (${targetId}).`;
-  } else {
-    delete bans[key];
-    Object.keys(bans).forEach(k => {
-      const b = bans[k];
-      if (b && (String(b.targetId || '').toLowerCase() === qLower || String(b.targetName || '').toLowerCase() === qLower)) {
-        delete bans[k];
-      }
-    });
-    saveLocalBans(bans);
-    try { await dbDelete(`bans/${key}`); } catch {}
-    statusEl.textContent = `Unbanned ${targetName} (${targetId}).`;
-  }
+  const qLower = query.toLowerCase(), matched = getUsers().find(u => (u.id && String(u.id).toLowerCase() === qLower) || (u.username && String(u.username).toLowerCase() === qLower));
+  const targetId = matched ? matched.id : query, targetName = matched ? matched.username : query, key = safeKey(targetId.toLowerCase()), bans = getLocalBans();
+  if (shouldBan) { const entry = { targetId, targetName, reason, active: true, bannedAt: Date.now() }; bans[key] = entry; saveLocalBans(bans); try { await dbPut(`bans/${key}`, entry); } catch {} statusEl.textContent = `Banned ${targetName}.`; }
+  else { delete bans[key]; saveLocalBans(bans); try { await dbDelete(`bans/${key}`); } catch {} statusEl.textContent = `Unbanned ${targetName}.`; }
   renderBannedList();
 }
 
 async function renderBannedList() {
-  const list = document.getElementById('banned-list');
-  if (!list) return;
-  const bans = getLocalBans();
-  let remoteBans = {};
-  try { remoteBans = (await dbGet('bans')) || {}; } catch {}
-  const all = Object.values({ ...bans, ...remoteBans }).filter(b => b && b.active);
-  list.innerHTML = '';
-  if (all.length === 0) {
-    list.innerHTML = '<div style="font-size:12px;color:#94a3b8;">No banned players.</div>';
-    return;
-  }
-  all.forEach(b => {
-    const row = document.createElement('div');
-    row.className = 'member-item';
-    row.innerHTML = `<span><strong>${escapeHtml(b.targetName || b.targetId)}</strong> (${escapeHtml(b.targetId || '')})</span><span style="color:#f87171;">${escapeHtml(b.reason || 'Banned')}</span>`;
-    list.appendChild(row);
-  });
+  const list = document.getElementById('banned-list'); if (!list) return;
+  let remoteBans = {}; try { remoteBans = (await dbGet('bans')) || {}; } catch {}
+  const all = Object.values({ ...getLocalBans(), ...remoteBans }).filter(b => b && b.active);
+  list.innerHTML = all.length ? '' : '<div style="font-size:12px;color:#94a3b8;">No banned players.</div>';
+  all.forEach(b => { const row = document.createElement('div'); row.className = 'member-item'; row.innerHTML = `<span><strong>${escapeHtml(b.targetName || b.targetId)}</strong></span><span style="color:#f87171;">${escapeHtml(b.reason || 'Banned')}</span>`; list.appendChild(row); });
 }
 
 async function sendAdminTrade() {
-  const senderName = document.getElementById('trade-sender-name').value.trim() || 'Administrator';
-  const senderId = document.getElementById('trade-sender-id').value.trim() || 'Admin1';
-  const receiverRef = document.getElementById('trade-receiver-id').value.trim() || senderId;
-  const receiverName = resolveReceiverName(receiverRef);
-  const senderCoins = Math.max(0, Math.floor(Number(document.getElementById('trade-sender-coins').value) || 0));
-  const receiverCoins = Math.max(0, Math.floor(Number(document.getElementById('trade-receiver-coins').value) || 0));
-  const note = document.getElementById('trade-note').value.trim() || 'No message attached';
-  const statusEl = document.getElementById('trade-status');
-
-  const id = 'tr_' + Date.now();
-  const trade = { id, senderName, senderId, receiverName, receiverId: receiverRef, senderCoins, receiverCoins, note, createdAt: Date.now() };
-
-  const trades = getLocalTrades();
-  trades.unshift(trade);
-  saveLocalTrades(trades);
-  try { await dbPut(`trades/${id}`, trade); } catch {}
-
-  statusEl.textContent = `Trade sent: ${senderCoins.toLocaleString('en-US')}€ -> ${receiverName} (${receiverCoins.toLocaleString('en-US')}€).`;
+  const senderName = document.getElementById('trade-sender-name').value.trim() || 'Administrator', senderId = document.getElementById('trade-sender-id').value.trim() || 'Admin1', receiverRef = document.getElementById('trade-receiver-id').value.trim() || senderId, receiverName = resolveReceiverName(receiverRef);
+  const senderCoins = Math.max(0, Math.floor(Number(document.getElementById('trade-sender-coins').value) || 0)), receiverCoins = Math.max(0, Math.floor(Number(document.getElementById('trade-receiver-coins').value) || 0)), note = document.getElementById('trade-note').value.trim() || 'No message attached';
+  const id = 'tr_' + Date.now(), trade = { id, senderName, senderId, receiverName, receiverId: receiverRef, senderCoins, receiverCoins, note, createdAt: Date.now() };
+  const trades = getLocalTrades(); trades.unshift(trade); saveLocalTrades(trades); try { await dbPut(`trades/${id}`, trade); } catch {}
+  document.getElementById('trade-status').textContent = `Trade sent: ${senderCoins.toLocaleString('en-US')}€ -> ${receiverName}.`;
   showTradeToast(senderName);
 }
 
-function showTradeToast(senderName) {
-  const toast = document.getElementById('trade-toast');
-  const cleanName = senderName || 'Player';
-  document.getElementById('toast-avatar').textContent = cleanName.charAt(0).toUpperCase();
-  document.getElementById('toast-sender').textContent = cleanName;
-  toast.classList.add('show');
-  if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideTradeToast, 5500);
-}
-function hideTradeToast() {
-  document.getElementById('trade-toast').classList.remove('show');
-}
+function showTradeToast(senderName) { const toast = document.getElementById('trade-toast'); document.getElementById('toast-avatar').textContent = (senderName || 'P').charAt(0).toUpperCase(); document.getElementById('toast-sender').textContent = senderName || 'Player'; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(hideTradeToast, 5500); }
+function hideTradeToast() { document.getElementById('trade-toast').classList.remove('show'); }
 
-/* ---------- Crash Minigame ---------- */
-function openCrash() {
-  document.getElementById('crash-modal').classList.add('open');
-}
+function openCrash() { document.getElementById('crash-modal').classList.add('open'); }
 async function startCrash() {
-  if (crashRunning) return;
-  const user = getCurrentUser();
-  const bet = Math.floor(Number(document.getElementById('crash-bet').value));
-  if (!user || bet < 10 || bet > user.coins) {
-    document.getElementById('crash-status').textContent = 'Invalid bet or not enough coins.';
-    return;
-  }
-  user.coins -= bet;
-  await updateUser(user);
-  renderTopBar(user);
-
-  crashBet = bet;
-  crashMult = 1.00;
-  crashPoint = Math.random() < 0.08 ? 1.00 : Number((1 + Math.random() * 4.5).toFixed(2));
-  crashRunning = true;
-
-  const multEl = document.getElementById('crash-mult');
-  multEl.classList.remove('crashed');
-  document.getElementById('crash-start-btn').disabled = true;
-  document.getElementById('crash-cashout-btn').disabled = false;
+  if (crashRunning) return; const user = getCurrentUser(), bet = Math.floor(Number(document.getElementById('crash-bet').value));
+  if (!user || bet < 10 || bet > user.coins) { document.getElementById('crash-status').textContent = 'Invalid bet or not enough coins.'; return; }
+  user.coins -= bet; await updateUser(user); renderTopBar(user);
+  crashBet = bet; crashMult = 1.00; crashPoint = Math.random() < 0.08 ? 1.00 : Number((1 + Math.random() * 4.5).toFixed(2)); crashRunning = true;
+  const multEl = document.getElementById('crash-mult'); multEl.classList.remove('crashed');
+  document.getElementById('crash-start-btn').disabled = true; document.getElementById('crash-cashout-btn').disabled = false;
   document.getElementById('crash-status').textContent = 'Running... Cash out before it crashes!';
-
   crashTimer = setInterval(() => {
-    crashMult = Number((crashMult + 0.03 * (crashMult * 0.6)).toFixed(2));
-    multEl.textContent = crashMult.toFixed(2) + 'x';
-    if (crashMult >= crashPoint) {
-      clearInterval(crashTimer);
-      crashRunning = false;
-      multEl.classList.add('crashed');
-      document.getElementById('crash-status').textContent = 'CRASHED at ' + crashPoint.toFixed(2) + 'x! You lost $' + crashBet;
-      document.getElementById('crash-start-btn').disabled = false;
-      document.getElementById('crash-cashout-btn').disabled = true;
-    }
+    crashMult = Number((crashMult + 0.03 * (crashMult * 0.6)).toFixed(2)); multEl.textContent = crashMult.toFixed(2) + 'x';
+    if (crashMult >= crashPoint) { clearInterval(crashTimer); crashRunning = false; multEl.classList.add('crashed'); document.getElementById('crash-status').textContent = 'CRASHED at ' + crashPoint.toFixed(2) + 'x! You lost $' + crashBet; document.getElementById('crash-start-btn').disabled = false; document.getElementById('crash-cashout-btn').disabled = true; }
   }, 60);
 }
 async function cashoutCrash() {
-  if (!crashRunning) return;
-  clearInterval(crashTimer);
-  crashRunning = false;
-  const win = Math.floor(crashBet * crashMult);
-  const user = getCurrentUser();
-  user.coins += win;
-  await updateUser(user);
-  renderTopBar(user);
+  if (!crashRunning) return; clearInterval(crashTimer); crashRunning = false;
+  const win = Math.floor(crashBet * crashMult), user = getCurrentUser(); user.coins += win; await updateUser(user); renderTopBar(user);
   document.getElementById('crash-status').textContent = 'Cashed out at ' + crashMult.toFixed(2) + 'x! Won $' + win;
-  document.getElementById('crash-start-btn').disabled = false;
-  document.getElementById('crash-cashout-btn').disabled = true;
+  document.getElementById('crash-start-btn').disabled = false; document.getElementById('crash-cashout-btn').disabled = true;
 }
 
-window.addEventListener('load', () => {
-  if (getCurrentUser()) bootApp();
-});
+window.addEventListener('load', () => { if (getCurrentUser()) bootApp(); });
 </script>
 </body>
 </html>
