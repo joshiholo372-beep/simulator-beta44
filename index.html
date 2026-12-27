@@ -147,45 +147,11 @@
     display: flex; align-items: center; justify-content: center;
     background: linear-gradient(145deg, #3b82f6, #1d4ed8);
     font-weight: 800; font-size: clamp(15px, 1.4vw, 20px); color: #fff;
-    border: 3px solid #64748b; overflow: visible; flex-shrink: 0;
+    border: 3px solid #64748b; overflow: hidden; flex-shrink: 0;
     box-shadow: inset 0 2px 4px rgba(255,255,255,0.25), 0 3px 10px rgba(0,0,0,0.45), 0 0 0 1px rgba(15,23,42,0.6);
     position: relative;
   }
-  .avatar-wrap > img:not(.frame-overlay) {
-    width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%;
-  }
-  .frame-overlay {
-    position: absolute;
-    inset: -14%;
-    width: 128%;
-    height: 128%;
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  .frame-No {
-    border-color: #64748b;
-    box-shadow: inset 0 2px 4px rgba(255,255,255,0.2), 0 3px 10px rgba(0,0,0,0.4);
-  }
-  .frame-Go {
-    border-color: #f5b942;
-    box-shadow: inset 0 2px 5px rgba(255,255,255,0.35), 0 0 0 2px rgba(245,185,66,0.35), 0 0 16px rgba(245,185,66,0.75), 0 3px 12px rgba(0,0,0,0.5);
-  }
-  .frame-Ne {
-    border-color: #e879f9;
-    box-shadow: inset 0 2px 5px rgba(255,255,255,0.3), 0 0 0 2px rgba(232,121,249,0.4), 0 0 18px rgba(232,121,249,0.85), 0 3px 12px rgba(0,0,0,0.5);
-  }
-  .frame-Cy {
-    border-color: #38bdf8;
-    box-shadow: inset 0 2px 5px rgba(255,255,255,0.3), 0 0 0 2px rgba(56,189,248,0.4), 0 0 18px rgba(56,189,248,0.85), 0 3px 12px rgba(0,0,0,0.5);
-  }
-  .frame-Pe {
-    border: 3px solid #4ade80;
-    box-shadow:
-      0 0 0 2px rgba(22, 163, 74, 0.8),
-      0 0 18px rgba(74, 222, 128, 0.65),
-      inset 0 0 0 2px rgba(56, 189, 248, 0.4);
-  }
+  .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .badge-admin {
     font-size: 9px; font-weight: 800; color: var(--accent-gold);
@@ -450,11 +416,10 @@
   .msg-avatar {
     width: 38px; height: 38px; border-radius: 50%; border: 2px solid #38bdf8;
     background: #1d4ed8; color: #fde047; font-weight: 900; font-size: 14px;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: visible; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; cursor: pointer;
     box-shadow: 0 2px 8px rgba(0,0,0,0.35);
-    position: relative;
   }
-  .msg-avatar > img:not(.frame-overlay) { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+  .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .msg-bubble {
     flex: 1; background: linear-gradient(180deg, #f8fafc, #e2e8f0); color: #0f172a;
     border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; gap: 10px;
@@ -633,23 +598,6 @@
   }
   .stat-row span:last-child { font-weight: 700; color: #e2e8f0; }
 
-  .avatar-picker, .frame-picker { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
-  .pick-item {
-    width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
-    border: 2px solid transparent; display: flex; align-items: center; justify-content: center;
-    background: #0f172a; font-size: 11px; font-weight: 800; position: relative; overflow: hidden;
-  }
-  .pick-item.selected { border-color: #fde047; }
-  .pick-item.locked { opacity: 0.55; cursor: not-allowed; }
-  .pick-item.locked::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: rgba(0,0,0,0.55);
-    border-radius: 50%;
-  }
-  .pick-item .lock-icon {
-    position: absolute; z-index: 2; font-size: 16px; color: #93c5fd;
-  }
   .gallery-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
   .gallery-preview { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #38bdf8; background: #0f1724; display: none; }
   .upload-status { font-size: 11px; color: #93c5fd; margin-bottom: 10px; min-height: 16px; }
@@ -665,12 +613,11 @@
   .inspect-ring {
     width: clamp(78px, 12vw, 114px); height: clamp(78px, 12vw, 114px); border-radius: 50%; margin: 0 auto;
     display: flex; align-items: center; justify-content: center;
-    background: #14243a; border: 4px solid #a855f7; overflow: visible;
+    background: #14243a; border: 4px solid #a855f7; overflow: hidden;
     box-shadow: 0 0 22px rgba(168,85,247,0.55), inset 0 2px 6px rgba(255,255,255,0.2);
     font-size: clamp(24px, 3.6vw, 40px); font-weight: 900; color: #fff;
-    position: relative;
   }
-  .inspect-ring > img:not(.frame-overlay) { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+  .inspect-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .inspect-bio { background: #f8fafc; color: #0f172a; border-radius: 8px; padding: 10px 12px; min-height: 62px; max-height: 110px; overflow-y: auto; font-size: 13px; margin-top: 6px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.12); }
   .inspect-stats { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
   .inspect-stat-row {
@@ -796,7 +743,7 @@
 <div id="app">
   <div class="topbar">
     <div class="profile-trigger" onclick="openProfile()">
-      <div class="avatar-wrap frame-No" id="top-avatar">A</div>
+      <div class="avatar-wrap" id="top-avatar">A</div>
       <div>
         <div style="display:flex; align-items:center; gap:6px;">
           <span id="top-username" style="font-weight:800; font-size:14px;">Player</span>
@@ -963,7 +910,7 @@
     <div id="profile-view-mode">
       <div class="profile-grid">
         <div style="display:flex; flex-direction:column; align-items:center;">
-          <div class="avatar-wrap frame-No" id="prof-avatar" style="width:92px; height:92px; font-size:36px;">A</div>
+          <div class="avatar-wrap" id="prof-avatar" style="width:92px; height:92px; font-size:36px;">A</div>
           <div style="margin-top:8px; font-size:11px; color:#94a3b8;" id="prof-role-label">User</div>
           <div class="profile-meta-dates">
             <div id="prof-joined">Joined —</div>
@@ -1004,14 +951,6 @@
         <button type="button" class="btn btn-dark" style="padding:6px 12px; font-size:12px;" onclick="clearCustomAvatar()">Use Letter Avatar</button>
       </div>
       <div class="upload-status" id="avatar-upload-status"></div>
-
-      <div id="admin-cosmetics" style="display:none;">
-        <div class="section-label">Edit Frame (Admin Only)</div>
-        <div class="frame-picker" id="frame-picker"></div>
-      </div>
-      <div id="user-cosmetics-locked" style="font-size:11px; color:#94a3b8; margin-bottom:12px;">
-        Frames are locked for normal users (Admin only).
-      </div>
 
       <div style="display:flex; gap:8px;">
         <button class="btn btn-green" id="save-profile-btn" style="flex:1;" onclick="saveProfile()">Save</button>
@@ -1298,51 +1237,12 @@ const STORAGE_FRIENDS = 'simbeta_friends_v1';
 
 const MAX_GIF_BYTES = 700 * 1024;
 
-/* Frame IDs are exactly 2 letters */
-const FRAME_OPTIONS = [
-  { id: 'No', label: 'None', color: '#475569', adminOnly: false },
-  { id: 'Go', label: 'Gold', color: '#f5b942', adminOnly: true },
-  { id: 'Ne', label: 'Neon', color: '#e879f9', adminOnly: true },
-  { id: 'Cy', label: 'Cyan', color: '#38bdf8', adminOnly: true },
-  { id: 'Pe', label: 'Pepe', color: '#4ade80', adminOnly: true }
-];
-
-const PEPE_FRAME_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
-  '<defs>' +
-  '<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">' +
-  '<stop offset="0%" stop-color="#38bdf8"/>' +
-  '<stop offset="50%" stop-color="#4ade80"/>' +
-  '<stop offset="100%" stop-color="#1d4ed8"/>' +
-  '</linearGradient>' +
-  '</defs>' +
-  '<circle cx="60" cy="60" r="49" fill="none" stroke="#0f172a" stroke-width="10"/>' +
-  '<circle cx="60" cy="60" r="49" fill="none" stroke="url(#ring)" stroke-width="6"/>' +
-  '<circle cx="60" cy="60" r="45.5" fill="none" stroke="#fde047" stroke-width="1.5" opacity="0.8"/>' +
-  '<ellipse cx="60" cy="14" rx="15" ry="9" fill="#4ade80" stroke="#14532d" stroke-width="2"/>' +
-  '<circle cx="52" cy="8" r="5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>' +
-  '<circle cx="68" cy="8" r="5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>' +
-  '<circle cx="52" cy="8" r="2.6" fill="#fff"/>' +
-  '<circle cx="68" cy="8" r="2.6" fill="#fff"/>' +
-  '<circle cx="52" cy="8" r="1.3" fill="#0f172a"/>' +
-  '<circle cx="68" cy="8" r="1.3" fill="#0f172a"/>' +
-  '<path d="M52 16 Q60 20 68 16" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>' +
-  '</svg>'
-);
-
 const WEAPON_COUNTS_COMPACT = 'AK-47:61,AWP:52,M4A4:52,AUG:46,M4A1-S:46,FAMAS:44,Galil AR:44,SSG 08:43,SG 553:38,SCAR-20:33,G3SG1:30,P250:58,Glock-18:59,Tec-9:48,USP-S:45,Desert Eagle:45,Dual Berettas:43,Five-SeveN:42,CZ75-Auto:37,P2000:36,R8 Revolver:27,MAC-10:55,P90:52,MP9:47,UMP-45:45,MP7:40,PP-Bizon:40,MP5-SD:25,Nova:48,XM1014:46,MAG-7:39,Sawed-Off:36,Zeus x27:7'
   .split(',').map(pair => {
     const [weapon, count] = pair.split(':');
     return { weapon, count: Number(count) };
   });
 const TOTAL_SKIN_CATALOG_COUNT = WEAPON_COUNTS_COMPACT.reduce((sum, w) => sum + w.count, 0);
-
-function makeSkinCodeId(index) {
-  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const a = letters[Math.floor(index / 26) % 26];
-  const b = letters[index % 26].toLowerCase();
-  return `${a}${b}`;
-}
 
 let ownedEqSkins = [];
 let eqPage = 0;
@@ -1598,7 +1498,6 @@ async function handleAuth(mode) {
     bio: 'Welcome to my profile!',
     avatar: 'LETTER',
     customAvatar: '',
-    frame: 'No',
     coins: 10000,
     createdAt: now,
     lastLogin: now,
@@ -1612,28 +1511,18 @@ function logout() { stopChatPolling(); localStorage.removeItem(STORAGE_SESSION);
 
 function applyAvatar(el, user) {
   const u = user || {};
-  const frameId = (u.role === 'admin' ? (u.frame || 'No') : 'No');
-  el.className = (el.classList.contains('inspect-ring') ? 'inspect-ring ' : 'avatar-wrap ') + 'frame-' + frameId;
-  el.innerHTML = '';
-
+  el.className = 'avatar-wrap';
   if (u.customAvatar) {
+    el.innerHTML = '';
     const img = document.createElement('img');
     img.src = u.customAvatar;
     img.alt = u.username || 'Avatar';
     el.appendChild(img);
     el.style.background = '#0f1724';
-  } else {
-    el.textContent = (u.username || 'P').charAt(0).toUpperCase();
-    el.style.background = '#1d4ed8';
+    return;
   }
-
-  if (frameId === 'Pe') {
-    const ov = document.createElement('img');
-    ov.className = 'frame-overlay';
-    ov.src = PEPE_FRAME_SVG;
-    ov.alt = 'Pepe Frame';
-    el.appendChild(ov);
-  }
+  el.textContent = (u.username || 'P').charAt(0).toUpperCase();
+  el.style.background = '#1d4ed8';
 }
 
 function renderTopBar(user) {
@@ -1663,7 +1552,7 @@ async function bootApp() {
   user = upsertLocalUser(user); renderTopBar(user); syncUserToFirebase(user);
 }
 
-let tempFrame = 'No', tempCustomAvatar = '';
+let tempCustomAvatar = '';
 
 async function openProfile() {
   let user = getCurrentUser(); if (!user) return;
@@ -1693,12 +1582,7 @@ function toggleEditProfile(editing) {
   if (user.role === 'admin') {
     nameInput.disabled = false;
     note.textContent = '(Admin: unlimited changes)';
-    document.getElementById('admin-cosmetics').style.display = 'block';
-    document.getElementById('user-cosmetics-locked').style.display = 'none';
-    buildCosmeticPickers(user);
   } else {
-    document.getElementById('admin-cosmetics').style.display = 'none';
-    document.getElementById('user-cosmetics-locked').style.display = 'block';
     nameInput.disabled = !!user.usernameLocked;
     note.textContent = user.usernameLocked ? '(Locked)' : '(Can only be changed ONCE)';
   }
@@ -1757,32 +1641,6 @@ function clearCustomAvatar() {
   document.getElementById('avatar-upload-status').textContent = '';
   updateGalleryPreview();
 }
-function buildCosmeticPickers(user) {
-  tempFrame = user.frame || 'No';
-  const fp = document.getElementById('frame-picker');
-  fp.innerHTML = '';
-  const isAdmin = user.role === 'admin';
-  FRAME_OPTIONS.forEach(f => {
-    const d = document.createElement('div');
-    const locked = f.adminOnly && !isAdmin;
-    d.className = 'pick-item' + (tempFrame === f.id ? ' selected' : '') + (locked ? ' locked' : '');
-    d.style.borderColor = f.color;
-    d.style.fontSize = '10px';
-    d.textContent = f.id;
-    if (locked) {
-      const lock = document.createElement('span');
-      lock.className = 'lock-icon';
-      lock.textContent = '🔒';
-      d.appendChild(lock);
-    }
-    d.onclick = () => {
-      if (locked) return;
-      tempFrame = f.id;
-      buildCosmeticPickers({ ...user, frame: tempFrame });
-    };
-    fp.appendChild(d);
-  });
-}
 async function saveProfile() {
   const user = getCurrentUser(); if (!user) return;
   const newName = document.getElementById('edit-username').value.trim(), newBio = document.getElementById('edit-bio').value;
@@ -1792,9 +1650,6 @@ async function saveProfile() {
   }
   user.bio = newBio;
   user.customAvatar = tempCustomAvatar;
-  if (user.role === 'admin') {
-    user.frame = tempFrame;
-  }
   const now = Date.now();
   user.lastLogin = now;
   user.updatedAt = now;
@@ -1832,7 +1687,6 @@ function resolveUserProfile(msg) {
     coins: Number((foundRemote?.coins) ?? (foundLocal?.coins) ?? 0),
     avatar: foundRemote?.avatar || foundLocal?.avatar || 'LETTER',
     customAvatar: foundRemote?.customAvatar ?? foundLocal?.customAvatar ?? '',
-    frame: foundRemote?.frame || foundLocal?.frame || 'No',
     createdAt: foundRemote?.createdAt || foundLocal?.createdAt || null,
     lastLogin: foundRemote?.lastLogin || foundLocal?.lastLogin || null
   };
@@ -1911,7 +1765,16 @@ async function sendLiveChat() {
 function openInspectUser(profile) {
   inspectedUserData = profile;
   const ring = document.getElementById('inspect-avatar');
-  applyAvatar(ring, profile);
+  ring.className = 'inspect-ring';
+  if (profile.customAvatar) {
+    ring.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = profile.customAvatar;
+    img.alt = profile.username || 'Avatar';
+    ring.appendChild(img);
+  } else {
+    ring.textContent = (profile.username || 'P').charAt(0).toUpperCase();
+  }
   renderRichText(document.getElementById('inspect-username'), profile.username);
   renderRichText(document.getElementById('inspect-bio'), profile.bio || 'Welcome on my profile!');
   document.getElementById('inspect-badge').style.display = profile.role === 'admin' ? 'inline-block' : 'none';
@@ -1942,7 +1805,6 @@ function toggleInspectedFriend() {
       coins: inspectedUserData.coins || 0,
       avatar: inspectedUserData.avatar || 'LETTER',
       customAvatar: inspectedUserData.customAvatar || '',
-      frame: inspectedUserData.frame || 'No',
       createdAt: inspectedUserData.createdAt || null,
       lastLogin: inspectedUserData.lastLogin || null
     });
@@ -2018,7 +1880,7 @@ function renderFriendsTab(box) {
       renderFriendsTab(box);
     };
     const ring = document.createElement('div');
-    ring.className = 'friend-ring frame-' + (merged.role === 'admin' ? (merged.frame || 'Go') : 'Go');
+    ring.className = 'friend-ring';
     if (merged.customAvatar) {
       const img = document.createElement('img');
       img.src = merged.customAvatar;
