@@ -96,6 +96,23 @@
     text-shadow: 0 1px 2px rgba(0,0,0,0.45);
   }
 
+  /* Clean Bot Chat Button (kein Roblox-HUD) */
+  .btn-bot-chat {
+    background: #14b8a6;
+    border: 1px solid #5eead4;
+    border-radius: 8px;
+    color: #062825;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+  .btn-bot-chat:hover { background: #2dd4bf; }
+  .btn-bot-chat:active { transform: translateY(1px); }
+
   #auth-screen {
     position: fixed; inset: 0; z-index: 500;
     display: flex; align-items: center; justify-content: center;
@@ -142,6 +159,8 @@
     padding: 3px 10px 3px 3px; border-radius: 36px; transition: 0.15s; flex-shrink: 0;
   }
   .profile-trigger:hover { background: rgba(255,255,255,0.08); }
+
+  .avatar-shell { position: relative; display: inline-flex; flex-shrink: 0; }
   .avatar-wrap {
     width: clamp(42px, 4vw, 52px); height: clamp(42px, 4vw, 52px); border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -152,6 +171,18 @@
     position: relative;
   }
   .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .online-dot {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 2px solid #0f1c2e;
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.75);
+    pointer-events: none;
+  }
 
   .badge-admin {
     font-size: 9px; font-weight: 800; color: var(--accent-gold);
@@ -278,6 +309,7 @@
   }
   .modal-backdrop.open { display: flex; }
   #inspect-modal { z-index: 600; }
+  #bot-chat-modal { z-index: 650; }
   #inventory-trade-modal { z-index: 700; }
   #eq-modal { z-index: 750; padding: 0; }
 
@@ -459,23 +491,42 @@
     padding: 30px 16px; text-align: center; color: #cbd5e1; margin: 20px;
   }
 
-  .friends-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; padding: 14px; overflow-y: auto; }
-  .friend-card {
-    display: flex; flex-direction: column; align-items: center; gap: 5px;
-    background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(148,163,184,0.2);
-    border-radius: 10px; padding: 10px 4px; cursor: pointer; position: relative;
+  /* Friends: alle Profile nebeneinander, KEIN schwarzes Quadrat */
+  .friends-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 16px;
+    overflow-y: auto;
   }
-  .friend-card:hover { background: rgba(46, 109, 164, 0.25); }
+  .friend-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 78px;
+    cursor: pointer;
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
   .friend-ring {
-    width: 52px; height: 52px; border-radius: 50%; border: 2px solid #f5b942;
+    width: 58px; height: 58px; border-radius: 50%; border: 3px solid #f5b942;
     background: #1d4ed8; display: flex; align-items: center; justify-content: center;
-    overflow: hidden; font-size: 18px; font-weight: 900; color: #fff;
+    overflow: hidden; font-size: 20px; font-weight: 900; color: #fff;
+    transition: transform 0.14s ease, filter 0.14s ease;
   }
+  .friend-item:hover .friend-ring { transform: translateY(-2px); filter: brightness(1.08); }
+  .friend-ring.bot-ring { border-color: #2dd4bf; background: #0f766e; }
   .friend-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .friend-name { font-size: 11px; font-weight: 700; color: #e2e8f0; text-align: center; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .friend-remove {
-    position: absolute; top: 3px; right: 3px; background: rgba(15,23,42,0.75);
-    border: none; color: #fca5a5; font-size: 9px; font-weight: 800; border-radius: 3px; padding: 1px 4px; cursor: pointer;
+    position: absolute; top: -4px; right: 4px; background: rgba(15,23,42,0.88);
+    border: 1px solid rgba(148,163,184,0.3); color: #fca5a5; font-size: 9px; font-weight: 800;
+    border-radius: 50%; width: 16px; height: 16px; line-height: 14px; text-align: center; cursor: pointer;
   }
 
   .trade-card {
@@ -617,6 +668,7 @@
     box-shadow: 0 0 22px rgba(168,85,247,0.55), inset 0 2px 6px rgba(255,255,255,0.2);
     font-size: clamp(24px, 3.6vw, 40px); font-weight: 900; color: #fff;
   }
+  .inspect-ring.bot-ring { border-color: #2dd4bf; background: #0f766e; box-shadow: 0 0 18px rgba(45,212,191,0.4); }
   .inspect-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .inspect-bio { background: #f8fafc; color: #0f172a; border-radius: 8px; padding: 10px 12px; min-height: 62px; max-height: 110px; overflow-y: auto; font-size: 13px; margin-top: 6px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.12); }
   .inspect-stats { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
@@ -642,6 +694,89 @@
   .inspect-btn-add { padding: 11px; font-size: clamp(13px, 1.2vw, 15px); }
   .inspect-btn-add.added { background: linear-gradient(180deg, #476891, #283f5c); border-color: #93c5fd; box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), 0 4px 0 #16263a; }
   .inspect-btn-trade { padding: 11px; font-size: clamp(13px, 1.2vw, 15px); }
+
+  /* CaseBot Helper Chat Modal */
+  .bot-modal {
+    width: min(540px, 95vw);
+    max-height: 86dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #132236;
+    border: 1px solid #38bdf8;
+    border-radius: 12px;
+    padding: 0;
+  }
+  .bot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #0e1a2b;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  .bot-messages {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 260px;
+    max-height: 56dvh;
+  }
+  .bot-msg {
+    max-width: 85%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    white-space: pre-line;
+  }
+  .bot-msg.ai {
+    align-self: flex-start;
+    background: #1b314d;
+    color: #e2e8f0;
+    border: 1px solid rgba(45, 212, 191, 0.35);
+  }
+  .bot-msg.user {
+    align-self: flex-end;
+    background: #2563eb;
+    color: #fff;
+  }
+  .bot-quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 14px 10px;
+  }
+  .bot-quick-btn {
+    background: #1a2f4a;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .bot-quick-btn:hover { background: #244064; color: #fff; }
+  .bot-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 10px 14px 14px;
+    background: #0e1a2b;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .bot-input-row input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: #09111d;
+    color: #fff;
+    outline: none;
+  }
 
   #prof-username, #inspect-username {
     font-size: 24px !important;
@@ -743,7 +878,10 @@
 <div id="app">
   <div class="topbar">
     <div class="profile-trigger" onclick="openProfile()">
-      <div class="avatar-wrap" id="top-avatar">A</div>
+      <div class="avatar-shell">
+        <div class="avatar-wrap" id="top-avatar">A</div>
+        <span class="online-dot" title="Online"></span>
+      </div>
       <div>
         <div style="display:flex; align-items:center; gap:6px;">
           <span id="top-username" style="font-weight:800; font-size:14px;">Player</span>
@@ -910,7 +1048,10 @@
     <div id="profile-view-mode">
       <div class="profile-grid">
         <div style="display:flex; flex-direction:column; align-items:center;">
-          <div class="avatar-wrap" id="prof-avatar" style="width:92px; height:92px; font-size:36px;">A</div>
+          <div class="avatar-shell">
+            <div class="avatar-wrap" id="prof-avatar" style="width:92px; height:92px; font-size:36px;">A</div>
+            <span class="online-dot" title="Online"></span>
+          </div>
           <div style="margin-top:8px; font-size:11px; color:#94a3b8;" id="prof-role-label">User</div>
           <div class="profile-meta-dates">
             <div id="prof-joined">Joined —</div>
@@ -968,7 +1109,10 @@
       <div>
         <div class="inspect-top">
           <div style="text-align:center;">
-            <div class="inspect-ring" id="inspect-avatar">U</div>
+            <div class="avatar-shell" style="margin:0 auto;">
+              <div class="inspect-ring" id="inspect-avatar">U</div>
+              <span class="online-dot" id="inspect-online-dot" title="Online"></span>
+            </div>
             <div class="profile-meta-dates" style="margin-top:8px;">
               <div id="inspect-joined">Joined —</div>
               <div id="inspect-lastseen">Last Seen: —</div>
@@ -1011,7 +1155,43 @@
 
     <div class="inspect-actions">
       <button class="gloss-3d btn-green-3d inspect-btn-add" id="inspect-add-btn" onclick="toggleInspectedFriend()">+ Add</button>
-      <button class="gloss-3d btn-green-3d inspect-btn-trade" onclick="openInventoryTradeModal()">Trade</button>
+      <button class="gloss-3d btn-green-3d inspect-btn-trade" id="inspect-trade-btn" onclick="openInventoryTradeModal()">Trade</button>
+      <button class="btn-bot-chat inspect-btn-trade" id="inspect-bot-chat-btn" style="display:none;" onclick="openCaseBotChat()" aria-label="Chat with CaseBot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4.5 7a1.5 1.5 0 1 0 0 .01V11zm3.5 0a1.5 1.5 0 1 0 0 .01V11zm3.5 0a1.5 1.5 0 1 0 0 .01V11z"/>
+        </svg>
+        <span>Chat</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CASEBOT HELPER AI CHAT MODAL -->
+<div class="modal-backdrop" id="bot-chat-modal">
+  <div class="bot-modal">
+    <div class="bot-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="avatar-shell">
+          <div class="friend-ring bot-ring" style="width:38px; height:38px; font-size:15px;">CB</div>
+          <span class="online-dot"></span>
+        </div>
+        <div>
+          <div style="font-weight:800; font-size:14px; color:#fff;">CaseBot</div>
+          <div style="font-size:11px; color:#5eead4;">AI Helper · Online</div>
+        </div>
+      </div>
+      <button class="modal-close" style="position:static; float:none;" onclick="closeModal('bot-chat-modal')">x</button>
+    </div>
+    <div class="bot-messages" id="bot-messages"></div>
+    <div class="bot-quick-row">
+      <button class="bot-quick-btn" onclick="askCaseBot('Wie funktioniert das Spiel?')">Spielprinzip</button>
+      <button class="bot-quick-btn" onclick="askCaseBot('Erkläre mir die Minispiele')">Minispiele</button>
+      <button class="bot-quick-btn" onclick="askCaseBot('Wer ist der Gründer des Spiels?')">Gründer</button>
+      <button class="bot-quick-btn" onclick="askCaseBot('Wie funktionieren Cases, EQ und Trades?')">Cases &amp; Trades</button>
+    </div>
+    <div class="bot-input-row">
+      <input type="text" id="bot-input" placeholder="Frag CaseBot etwas..." onkeydown="if(event.key==='Enter')sendCaseBotInput()" />
+      <button class="btn btn-green" onclick="sendCaseBotInput()">Senden</button>
     </div>
   </div>
 </div>
@@ -1236,6 +1416,23 @@ const STORAGE_TRADES = 'simbeta_trades_v1';
 const STORAGE_FRIENDS = 'simbeta_friends_v1';
 
 const MAX_GIF_BYTES = 700 * 1024;
+const CASEBOT_JOIN_TS = new Date(2020, 1, 17, 12, 0, 0).getTime(); // 17. Februar 2020
+
+const CASEBOT_PROFILE = {
+  id: 'CaseBot',
+  username: 'CaseBot',
+  role: 'bot',
+  isBot: true,
+  bio: 'Offizieller KI-Helfer für Simulator Beta. Frag mich nach Cases, Minispielen, EQ oder dem Gründer.',
+  coins: 0,
+  avatar: 'BOT',
+  customAvatar: '',
+  createdAt: CASEBOT_JOIN_TS,
+  lastLogin: null,
+  online: true
+};
+
+let botChatHistory = [];
 
 const WEAPON_COUNTS_COMPACT = 'AK-47:61,AWP:52,M4A4:52,AUG:46,M4A1-S:46,FAMAS:44,Galil AR:44,SSG 08:43,SG 553:38,SCAR-20:33,G3SG1:30,P250:58,Glock-18:59,Tec-9:48,USP-S:45,Desert Eagle:45,Dual Berettas:43,Five-SeveN:42,CZ75-Auto:37,P2000:36,R8 Revolver:27,MAC-10:55,P90:52,MP9:47,UMP-45:45,MP7:40,PP-Bizon:40,MP5-SD:25,Nova:48,XM1014:46,MAG-7:39,Sawed-Off:36,Zeus x27:7'
   .split(',').map(pair => {
@@ -1248,6 +1445,11 @@ let ownedEqSkins = [];
 let eqPage = 0;
 const EQ_PAGE_SIZE = 10;
 let eqTouchStartX = 0;
+
+function isCaseBot(profile) {
+  if (!profile) return false;
+  return profile.isBot === true || profile.role === 'bot' || String(profile.id || '').toLowerCase() === 'casebot' || String(profile.username || '').toLowerCase() === 'casebot';
+}
 
 function openEQ() {
   const user = getCurrentUser();
@@ -1397,10 +1599,12 @@ function mergeUserStates(localU, remoteU) {
   const localTs = Number(localU.updatedAt || localU.lastLogin || localU.createdAt || 0);
   const remoteTs = Number(remoteU.updatedAt || remoteU.lastLogin || remoteU.createdAt || 0);
   const base = remoteTs > localTs ? { ...localU, ...remoteU } : { ...remoteU, ...localU };
-  return { ...base, email: normalizeEmail(base.email || localU.email || remoteU.email), pass: localU.pass || remoteU.pass, coins: remoteTs > localTs ? Number(remoteU.coins ?? localU.coins ?? 0) : Number(localU.coins ?? remoteU.coins ?? 0), createdAt: Math.min(Number(localU.createdAt || Date.now()), Number(remoteU.createdAt || Date.now())), lastLogin: Math.max(Number(localU.lastLogin || 0), Number(remoteU.lastLogin || 0)), updatedAt: Math.max(localTs, remoteTs) };
+  const joined = base.role === 'admin' ? CASEBOT_JOIN_TS : Math.min(Number(localU.createdAt || Date.now()), Number(remoteU.createdAt || Date.now()));
+  return { ...base, email: normalizeEmail(base.email || localU.email || remoteU.email), pass: localU.pass || remoteU.pass, coins: remoteTs > localTs ? Number(remoteU.coins ?? localU.coins ?? 0) : Number(localU.coins ?? remoteU.coins ?? 0), createdAt: joined, lastLogin: Math.max(Number(localU.lastLogin || 0), Number(remoteU.lastLogin || 0)), updatedAt: Math.max(localTs, remoteTs) };
 }
 function upsertLocalUser(user) {
   const clean = { ...user, email: normalizeEmail(user.email), coins: Number(user.coins ?? 0), updatedAt: Number(user.updatedAt || Date.now()) };
+  if (clean.role === 'admin') clean.createdAt = CASEBOT_JOIN_TS;
   const users = getUsers();
   const idx = users.findIndex(u => normalizeEmail(u.email) === clean.email);
   if (idx !== -1) users[idx] = { ...users[idx], ...clean }; else users.push(clean);
@@ -1419,6 +1623,11 @@ function getLocalTrades() { try { return JSON.parse(localStorage.getItem(STORAGE
 function saveLocalTrades(trades) { localStorage.setItem(STORAGE_TRADES, JSON.stringify(trades)); }
 function getLocalFriends() { const me = getCurrentUser(); const key = me ? safeKey(me.email) : 'guest'; try { const all = JSON.parse(localStorage.getItem(STORAGE_FRIENDS)) || {}; return all[key] || []; } catch { return []; } }
 function saveLocalFriends(list) { const me = getCurrentUser(); const key = me ? safeKey(me.email) : 'guest'; try { const all = JSON.parse(localStorage.getItem(STORAGE_FRIENDS)) || {}; all[key] = list; localStorage.setItem(STORAGE_FRIENDS, JSON.stringify(all)); } catch {} }
+
+function getFriendsWithCaseBot() {
+  const friends = getLocalFriends().filter(f => !isCaseBot(f));
+  return [{ ...CASEBOT_PROFILE }, ...friends];
+}
 
 function renderRichText(container, text) {
   container.innerHTML = '';
@@ -1483,10 +1692,12 @@ async function handleAuth(mode) {
     const ban = await findBanForUser(merged);
     if (ban) { err.textContent = `Account banned: ${ban.reason || 'Rule violation'}`; return; }
     const now = Date.now(); merged.lastLogin = now; merged.updatedAt = now;
+    if (merged.role === 'admin') merged.createdAt = CASEBOT_JOIN_TS;
     upsertLocalUser(merged); await syncUserToFirebase(merged);
     localStorage.setItem(STORAGE_SESSION, email); await bootApp(); return;
   }
-  const num = Math.max(users.length, Object.keys(allRemoteUsers).length) + 1;
+  const realRemoteCount = Object.values(allRemoteUsers).filter(u => u && u.role !== 'bot' && u.id !== 'CaseBot').length;
+  const num = Math.max(users.length, realRemoteCount) + 1;
   const isAdmin = num === 1;
   const now = Date.now();
   const newUser = {
@@ -1499,7 +1710,7 @@ async function handleAuth(mode) {
     avatar: 'LETTER',
     customAvatar: '',
     coins: 10000,
-    createdAt: now,
+    createdAt: isAdmin ? CASEBOT_JOIN_TS : now,
     lastLogin: now,
     updatedAt: now
   };
@@ -1512,6 +1723,12 @@ function logout() { stopChatPolling(); localStorage.removeItem(STORAGE_SESSION);
 function applyAvatar(el, user) {
   const u = user || {};
   el.className = 'avatar-wrap';
+  if (isCaseBot(u)) {
+    el.textContent = 'CB';
+    el.style.background = '#0f766e';
+    el.style.borderColor = '#2dd4bf';
+    return;
+  }
   if (u.customAvatar) {
     el.innerHTML = '';
     const img = document.createElement('img');
@@ -1549,6 +1766,7 @@ async function bootApp() {
   const ban = await findBanForUser(user);
   if (ban) { logout(); document.getElementById('auth-error').textContent = `Account banned: ${ban.reason || 'Rule violation'}`; return; }
   const now = Date.now(); user.lastLogin = now; user.updatedAt = Math.max(Number(user.updatedAt || 0), now);
+  if (user.role === 'admin') user.createdAt = CASEBOT_JOIN_TS;
   user = upsertLocalUser(user); renderTopBar(user); syncUserToFirebase(user);
 }
 
@@ -1557,6 +1775,7 @@ let tempCustomAvatar = '';
 async function openProfile() {
   let user = getCurrentUser(); if (!user) return;
   try { const remoteUser = await dbGet(`users/${safeKey(user.email)}`); if (remoteUser) { remoteUsersCache[safeKey(user.email)] = remoteUser; user = upsertLocalUser(mergeUserStates(user, remoteUser)); renderTopBar(user); } } catch {}
+  if (user.role === 'admin') user.createdAt = CASEBOT_JOIN_TS;
   applyAvatar(document.getElementById('prof-avatar'), user);
   renderRichText(document.getElementById('prof-username'), user.username);
   renderRichText(document.getElementById('prof-bio'), user.bio || '');
@@ -1653,6 +1872,7 @@ async function saveProfile() {
   const now = Date.now();
   user.lastLogin = now;
   user.updatedAt = now;
+  if (user.role === 'admin') user.createdAt = CASEBOT_JOIN_TS;
   upsertLocalUser(user);
   await syncUserToFirebase(user);
   renderTopBar(user);
@@ -1675,6 +1895,9 @@ function stopChatPolling() {
   }
 }
 function resolveUserProfile(msg) {
+  if (isCaseBot(msg) || String(msg.authorId || '').toLowerCase() === 'casebot') {
+    return { ...CASEBOT_PROFILE };
+  }
   const email = normalizeEmail(msg.authorEmail), allUsers = Object.values(remoteUsersCache || {}), localUsers = getUsers();
   const foundRemote = (email ? (remoteUsersCache[safeKey(email)] || allUsers.find(u => normalizeEmail(u && u.email) === email)) : null) || allUsers.find(u => u && ((msg.authorId && String(u.id || '').toLowerCase() === String(msg.authorId).toLowerCase()) || (!msg.authorId && msg.author && String(u.username || '').toLowerCase() === String(msg.author).toLowerCase())));
   const foundLocal = (email ? localUsers.find(u => normalizeEmail(u.email) === email) : null) || localUsers.find(u => u && ((msg.authorId && String(u.id || '').toLowerCase() === String(msg.authorId).toLowerCase()) || (!msg.authorId && msg.author && String(u.username || '').toLowerCase() === String(msg.author).toLowerCase())));
@@ -1687,7 +1910,7 @@ function resolveUserProfile(msg) {
     coins: Number((foundRemote?.coins) ?? (foundLocal?.coins) ?? 0),
     avatar: foundRemote?.avatar || foundLocal?.avatar || 'LETTER',
     customAvatar: foundRemote?.customAvatar ?? foundLocal?.customAvatar ?? '',
-    createdAt: foundRemote?.createdAt || foundLocal?.createdAt || null,
+    createdAt: (foundRemote?.role === 'admin' || foundLocal?.role === 'admin') ? CASEBOT_JOIN_TS : (foundRemote?.createdAt || foundLocal?.createdAt || null),
     lastLogin: foundRemote?.lastLogin || foundLocal?.lastLogin || null
   };
 }
@@ -1720,7 +1943,7 @@ function renderChatMessages() {
     const left = document.createElement('div');
     const author = document.createElement('div');
     author.className = 'msg-author';
-    author.textContent = profile.username + (profile.role === 'admin' ? ' [ADMIN]' : '');
+    author.textContent = profile.username + (profile.role === 'admin' ? ' [ADMIN]' : profile.isBot ? ' [BOT]' : '');
     author.onclick = () => openInspectUser(profile);
     const text = document.createElement('div');
     text.className = 'msg-text';
@@ -1763,10 +1986,13 @@ async function sendLiveChat() {
 }
 
 function openInspectUser(profile) {
-  inspectedUserData = profile;
+  const botMode = isCaseBot(profile);
+  inspectedUserData = botMode ? { ...CASEBOT_PROFILE } : profile;
   const ring = document.getElementById('inspect-avatar');
-  ring.className = 'inspect-ring';
-  if (profile.customAvatar) {
+  ring.className = botMode ? 'inspect-ring bot-ring' : 'inspect-ring';
+  if (botMode) {
+    ring.textContent = 'CB';
+  } else if (profile.customAvatar) {
     ring.innerHTML = '';
     const img = document.createElement('img');
     img.src = profile.customAvatar;
@@ -1775,22 +2001,102 @@ function openInspectUser(profile) {
   } else {
     ring.textContent = (profile.username || 'P').charAt(0).toUpperCase();
   }
-  renderRichText(document.getElementById('inspect-username'), profile.username);
-  renderRichText(document.getElementById('inspect-bio'), profile.bio || 'Welcome on my profile!');
-  document.getElementById('inspect-badge').style.display = profile.role === 'admin' ? 'inline-block' : 'none';
-  document.getElementById('inspect-coins').textContent = '$ ' + Number(profile.coins || 0).toLocaleString('en-US');
-  document.getElementById('inspect-joined').textContent = profile.createdAt ? formatJoinedDate(profile.createdAt) : 'Joined —';
-  document.getElementById('inspect-lastseen').textContent = profile.lastLogin ? formatLastSeenDate(profile.lastLogin) : 'Last Seen: —';
+  renderRichText(document.getElementById('inspect-username'), inspectedUserData.username);
+  renderRichText(document.getElementById('inspect-bio'), inspectedUserData.bio || 'Welcome on my profile!');
+  document.getElementById('inspect-badge').style.display = inspectedUserData.role === 'admin' ? 'inline-block' : 'none';
+  document.getElementById('inspect-coins').textContent = '$ ' + Number(inspectedUserData.coins || 0).toLocaleString('en-US');
+  document.getElementById('inspect-joined').textContent = botMode ? formatJoinedDate(CASEBOT_JOIN_TS) : (inspectedUserData.createdAt ? formatJoinedDate(inspectedUserData.createdAt) : 'Joined —');
+  document.getElementById('inspect-lastseen').textContent = botMode ? 'Status: Always Online' : (inspectedUserData.lastLogin ? formatLastSeenDate(inspectedUserData.lastLogin) : 'Last Seen: —');
+  document.getElementById('inspect-online-dot').style.display = (botMode || inspectedUserData.lastLogin) ? 'block' : 'none';
 
-  const isFriend = getLocalFriends().some(f => (profile.email && normalizeEmail(f.email) === normalizeEmail(profile.email)) || (profile.id && f.id === profile.id) || f.username === profile.username);
   const addBtn = document.getElementById('inspect-add-btn');
-  addBtn.textContent = isFriend ? 'Friends' : '+ Add';
-  addBtn.classList.toggle('added', isFriend);
+  const tradeBtn = document.getElementById('inspect-trade-btn');
+  const botChatBtn = document.getElementById('inspect-bot-chat-btn');
+
+  if (botMode) {
+    addBtn.textContent = 'Friends';
+    addBtn.classList.add('added');
+    addBtn.disabled = true;
+    tradeBtn.style.display = 'none';
+    botChatBtn.style.display = 'inline-flex';
+  } else {
+    addBtn.disabled = false;
+    tradeBtn.style.display = '';
+    botChatBtn.style.display = 'none';
+    const isFriend = getLocalFriends().some(f => (profile.email && normalizeEmail(f.email) === normalizeEmail(profile.email)) || (profile.id && f.id === profile.id) || f.username === profile.username);
+    addBtn.textContent = isFriend ? 'Friends' : '+ Add';
+    addBtn.classList.toggle('added', isFriend);
+  }
   document.getElementById('inspect-modal').classList.add('open');
 }
+
+function openCaseBotChat() {
+  const me = getCurrentUser();
+  const username = me?.username || 'Player';
+  if (!botChatHistory.length) {
+    botChatHistory.push({
+      sender: 'ai',
+      text: `Hallo ${username}! Ich bin CaseBot, dein Helfer in Simulator Beta. Frag mich gerne nach dem Spielprinzip, den Minispielen oder dem Gründer.`
+    });
+  } else {
+    botChatHistory[0] = {
+      sender: 'ai',
+      text: `Willkommen zurück, ${username}! Wie kann ich dir heute weiterhelfen?`
+    };
+  }
+  renderCaseBotMessages();
+  document.getElementById('bot-chat-modal').classList.add('open');
+}
+
+function renderCaseBotMessages() {
+  const box = document.getElementById('bot-messages');
+  if (!box) return;
+  box.innerHTML = '';
+  botChatHistory.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'bot-msg ' + (m.sender === 'user' ? 'user' : 'ai');
+    div.textContent = m.text;
+    box.appendChild(div);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function generateCaseBotReply(question, username) {
+  const q = String(question || '').toLowerCase();
+  if (q.includes('gründer') || q.includes('macher') || q.includes('creator') || q.includes('wer hat')) {
+    return `Der Gründer des Spiels ist MOGI (@mogi) – der Admin hinter Simulator Beta.`;
+  }
+  if (q.includes('crash')) {
+    return `Bei CRASH setzt du Coins, der Multiplikator steigt an und du musst rechtzeitig auscashen, bevor der Graph crasht.`;
+  }
+  if (q.includes('minispiel') || q.includes('spiele') || q.includes('prize') || q.includes('upgrader') || q.includes('bomb') || q.includes('double')) {
+    return `Geplante & aktive Minispiele in Simulator Beta:\n• CRASH: Multiplikator steuern & rechtzeitig auscashen.\n• Prize Pool: Gewinnpool-Runden (in Arbeit).\n• Upgrader: Skins/Werte aufwerten (in Arbeit).\n• Bomb Defuse: Risiko-Runde mit Entschärfen (in Arbeit).\n• Double: Farb-/Verdopplungsrunde (in Arbeit).`;
+  }
+  if (q.includes('case') || q.includes('eq') || q.includes('inventar') || q.includes('trade')) {
+    return `Im Case Opener öffnest du Kisten (Fade, Mystery, Wildfire, Fever, Nostalgia), verwaltest deine Skins im EQ und kannst über Trades mit anderen Spielern handeln.`;
+  }
+  return `Hey ${username}, Simulator Beta ist ein Case-Opener- und Minispiel-Projekt. Frag mich gezielt nach dem Gründer, den Minispielen (z. B. CRASH), Cases oder Trades!`;
+}
+
+function askCaseBot(question) {
+  const me = getCurrentUser();
+  const username = me?.username || 'Player';
+  botChatHistory.push({ sender: 'user', text: question });
+  botChatHistory.push({ sender: 'ai', text: generateCaseBotReply(question, username) });
+  renderCaseBotMessages();
+}
+
+function sendCaseBotInput() {
+  const input = document.getElementById('bot-input');
+  const text = input?.value.trim();
+  if (!text) return;
+  input.value = '';
+  askCaseBot(text);
+}
+
 function toggleInspectedFriend() {
-  if (!inspectedUserData) return;
-  const friends = getLocalFriends();
+  if (!inspectedUserData || isCaseBot(inspectedUserData)) return;
+  const friends = getLocalFriends().filter(f => !isCaseBot(f));
   const matches = f => (inspectedUserData.email && normalizeEmail(f.email) === normalizeEmail(inspectedUserData.email)) || (inspectedUserData.id && f.id === inspectedUserData.id) || f.username === inspectedUserData.username;
   if (friends.some(matches)) {
     saveLocalFriends(friends.filter(f => !matches(f)));
@@ -1815,7 +2121,7 @@ function toggleInspectedFriend() {
   if (document.getElementById('tab-friends').classList.contains('active')) renderFriendsTab(document.getElementById('social-content'));
 }
 function openInventoryTradeModal() {
-  if (!inspectedUserData) return;
+  if (!inspectedUserData || isCaseBot(inspectedUserData)) return;
   const me = getCurrentUser(), isAdmin = !!(me && me.role === 'admin');
   document.getElementById('inv-admin-coins-wrap').style.display = isAdmin ? 'block' : 'none';
   document.getElementById('inv-trade-coins').value = '0';
@@ -1859,29 +2165,37 @@ async function submitInventoryTrade() {
 }
 
 function renderFriendsTab(box) {
-  const friends = getLocalFriends();
-  if (!friends.length) {
-    box.innerHTML = '<div class="placeholder-box"><h3>No Friends Yet</h3><p style="font-size:12px;margin-top:6px;">Click a player in Chat and press + Add.</p></div>';
-    return;
-  }
-  box.innerHTML = '<div class="friends-grid" id="friends-grid"></div>';
-  const grid = document.getElementById('friends-grid');
+  const friends = getFriendsWithCaseBot();
+  box.innerHTML = '<div class="friends-row" id="friends-row"></div>';
+  const row = document.getElementById('friends-row');
   friends.forEach((f, idx) => {
-    const merged = { ...f, ...resolveUserProfile({ authorEmail: f.email, authorId: f.id, author: f.username, isAdmin: f.role === 'admin' }) };
-    const card = document.createElement('div');
-    card.className = 'friend-card';
-    card.onclick = () => openInspectUser(merged);
-    const rm = document.createElement('button');
-    rm.className = 'friend-remove';
-    rm.textContent = 'x';
-    rm.onclick = (ev) => {
-      ev.stopPropagation();
-      saveLocalFriends(getLocalFriends().filter((_, i) => i !== idx));
-      renderFriendsTab(box);
-    };
+    const bot = isCaseBot(f);
+    const merged = bot ? { ...CASEBOT_PROFILE } : { ...f, ...resolveUserProfile({ authorEmail: f.email, authorId: f.id, author: f.username, isAdmin: f.role === 'admin' }) };
+    const item = document.createElement('div');
+    item.className = 'friend-item';
+    item.onclick = () => openInspectUser(merged);
+
+    if (!bot) {
+      const rm = document.createElement('button');
+      rm.className = 'friend-remove';
+      rm.textContent = 'x';
+      rm.onclick = (ev) => {
+        ev.stopPropagation();
+        const current = getLocalFriends().filter(x => !isCaseBot(x));
+        const realIdx = idx - 1;
+        saveLocalFriends(current.filter((_, i) => i !== realIdx));
+        renderFriendsTab(box);
+      };
+      item.appendChild(rm);
+    }
+
+    const shell = document.createElement('div');
+    shell.className = 'avatar-shell';
     const ring = document.createElement('div');
-    ring.className = 'friend-ring';
-    if (merged.customAvatar) {
+    ring.className = bot ? 'friend-ring bot-ring' : 'friend-ring';
+    if (bot) {
+      ring.textContent = 'CB';
+    } else if (merged.customAvatar) {
       const img = document.createElement('img');
       img.src = merged.customAvatar;
       img.alt = merged.username;
@@ -1889,13 +2203,18 @@ function renderFriendsTab(box) {
     } else {
       ring.textContent = (merged.username || 'P').charAt(0).toUpperCase();
     }
+    const dot = document.createElement('span');
+    dot.className = 'online-dot';
+    shell.appendChild(ring);
+    if (bot || merged.lastLogin) shell.appendChild(dot);
+
     const name = document.createElement('div');
     name.className = 'friend-name';
     name.textContent = merged.username;
-    card.appendChild(rm);
-    card.appendChild(ring);
-    card.appendChild(name);
-    grid.appendChild(card);
+
+    item.appendChild(shell);
+    item.appendChild(name);
+    row.appendChild(item);
   });
 }
 
@@ -2030,6 +2349,7 @@ async function loadAndRenderAdminUsers() {
     if (data) remoteUsersCache = data;
     users = data ? Object.values(data) : getUsers();
   } catch { users = getUsers(); }
+  users = users.filter(u => u && !isCaseBot(u));
   users.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
   list.innerHTML = '';
   users.forEach((u, idx) => {
