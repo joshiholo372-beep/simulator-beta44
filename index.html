@@ -1872,6 +1872,26 @@ function buildWorkerHistory() {
     }));
 }
 
+function extractBotReply(data, rawText, status) {
+  if (data && typeof data === 'object') {
+    const direct =
+      data.reply ??
+      data.response ??
+      data.text ??
+      data.output ??
+      data.message ??
+      data.candidates?.[0]?.content?.parts?.map(p => p?.text || '').join('').trim();
+    if (typeof direct === 'string' && direct.trim()) return direct.trim();
+    if (data.error) {
+      const errMsg = typeof data.error === 'string' ? data.error : (data.error.message || JSON.stringify(data.error));
+      return `Worker/API error (${status}): ${errMsg}`;
+    }
+  }
+  const trimmed = String(rawText || '').trim();
+  if (trimmed) return `HTTP ${status}: ${trimmed.slice(0, 300)}`;
+  return `No response received right now (HTTP ${status}) — please try again in a moment.`;
+}
+
 async function sendCaseBotInput() {
   if (botRequestInFlight) return;
   const input = document.getElementById('bot-input');
@@ -1892,21 +1912,37 @@ async function sendCaseBotInput() {
   botChatHistory.push(thinkingEntry);
   renderCaseBotMessages();
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 25000);
+
   try {
     const res = await fetch(CASEBOT_API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
       body: JSON.stringify({
         username,
         message: text,
+        prompt: text,
         history: historyPayload
       })
     });
-    const data = await res.json();
-    thinkingEntry.text = data?.reply || 'No response received right now — please try again.';
-  } catch {
-    thinkingEntry.text = 'Connection error while reaching CaseBot.';
+    const rawText = await res.text();
+    let data = null;
+    try {
+      data = rawText ? JSON.parse(rawText) : null;
+    } catch {
+      data = null;
+    }
+    thinkingEntry.text = extractBotReply(data, rawText, res.status);
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      thinkingEntry.text = 'CaseBot timed out after 25s — please try again.';
+    } else {
+      thinkingEntry.text = `Connection error while reaching CaseBot: ${err?.message || 'Failed to fetch'}`;
+    }
   } finally {
+    clearTimeout(timeoutId);
     botRequestInFlight = false;
     if (sendBtn) sendBtn.disabled = false;
     renderCaseBotMessages();
