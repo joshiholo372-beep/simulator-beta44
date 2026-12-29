@@ -262,9 +262,6 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 4px 12px rgba(0,0,0,0.3);
   }
 
-  /* =========================================================
-     CASE OPENER STYLE BOTTOMBAR (COMPACT, LARGE, EVENLY SPACED)
-     ========================================================= */
   .bottombar {
     position: relative;
     height: clamp(82px, 11.5vh, 104px);
@@ -349,7 +346,6 @@
     pointer-events: none;
   }
 
-  /* Trapez-EQ wie im Case-Opener-Bild */
   .nav-btn.eq-btn {
     position: relative; z-index: 2;
     flex: 0 0 clamp(148px, 16vw, 225px);
@@ -360,7 +356,7 @@
     background: linear-gradient(180deg, #629be3 0%, #3a6db3 55%, #23477a 100%);
     clip-path: polygon(16% 0%, 84% 0%, 100% 100%, 0% 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 2px;
+    gap: 0;
     padding: 8px 18px 6px;
     color: #ffffff;
     box-shadow: inset 0 3px 0 rgba(255,255,255,0.45), 0 -4px 16px rgba(56,189,248,0.28);
@@ -377,20 +373,13 @@
     filter: brightness(1.12);
     transform: translateY(-2px);
   }
-  .eq-gun-svg {
-    width: clamp(64px, 6.2vw, 88px);
-    height: clamp(28px, 3vw, 38px);
-    display: block;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
-  }
   .eq-label-text {
-    font-size: clamp(18px, 1.8vw, 24px) !important;
+    font-size: clamp(22px, 2.2vw, 28px) !important;
     font-weight: 900 !important;
-    letter-spacing: 1.5px !important;
+    letter-spacing: 2px !important;
     line-height: 1;
   }
 
-  /* Breiter Türkis-Button rechts wie im Case-Opener-Bild */
   .nav-btn.chat-launch-btn {
     flex: 1.35 1 0;
     margin: 10px 0 10px 6px;
@@ -472,21 +461,6 @@
   .social-tab.active { color: #fff; background: linear-gradient(180deg, #3b82f6, #2563eb); z-index: 2; }
   .social-tab.active svg { opacity: 1; stroke: #fff; }
 
-  .social-close, .modal-close {
-    width: 34px; height: 34px; border-radius: 8px;
-    background: linear-gradient(180deg, #4b6488 0%, #2a3d57 55%, #1a2a3d 100%);
-    border: 1px solid rgba(191,219,254,0.35);
-    color: #e2e8f0; font-size: 17px; font-weight: 900; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 2px 0 #0f1c2e, 0 4px 10px rgba(0,0,0,0.35);
-    transition: 0.12s;
-  }
-  .social-close { position: absolute; top: 9px; right: 10px; z-index: 5; }
-  .social-close:hover, .modal-close:hover {
-    background: linear-gradient(180deg, #ef4444, #b91c1c);
-    border-color: #fca5a5; color: #fff;
-  }
-
   .social-body { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
 
   .chat-layout { display: flex; flex: 1; min-height: 0; overflow: hidden; }
@@ -565,11 +539,6 @@
   .friend-ring.bot-ring { border-color: #2dd4bf; background: #0f766e; }
   .friend-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .friend-name { font-size: 12px; font-weight: 700; color: #e2e8f0; text-align: center; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .friend-remove {
-    position: absolute; top: -4px; right: 4px; background: rgba(15,23,42,0.88);
-    border: 1px solid rgba(148,163,184,0.3); color: #fca5a5; font-size: 9px; font-weight: 800;
-    border-radius: 50%; width: 16px; height: 16px; line-height: 14px; text-align: center; cursor: pointer;
-  }
 
   .trade-card {
     display: grid; grid-template-columns: 1fr 1fr 120px; min-height: 140px;
@@ -619,7 +588,6 @@
     background: linear-gradient(180deg, #253d5e, #16283e); border: 2px solid #5278a6; border-radius: 14px;
     padding: 24px; position: relative; box-shadow: 0 28px 80px rgba(0,0,0,0.8);
   }
-  .modal-close { position: sticky; float: right; top: 0; z-index: 10; }
 
   .eq-modal {
     width: 100%; height: 100%; max-width: none; max-height: none;
@@ -925,7 +893,6 @@
     </div>
   </div>
 
-  <!-- CASE OPENER STYLE BOTTOMBAR -->
   <div class="bottombar">
     <div class="nav-group left">
       <button class="nav-btn" onclick="openInfoModal('Statistics', 'Statistics are currently in progress.')">
@@ -952,9 +919,6 @@
     </div>
 
     <button class="nav-btn eq-btn" onclick="openEQ()">
-      <svg class="eq-gun-svg" viewBox="0 0 120 44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round">
-        <path d="M6 12h74l12-4h20v8l-14 4-8 10h-8l4-10H54l-6 18h-8l4-18H26l-4 14h-8l2-14H6V12z" fill="rgba(255,255,255,0.16)"/>
-      </svg>
       <span class="eq-label-text">EQ</span>
     </button>
 
@@ -1018,7 +982,7 @@
   <div class="eq-modal">
     <div class="eq-topbar">
       <button class="eq-back-btn" onclick="closeModal('eq-modal')" aria-label="Back">←</button>
-      <div style="font-size:12px; font-weight:800; color:#93c5fd; letter-spacing:0.6px;">3D SKINS PENDING (GITHUB ASSETS)</div>
+      <div style="font-size:14px; font-weight:800; color:#e2e8f0; letter-spacing:1px;">EQUIPMENT</div>
       <div style="width:42px;"></div>
     </div>
     <div class="eq-stage" id="eq-stage">
@@ -1041,7 +1005,6 @@
 <!-- PROFILE MODAL -->
 <div class="modal-backdrop" id="profile-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('profile-modal')">×</button>
     <div id="profile-view-mode">
       <div class="profile-grid">
         <div style="display:flex; flex-direction:column; align-items:center;">
@@ -1064,7 +1027,7 @@
           <div class="stat-row" id="prof-id-row"><span>USER ID</span><span id="prof-id"></span></div>
           <div class="stat-row"><span>RANK</span><span>XX</span></div>
           <div class="stat-row"><span>COINS</span><span id="prof-coins" style="color:#fde047;"></span></div>
-          <div class="stat-row"><span>EQ VALUE</span><span id="prof-eq-value">0.00 EUR (3D assets pending)</span></div>
+          <div class="stat-row"><span>EQ VALUE</span><span id="prof-eq-value">0.00 EUR</span></div>
           <button class="gloss-3d btn-green-3d" style="margin-top:12px; width:100%; padding:12px;" onclick="toggleEditProfile(true)">Edit Profile</button>
         </div>
       </div>
@@ -1099,7 +1062,6 @@
 <!-- INSPECTED USER PROFILE MODAL -->
 <div class="modal-backdrop" id="inspect-modal">
   <div class="inspect-modal">
-    <button class="modal-close" onclick="closeModal('inspect-modal')">×</button>
     <div class="inspect-main-grid">
       <div>
         <div class="inspect-top">
@@ -1114,7 +1076,7 @@
             </div>
           </div>
           <div>
-            <div style="display:flex; align-items:center; gap:8px; padding-right:36px;">
+            <div style="display:flex; align-items:center; gap:8px;">
               <div id="inspect-username" style="font-size:28px; font-weight:800;">Player</div>
               <span id="inspect-badge" class="badge-admin" style="display:none;">ADMIN</span>
             </div>
@@ -1175,7 +1137,6 @@
           <div style="font-size:11px; color:#5eead4;">online</div>
         </div>
       </div>
-      <button class="modal-close" style="position:static; float:none;" onclick="closeModal('bot-chat-modal')">×</button>
     </div>
     <div class="bot-messages" id="bot-messages"></div>
     <div class="bot-input-row">
@@ -1198,8 +1159,8 @@
     <div class="inv-body">
       <div class="inv-grid-wrap">
         <div class="inv-empty-box">
-          <div style="font-size:18px; font-weight:800; margin-bottom:6px;">3D Skins Pending</div>
-          <div style="font-size:12px; color:#94a3b8;">0/1404 skins available right now.</div>
+          <div style="font-size:18px; font-weight:800; margin-bottom:6px;">Empty Inventory</div>
+          <div style="font-size:12px; color:#94a3b8;">No items available yet.</div>
         </div>
       </div>
       <div class="inv-sidebar">
@@ -1249,7 +1210,6 @@
           Trades
         </button>
       </div>
-      <button class="social-close" onclick="closeModal('social-modal'); stopChatPolling();">×</button>
     </div>
     <div class="social-body" id="social-content"></div>
   </div>
@@ -1258,7 +1218,6 @@
 <!-- CRASH -->
 <div class="modal-backdrop" id="crash-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('crash-modal')">×</button>
     <h3 style="margin-bottom:10px;">CRASH</h3>
     <div class="crash-screen">
       <div class="crash-mult" id="crash-mult">1.00x</div>
@@ -1275,8 +1234,7 @@
 <!-- ADMIN TOOL -->
 <div class="modal-backdrop" id="admin-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('admin-modal')">×</button>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-right:24px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3>Account Creation Order (First to Latest)</h3>
       <button class="btn btn-primary" style="padding:5px 10px; font-size:11px;" onclick="loadAndRenderAdminUsers()">Refresh</button>
     </div>
@@ -1287,7 +1245,6 @@
 <!-- POWER TOOL -->
 <div class="modal-backdrop" id="power-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('power-modal')">×</button>
     <h3 style="margin-bottom:10px; color:#38bdf8;">Admin Power Tool</h3>
     <div class="power-tabs">
       <button class="btn btn-red" id="ptab-ban" onclick="switchPowerTab('ban')">Ban Player</button>
@@ -1344,7 +1301,6 @@
 <!-- INFO -->
 <div class="modal-backdrop" id="info-modal">
   <div class="modal" style="width:420px; text-align:center;">
-    <button class="modal-close" onclick="closeModal('info-modal')">×</button>
     <h3 id="info-title" style="margin-bottom:8px;">Info</h3>
     <p id="info-body" style="font-size:13px; color:#cbd5e1;"></p>
   </div>
@@ -1485,6 +1441,17 @@ let crashBet = 0;
   });
   window.addEventListener('mouseup', () => { if (dragging) { dragging = false; document.body.style.cursor = ''; } });
 })();
+
+/* Click outside (backdrop) closes modals */
+document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) {
+      const id = backdrop.id;
+      closeModal(id);
+      if (id === 'social-modal') stopChatPolling();
+    }
+  });
+});
 
 async function dbGet(path) {
   const sep = path.includes('?') ? '&' : '?';
@@ -2049,20 +2016,10 @@ function renderFriendsTab(box) {
   const friends = getFriendsWithCaseBot();
   box.innerHTML = '<div class="friends-row" id="friends-row"></div>';
   const row = document.getElementById('friends-row');
-  friends.forEach((f, idx) => {
+  friends.forEach((f) => {
     const bot = isCaseBot(f);
     const merged = bot ? { ...CASEBOT_PROFILE } : { ...f, ...resolveUserProfile({ authorEmail: f.email, authorId: f.id, author: f.username, isAdmin: f.role === 'admin' }) };
     const item = document.createElement('div'); item.className = 'friend-item'; item.onclick = () => openInspectUser(merged);
-    if (!bot) {
-      const rm = document.createElement('button'); rm.className = 'friend-remove'; rm.textContent = '×';
-      rm.onclick = (ev) => {
-        ev.stopPropagation();
-        const current = getLocalFriends().filter(x => !isCaseBot(x));
-        saveLocalFriends(current.filter((_, i) => i !== idx - 1));
-        renderFriendsTab(box);
-      };
-      item.appendChild(rm);
-    }
     const shell = document.createElement('div'); shell.className = 'avatar-shell';
     const ring = document.createElement('div'); ring.className = bot ? 'friend-ring bot-ring' : 'friend-ring';
     if (bot) { ring.textContent = 'CB'; }
@@ -2135,7 +2092,7 @@ async function renderTradesTab(box) {
         <div class="trade-col-head"><span>${escapeHtml(t.receiverName || resolveReceiverName(t.receiverId))}</span><span>${rCoins.toLocaleString('en-US')}€</span></div>
         <div class="trade-col-body"><div class="trade-coin-pill">${rCoins.toLocaleString('en-US')}€</div></div>
       </div>
-      <div class="trade-actions"><button class="trade-cancel-btn" onclick="cancelTrade('${t.id}')">✕ Cancel</button><div class="trade-expire">EXPIRES IN 48 H</div></div>`;
+      <div class="trade-actions"><button class="trade-cancel-btn" onclick="cancelTrade('${t.id}')">Cancel</button><div class="trade-expire">EXPIRES IN 48 H</div></div>`;
     scroll.appendChild(card);
   });
   box.appendChild(scroll);
