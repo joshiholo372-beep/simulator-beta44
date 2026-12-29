@@ -18,7 +18,7 @@
     --text-main: #f1f5f9;
     --text-muted: #94a3b8;
     --border-col: rgba(148, 163, 184, 0.28);
-    --ui-scale: clamp(0.88, calc(0.80 + 0.012vw), 1.15);
+    --ui-scale: clamp(0.92, calc(0.84 + 0.012vw), 1.18);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -151,7 +151,7 @@
   #app { display: none; width: 100%; height: 100%; flex-direction: column; }
 
   .topbar {
-    min-height: clamp(54px, 6.8vh, 66px);
+    min-height: clamp(56px, 7vh, 70px);
     background: linear-gradient(180deg, #1c2f4a 0%, #101c2e 100%);
     border-bottom: 2px solid #3b5f8a;
     display: flex; align-items: center; justify-content: space-between;
@@ -166,10 +166,10 @@
 
   .avatar-shell { position: relative; display: inline-flex; flex-shrink: 0; }
   .avatar-wrap {
-    width: clamp(48px, 4.6vw, 58px); height: clamp(48px, 4.6vw, 58px); border-radius: 50%;
+    width: clamp(50px, 4.8vw, 62px); height: clamp(50px, 4.8vw, 62px); border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     background: linear-gradient(145deg, #3b82f6, #1d4ed8);
-    font-weight: 800; font-size: clamp(17px, 1.5vw, 22px); color: #fff;
+    font-weight: 800; font-size: clamp(18px, 1.55vw, 23px); color: #fff;
     border: 3px solid #64748b; overflow: hidden; flex-shrink: 0;
     box-shadow: inset 0 2px 4px rgba(255,255,255,0.25), 0 3px 10px rgba(0,0,0,0.45), 0 0 0 1px rgba(15,23,42,0.6);
     position: relative;
@@ -262,43 +262,162 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 4px 12px rgba(0,0,0,0.3);
   }
 
+  /* =========================================================
+     CASE OPENER STYLE BOTTOMBAR (COMPACT, LARGE, EVENLY SPACED)
+     ========================================================= */
   .bottombar {
-    min-height: clamp(58px, 8vh, 72px);
-    background: linear-gradient(180deg, #1a2c44 0%, #0e1828 100%);
-    border-top: 2px solid #3b5f8a;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 6px clamp(8px, 1.2vw, 18px); gap: 6px; flex-shrink: 0; flex-wrap: nowrap;
-    box-shadow: 0 -4px 18px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    height: clamp(82px, 11.5vh, 104px);
+    width: 100%;
+    background: linear-gradient(180deg, #3867a8 0%, #24487a 52%, #193459 100%);
+    border-top: 2px solid #7fb3f5;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 0 clamp(10px, 1.6vw, 24px);
+    gap: clamp(6px, 1vw, 16px);
+    flex-shrink: 0;
+    overflow: visible;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.22);
   }
-  .nav-group { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
-  .nav-group.left { justify-content: flex-start; }
-  .nav-group.right { justify-content: flex-end; gap: 6px; }
-  .nav-btn {
-    background: transparent; border: none; color: #94a3b8;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 6px 12px; cursor: pointer;
-    font-size: 11px; font-weight: 700; gap: 3px;
-    white-space: nowrap; border-radius: 10px; transition: 0.15s;
+  .bottombar::before {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.22;
+    background-image:
+      linear-gradient(30deg, rgba(255,255,255,0.16) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.16) 87.5%),
+      linear-gradient(150deg, rgba(255,255,255,0.16) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.16) 87.5%),
+      linear-gradient(60deg, rgba(0,0,0,0.22) 25%, transparent 25.5%, transparent 75%, rgba(0,0,0,0.22) 75%);
+    background-size: 28px 48px;
   }
-  .nav-btn .nav-icon { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
-  .nav-btn .nav-icon svg { width: 24px; height: 24px; display: block; }
-  .nav-btn span { font-size: 10px; letter-spacing: 0.5px; opacity: 0.95; }
-  .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
-  .nav-btn:hover .nav-icon svg { stroke: #fff; fill: #fff; }
 
-  .nav-btn.eq-btn {
-    background: linear-gradient(180deg, #5b8fd4 0%, #3b6cb0 45%, #1e4a7a 100%);
-    border: 2px solid #93c5fd; border-radius: 14px;
-    padding: 10px clamp(32px, 4vw, 56px);
-    color: #fff; font-size: clamp(15px, 1.5vw, 18px); font-weight: 900; letter-spacing: 1.2px;
-    box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), inset 0 -2px 0 rgba(15,23,42,0.28), 0 5px 0 #0f2a4a, 0 9px 18px rgba(59,130,246,0.35);
-    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  .nav-group {
+    position: relative; z-index: 1;
+    display: flex; align-items: stretch;
+    flex: 1 1 0;
+    gap: 0;
+    min-width: 0;
   }
-  .nav-btn.eq-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
-  .chat-launch-btn {
-    padding: 9px 16px;
-    font-size: 13px;
-    display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  .nav-group.left { justify-content: space-evenly; }
+  .nav-group.right { justify-content: space-evenly; }
+
+  .nav-btn {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    border-right: 1px solid rgba(191, 219, 254, 0.16);
+    color: #e2e8f0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 8px 6px;
+    cursor: pointer;
+    gap: 4px;
+    white-space: nowrap;
+    transition: background 0.14s ease, transform 0.14s ease, color 0.14s ease;
+  }
+  .nav-group.left .nav-btn:first-child { border-left: 1px solid rgba(191, 219, 254, 0.16); }
+  .nav-group.right .nav-btn:last-child { border-right: none; }
+  .nav-btn:hover {
+    background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03));
+    color: #ffffff;
+  }
+  .nav-btn .nav-icon {
+    width: clamp(32px, 3.2vw, 42px);
+    height: clamp(32px, 3.2vw, 42px);
+    display: flex; align-items: center; justify-content: center;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));
+  }
+  .nav-btn .nav-icon svg { width: 100%; height: 100%; display: block; }
+  .nav-btn span {
+    font-size: clamp(11px, 1.05vw, 13.5px);
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.65);
+  }
+  .nav-badge-new {
+    position: absolute;
+    top: 8px;
+    right: clamp(6px, 1.2vw, 18px);
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    pointer-events: none;
+  }
+
+  /* Trapez-EQ wie im Case-Opener-Bild */
+  .nav-btn.eq-btn {
+    position: relative; z-index: 2;
+    flex: 0 0 clamp(148px, 16vw, 225px);
+    margin-top: -14px;
+    height: calc(100% + 14px);
+    border: none;
+    border-right: none;
+    background: linear-gradient(180deg, #629be3 0%, #3a6db3 55%, #23477a 100%);
+    clip-path: polygon(16% 0%, 84% 0%, 100% 100%, 0% 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px;
+    padding: 8px 18px 6px;
+    color: #ffffff;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.45), 0 -4px 16px rgba(56,189,248,0.28);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.65);
+  }
+  .nav-btn.eq-btn::after {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    clip-path: polygon(16% 0%, 84% 0%, 100% 100%, 0% 100%);
+    border-top: 3px solid #bae6fd;
+    box-shadow: inset 0 0 0 2px rgba(186,230,253,0.55);
+  }
+  .nav-btn.eq-btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+  }
+  .eq-gun-svg {
+    width: clamp(64px, 6.2vw, 88px);
+    height: clamp(28px, 3vw, 38px);
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+  }
+  .eq-label-text {
+    font-size: clamp(18px, 1.8vw, 24px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.5px !important;
+    line-height: 1;
+  }
+
+  /* Breiter Türkis-Button rechts wie im Case-Opener-Bild */
+  .nav-btn.chat-launch-btn {
+    flex: 1.35 1 0;
+    margin: 10px 0 10px 6px;
+    border-right: none;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #5eead4 0%, #2dd4bf 48%, #0d9488 100%);
+    border: 2px solid #ccfbf1;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.65), inset 0 -3px 0 rgba(15,23,42,0.28), 0 4px 14px rgba(20,184,166,0.45);
+    color: #06282b;
+    padding: 6px 14px;
+    gap: 2px;
+  }
+  .nav-btn.chat-launch-btn .nav-icon {
+    width: clamp(44px, 4.4vw, 60px);
+    height: clamp(26px, 2.8vw, 36px);
+    filter: none;
+  }
+  .nav-btn.chat-launch-btn span {
+    font-size: 10px;
+    font-weight: 900;
+    color: #042f2e;
+    text-shadow: none;
+    letter-spacing: 0.5px;
+  }
+  .nav-btn.chat-launch-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
   }
 
   .modal-backdrop {
@@ -692,7 +811,7 @@
   .toast-text span { color: #ef4444; font-weight: 900; }
   .toast-close { background: transparent; border: none; color: #e2e8f0; font-size: 18px; font-weight: 700; cursor: pointer; padding: 6px 10px; }
 
-  #refund-toast { position: fixed; right: 18px; bottom: 86px; z-index: 950; background: rgba(20, 83, 45, 0.96); border: 1px solid #4ade80; color: #dcfce7; font-weight: 800; font-size: 13px; padding: 10px 16px; border-radius: 8px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+  #refund-toast { position: fixed; right: 18px; bottom: 112px; z-index: 950; background: rgba(20, 83, 45, 0.96); border: 1px solid #4ade80; color: #dcfce7; font-weight: 800; font-size: 13px; padding: 10px 16px; border-radius: 8px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
   #refund-toast.show { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 900px) {
@@ -707,9 +826,10 @@
     .workspace { padding: 8px 12px 6px; gap: 10px; }
     .card-row { gap: 8px; }
     .game-card { height: clamp(95px, 16vh, 130px); }
-    .bottombar { min-height: 56px; padding: 4px 6px; }
-    .nav-btn .nav-icon { width: 22px; height: 22px; }
-    .nav-btn .nav-icon svg { width: 20px; height: 20px; }
+    .bottombar { height: 74px; padding: 0 6px; gap: 4px; }
+    .nav-btn.eq-btn { flex: 0 0 112px; margin-top: -10px; height: calc(100% + 10px); }
+    .nav-btn .nav-icon { width: 26px; height: 26px; }
+    .nav-btn span { font-size: 10px; }
   }
 </style>
 </head>
@@ -805,48 +925,89 @@
     </div>
   </div>
 
+  <!-- CASE OPENER STYLE BOTTOMBAR -->
   <div class="bottombar">
     <div class="nav-group left">
       <button class="nav-btn" onclick="openInfoModal('Statistics', 'Statistics are currently in progress.')">
         <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+          <svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="15" width="4.5" height="9" rx="1" fill="#e2e8f0"/>
+            <rect x="11.75" y="9" width="4.5" height="15" rx="1" fill="#e2e8f0"/>
+            <rect x="19.5" y="4" width="4.5" height="20" rx="1" fill="#e2e8f0"/>
+          </svg>
         </div>
         <span>STATS</span>
       </button>
       <button class="nav-btn" onclick="openInfoModal('Challenges', 'Challenges are currently in progress.')">
+        <div class="nav-badge-new">NEW</div>
         <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          <svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="14" cy="14" r="10"/>
+            <circle cx="14" cy="14" r="5.5"/>
+            <circle cx="14" cy="14" r="2" fill="#38bdf8"/>
+          </svg>
         </div>
         <span>TASKS</span>
       </button>
     </div>
 
-    <button class="nav-btn eq-btn gloss-3d" onclick="openEQ()">EQ</button>
+    <button class="nav-btn eq-btn" onclick="openEQ()">
+      <svg class="eq-gun-svg" viewBox="0 0 120 44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M6 12h74l12-4h20v8l-14 4-8 10h-8l4-10H54l-6 18h-8l4-18H26l-4 14h-8l2-14H6V12z" fill="rgba(255,255,255,0.16)"/>
+      </svg>
+      <span class="eq-label-text">EQ</span>
+    </button>
 
     <div class="nav-group right">
       <button class="nav-btn" onclick="openInfoModal('Leaderboards', 'Leaderboards are currently in progress.')">
         <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M5 4h2"/><path d="M17 4h2"/><path d="M5 8H3a2 2 0 0 0 2 2"/><path d="M19 8h2a2 2 0 0 1-2 2"/></svg>
+          <svg viewBox="0 0 28 28" fill="#fde047" stroke="#fef9c3" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M9 23h10v2.5H9V23zm3.5-3.5h3V23h-3v-3.5zM7 5h14v5.5a7 7 0 0 1-14 0V5z"/>
+            <path fill="none" stroke="#fde047" stroke-width="2.2" d="M7 7H4.5A2.5 2.5 0 0 0 7 11.5M21 7h2.5A2.5 2.5 0 0 1 21 11.5"/>
+          </svg>
         </div>
         <span>RANKS</span>
       </button>
       <button class="nav-btn" onclick="openInfoModal('Options', 'Options are currently in progress.')">
         <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.84 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="14" cy="14" r="3.5"/>
+            <path d="M22.2 17.5a1.8 1.8 0 0 0 .36 2l.07.07a2.2 2.2 0 1 1-3.11 3.11l-.07-.07a1.8 1.8 0 0 0-2-.36 1.8 1.8 0 0 0-1.1 1.65V24a2.2 2.2 0 1 1-4.4 0v-.1a1.8 1.8 0 0 0-1.18-1.65 1.8 1.8 0 0 0-2 .36l-.07.07a2.2 2.2 0 1 1-3.11-3.11l.07-.07a1.8 1.8 0 0 0 .36-2 1.8 1.8 0 0 0-1.65-1.1H4a2.2 2.2 0 1 1 0-4.4h.1a1.8 1.8 0 0 0 1.65-1.18 1.8 1.8 0 0 0-.36-2l-.07-.07a2.2 2.2 0 1 1 3.11-3.11l.07.07a1.8 1.8 0 0 0 2 .36h.1a1.8 1.8 0 0 0 1.1-1.65V4a2.2 2.2 0 1 1 4.4 0v.1a1.8 1.8 0 0 0 1.1 1.65 1.8 1.8 0 0 0 2-.36l.07-.07a2.2 2.2 0 1 1 3.11 3.11l-.07.07a1.8 1.8 0 0 0-.36 2v.1a1.8 1.8 0 0 0 1.65 1.1H24a2.2 2.2 0 1 1 0 4.4h-.1a1.8 1.8 0 0 0-1.7 1.1z"/>
+          </svg>
         </div>
         <span>SETUP</span>
       </button>
-      <button class="nav-btn" id="admin-tool-btn" style="display:none; color:#f5b942;" onclick="openAdminTool()">
-        <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <button class="nav-btn" id="admin-tool-btn" style="display:none; color:#fde047;" onclick="openAdminTool()">
+        <div class="nav-icon">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 24v-2a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 6 22v2"/>
+            <circle cx="14" cy="9.5" r="4.5"/>
+          </svg>
+        </div>
         <span>LOGS</span>
       </button>
-      <button class="nav-btn" id="admin-power-btn" style="display:none; color:#38bdf8;" onclick="openPowerTool()">
-        <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <button class="nav-btn" id="admin-power-btn" style="display:none; color:#7dd3fc;" onclick="openPowerTool()">
+        <div class="nav-icon">
+          <svg viewBox="0 0 28 28" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M15.5 2.5L4.5 16h9.5l-1.5 9.5L23.5 12H14l1.5-9.5z"/>
+          </svg>
+        </div>
         <span>ADMIN</span>
       </button>
-      <button class="gloss-3d btn-chat-3d chat-launch-btn" onclick="openSocial()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-        Chat &amp; Friends
+      <button class="nav-btn chat-launch-btn" onclick="openSocial()">
+        <div class="nav-icon">
+          <svg viewBox="0 0 48 32" fill="none">
+            <circle cx="14" cy="12" r="5" fill="#fff"/>
+            <path d="M4 28c0-5 4.5-8.5 10-8.5s10 3.5 10 8.5" fill="#fff"/>
+            <circle cx="24" cy="14" r="4.2" fill="#e0f2fe"/>
+            <path d="M17 28c0-4 3.2-6.8 7-6.8s7 2.8 7 6.8" fill="#e0f2fe"/>
+            <rect x="30" y="5" width="15" height="11" rx="2.5" fill="#fff"/>
+            <circle cx="34.5" cy="10.5" r="1.2" fill="#0d9488"/>
+            <circle cx="37.5" cy="10.5" r="1.2" fill="#0d9488"/>
+            <circle cx="40.5" cy="10.5" r="1.2" fill="#0d9488"/>
+          </svg>
+        </div>
+        <span>CHAT</span>
       </button>
     </div>
   </div>
