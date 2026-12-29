@@ -1343,10 +1343,36 @@ const WEAPON_COUNTS_COMPACT = 'AK-47:61,AWP:52,M4A4:52,AUG:46,M4A1-S:46,FAMAS:44
   .split(',').map(pair => { const [weapon, count] = pair.split(':'); return { weapon, count: Number(count) }; });
 const TOTAL_SKIN_CATALOG_COUNT = WEAPON_COUNTS_COMPACT.reduce((sum, w) => sum + w.count, 0);
 
+const SKINS = {
+  Aw: {
+    id: 'Aw',
+    name: 'AWP | Cyan Stripe',
+    rarity: 'Legendary',
+    priceEur: 18.50,
+    image: 'Aw.JPG',
+    weapon: 'AWP',
+    color: '#38bdf8'
+  }
+};
+
 let ownedEqSkins = [];
 let eqPage = 0;
 const EQ_PAGE_SIZE = 10;
 let eqTouchStartX = 0;
+
+function loadUserInventory(user) {
+  if (!user) { ownedEqSkins = []; return; }
+  if (!Array.isArray(user.inventory) || user.inventory.length === 0) {
+    // Zum Testen: einmalig das AWP geben
+    user.inventory = [{ skinId: 'Aw', obtainedAt: Date.now() }];
+    updateUser(user);
+  }
+  ownedEqSkins = user.inventory.map(it => {
+    const s = SKINS[it.skinId];
+    if (!s) return null;
+    return { ...s, obtainedAt: it.obtainedAt || Date.now(), codeId: s.id };
+  }).filter(Boolean);
+}
 
 function isCaseBot(profile) {
   if (!profile) return false;
@@ -1363,6 +1389,7 @@ function isUserOnline(user) {
 
 function openEQ() {
   const user = getCurrentUser();
+  loadUserInventory(user);
   eqPage = 0;
   document.getElementById('eq-coins').textContent = Number(user?.coins || 0).toLocaleString('en-US');
   renderEqPage();
@@ -1384,8 +1411,20 @@ function renderEqPage() {
     const slot = document.createElement('div');
     slot.className = 'eq-slot';
     const item = pageItems[i];
-    if (item) slot.innerHTML = `<div style="font-size:12px;font-weight:800;">${escapeHtml(item.weapon || item.codeId)}</div>`;
-    else slot.innerHTML = `<div class="eq-slot-empty-label">Empty</div>`;
+    if (item) {
+      slot.innerHTML = `
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name || item.weapon)}"
+          style="width:82%;height:72%;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.55));pointer-events:none;">
+        <div style="position:absolute;bottom:5px;left:2px;right:2px;font-size:9px;font-weight:800;color:#e2e8f0;text-shadow:0 1px 3px #000;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          ${escapeHtml(item.name || item.weapon || item.codeId)}
+        </div>`;
+      if (item.color) {
+        slot.style.borderColor = item.color;
+        slot.style.boxShadow = `inset 0 1px 0 rgba(255,255,255,0.12), 0 0 12px ${item.color}33`;
+      }
+    } else {
+      slot.innerHTML = `<div class="eq-slot-empty-label">Empty</div>`;
+    }
     grid.appendChild(slot);
   }
   const totalValue = ownedEqSkins.reduce((sum, s) => sum + Number(s.priceEur || 0), 0);
@@ -1442,7 +1481,6 @@ let crashBet = 0;
   window.addEventListener('mouseup', () => { if (dragging) { dragging = false; document.body.style.cursor = ''; } });
 })();
 
-/* Click outside (backdrop) closes modals */
 document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) {
